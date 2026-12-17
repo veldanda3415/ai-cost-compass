@@ -3,8 +3,9 @@
     uv run python scripts/verify_rates.py [--snapshot PATH] [--report-only]
 
 For every curated row with a ``catalog_match`` that matches exactly one SKU in the snapshot's
-catalog section, print id, curated price, catalog price and the difference. Exit 1 on any
-mismatch unless --report-only. Reads the snapshot only; it never calls the network.
+catalog section, print id, curated price, the catalog price converted to the row's unit (as
+the refresh would write it) and whether they differ. Exit 1 on any mismatch unless
+--report-only. Reads the snapshot only; it never calls the network.
 """
 
 from __future__ import annotations
@@ -13,7 +14,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from ai_cost_compass.pricing.build import load_curated, match_catalog
+from ai_cost_compass.pricing.build import catalog_update, load_curated, match_catalog
+from ai_cost_compass.pricing.refresh import describe
 from ai_cost_compass.pricing.store import read_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,14 +42,18 @@ def main(argv: list[str] | None = None) -> int:
             print(f"| {row.id} | {row.price_usd} | no unique SKU ({len(matches)}) | |")
             continue
         sku = matches[0]
-        if row.price_usd is None or sku.price_usd is None:
-            print(f"| {row.id} | {row.price_usd} | {sku.price_usd} | not comparable |")
+        update = catalog_update(row, sku)
+        if isinstance(update, str):
+            print(f"| {row.id} | {describe(row)} | {update} | not comparable |")
             continue
         compared += 1
-        diff = sku.price_usd - row.price_usd
-        if diff != 0:
+        curated = describe(row)
+        from_catalog = describe(row.model_copy(update=update))
+        same = curated == from_catalog
+        if not same:
             mismatches += 1
-        print(f"| {row.id} | {row.price_usd} | {sku.price_usd} ({sku.sku_id}) | {diff} |")
+        verdict = "same" if same else "DIFFERS"
+        print(f"| {row.id} | {curated} | {from_catalog} ({sku.sku_id}) | {verdict} |")
     print(f"\n{compared} compared, {mismatches} mismatched, {len(rows)} curated rows with a match")
     if mismatches and not args.report_only:
         return 1

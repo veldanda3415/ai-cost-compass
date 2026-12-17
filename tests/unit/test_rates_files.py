@@ -58,10 +58,10 @@ def test_no_price_without_verification() -> None:
             assert row.verified_on is not None and row.verified_by, row.id
 
 
-def test_unverified_rows_carry_todo_note() -> None:
+def test_unpriced_rows_say_why() -> None:
     for row in curated_rows():
-        if row.price_usd is None:
-            assert row.notes and "TODO" in row.notes, row.id
+        if not row.is_priced:
+            assert row.notes and ("TODO" in row.notes or "Left null" in row.notes), row.id
 
 
 def test_catalog_preferred_rows_have_a_match() -> None:
