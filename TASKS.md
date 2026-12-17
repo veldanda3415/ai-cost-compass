@@ -18,7 +18,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T01 | Repo scaffold and tooling | Setup | none | claude-code | done | |
 | T02 | CI workflow | Setup | T01 | claude-code | done | |
 | T03 | Request models | Contract | T01 | claude-code | done | |
-| T04 | Options file and templates | Contract | T03 | claude-code | todo | |
+| T04 | Options file and templates | Contract | T03 | claude-code | done | |
 | T05 | Resolver | Contract | T03, T04 | claude-code | todo | |
 | T06 | Result models, schema export, example | Contract | T03, T05 | claude-code | todo | |
 | T07 | Rate records, curated placeholders, rate map | Rates | T03, T04 | claude-code | todo | |

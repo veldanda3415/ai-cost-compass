@@ -1,0 +1,20 @@
+name: research_analyst
+label: Research analyst
+description: >-
+  A research assistant that reads a large corpus with Vector Search, grounds some answers
+  with Google Search, queries BigQuery and writes long answers with a Pro model.
+workload:
+  conversations_per_day: 200  # TODO tune
+  turns_per_conversation: 12  # TODO tune
+  region: us-central1
+blocks:
+  ai_models:
+    preset: {model: gemini-pro, prompt_size: large, answer_length: long, caching: some, tier: standard}
+  knowledge:
+    preset: {retrieval: vector_search, corpus_size: 100gb, refresh: weekly, web_grounding: some_turns}
+  data:
+    preset: {bigquery_pricing: on_demand, scanned_per_month: 10tb, stored: 1tb, dashboards: looker_studio}
+  compute:
+    preset: {runs_on: agent_engine, size: large, always_on: scale_to_zero, seconds_per_turn: "15"}
+  network_ops:
+    preset: {exposure: public_lb, private_link: none, egress: low, observability: basic}
