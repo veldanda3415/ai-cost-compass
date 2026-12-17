@@ -284,13 +284,10 @@ def estimate_full(
     drivers = []
     biggest = None
     if with_drivers:
-        try:
-            from ai_cost_compass.engine.drivers import biggest_line, find_drivers
-        except ModuleNotFoundError:  # drivers arrive in T19
-            pass
-        else:
-            drivers = find_drivers(resolved, store)
-            biggest = biggest_line(lines)
+        from ai_cost_compass.engine.drivers import biggest_line, find_drivers
+
+        drivers = find_drivers(resolved, store)
+        biggest = biggest_line(lines)
     top = drivers[0].item if drivers else None
     wide = wide_range_warning(summary, top)
     if wide is not None:

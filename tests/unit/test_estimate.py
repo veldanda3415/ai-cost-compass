@@ -30,25 +30,8 @@ def request(body: dict) -> EstimateRequest:
     return EstimateRequest.model_validate({"as_of": "2026-12-17", **body})
 
 
-def all_plain(blocks: dict) -> dict:
-    """Pin every quantity in the resolved request to its likely value."""
-    from ai_cost_compass.resolve import resolve
-
-    resolved = resolve(request({"workload": SMALL, "blocks": blocks}))
-    out: dict[str, dict] = {}
-    for line in resolved.lines:
-        if line.block in ("workload", "extras"):
-            continue
-        out.setdefault(line.block, {"preset": resolved.presets[line.block], "advanced": []})
-        entry = {"item": line.item, "quantity": float(line.likely)}
-        if line.item.startswith("compute.tool_services."):
-            continue
-        out[line.block]["advanced"].append(entry)
-    return out
-
-
-def test_plain_numbers_give_equal_runs(store) -> None:
-    result = estimate(request({"workload": SMALL, "blocks": all_plain({})}), store=store)
+def test_plain_numbers_give_equal_runs(store, pin_all) -> None:
+    result = estimate(request({"workload": SMALL, "blocks": pin_all({})}), store=store)
     monthly = result.summary.monthly
     assert monthly.low == monthly.likely == monthly.high > 0
     for block in result.blocks:
