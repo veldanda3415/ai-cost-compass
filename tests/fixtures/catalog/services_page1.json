@@ -1,0 +1,7 @@
+{
+  "services": [
+    {"name": "services/TEST-PUBSUB", "serviceId": "TEST-PUBSUB", "displayName": "Cloud Pub/Sub", "businessEntityName": "businessEntities/GCP"},
+    {"name": "services/TEST-NOTALLOWED", "serviceId": "TEST-NOTALLOWED", "displayName": "Some Service Not On The List", "businessEntityName": "businessEntities/GCP"}
+  ],
+  "nextPageToken": "page-2"
+}

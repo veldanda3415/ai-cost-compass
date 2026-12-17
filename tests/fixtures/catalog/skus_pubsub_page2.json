@@ -1,0 +1,14 @@
+{
+  "skus": [
+    {
+      "name": "services/TEST-PUBSUB/skus/TEST-SKU-2",
+      "skuId": "TEST-SKU-2",
+      "description": "Topic message backlog storage",
+      "category": {"serviceDisplayName": "Cloud Pub/Sub", "usageType": "OnDemand"},
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {"pricingExpression": {"usageUnit": "GiBy.mo", "tieredRates": [{"startUsageAmount": 0, "unitPrice": {"units": "0", "nanos": 270000000}}]}}
+      ]
+    }
+  ]
+}

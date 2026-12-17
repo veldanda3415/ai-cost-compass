@@ -1,0 +1,38 @@
+{
+  "skus": [
+    {
+      "name": "services/TEST-PUBSUB/skus/TEST-SKU-1",
+      "skuId": "TEST-SKU-1",
+      "description": "Message Delivery Basic",
+      "category": {"serviceDisplayName": "Cloud Pub/Sub", "resourceFamily": "ApplicationServices", "resourceGroup": "Message", "usageType": "OnDemand"},
+      "serviceRegions": ["global"],
+      "pricingInfo": [
+        {
+          "effectiveTime": "2026-01-01T00:00:00Z",
+          "summary": "TEST ONLY - not a real price",
+          "pricingExpression": {
+            "usageUnit": "GiBy",
+            "usageUnitDescription": "gibibyte",
+            "displayQuantity": 1,
+            "tieredRates": [
+              {"startUsageAmount": 0, "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 0}},
+              {"startUsageAmount": 10, "unitPrice": {"currencyCode": "USD", "units": "2", "nanos": 500000000}},
+              {"startUsageAmount": 100, "unitPrice": {"currencyCode": "USD", "units": "1", "nanos": 0}}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "services/TEST-PUBSUB/skus/TEST-SKU-EU",
+      "skuId": "TEST-SKU-EU",
+      "description": "Message Delivery in Europe",
+      "category": {"serviceDisplayName": "Cloud Pub/Sub", "usageType": "OnDemand"},
+      "serviceRegions": ["europe-west1"],
+      "pricingInfo": [
+        {"pricingExpression": {"usageUnit": "GiBy", "tieredRates": [{"startUsageAmount": 0, "unitPrice": {"units": "3"}}]}}
+      ]
+    }
+  ],
+  "nextPageToken": "sku-page-2"
+}

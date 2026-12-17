@@ -1,0 +1,52 @@
+# Services whose Billing Catalog SKUs go into the snapshot's catalog section.
+#
+# Names must match the catalog's service displayName exactly. The build script reports any
+# name the catalog does not have, so a renamed service shows up in the refresh pull request.
+# Only SKUs offered in one of the regions below are kept.
+
+regions: [us-central1, global, us, multi-regions]
+
+services:
+  # Services the five blocks price
+  - Vertex AI
+  - Gemini API
+  - Discovery Engine
+  - BigQuery
+  - BigQuery Reservation API
+  - BigQuery Storage API
+  - Cloud Storage
+  - Looker Studio
+  - Cloud Run
+  - Cloud Run Functions
+  - Kubernetes Engine
+  - Compute Engine
+  - Networking
+  - Cloud Armor
+  - Cloud DNS
+  - Cloud Logging
+  - Cloud Monitoring
+  - Cloud Trace
+  - API Gateway
+  - Model Armor
+  - Security Command Center
+  # Common added services
+  - Cloud Pub/Sub
+  - Cloud Dataflow
+  - Cloud SQL
+  - AlloyDB
+  - Cloud Firestore
+  - Cloud Memorystore for Redis
+  - Cloud Interconnect
+  - Private Service Connect
+  - Secret Manager
+  - Artifact Registry
+  - Cloud Scheduler
+  - Cloud Tasks
+  - Eventarc
+  - Workflows
+  - Cloud Build
+  - Cloud Spanner
+  - Cloud Key Management Service (KMS)
+  - Cloud Bigtable
+  - Document AI
+  - Cloud Composer
