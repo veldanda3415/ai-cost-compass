@@ -4,7 +4,17 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
-The first build, tasks T01 to T30 in `TASKS.md`. Real rates are still placeholders (`price_usd: null`) until human step H1 is done.
+The first build (tasks T01 to T30 in `TASKS.md`) and the local release (T31 to T36).
+
+### Local release
+
+- **Real prices.** 134 of 141 rates filled: 119 from the Cloud Billing Catalog API, 15 from Google's pricing pages; 7 left empty where Google publishes no price. See `rates/PRICE_CHANGELOG.md`.
+- **Price refresh.** `scripts/refresh_rates.py` and `make refresh` write current catalog prices into `rates/gcp/*.yaml`; catalog matches convert units and free tiers. The bundled snapshot carries the catalog for added services.
+- **Run locally.** `.env.example`; the HTTP server binds to `127.0.0.1` by default (`make serve`); `examples/mcp_http_client.py` connects from a second terminal. Deploy guides are optional.
+- **Golden tests** from Google's worked examples, and a documented basis for the usage presets.
+- **Licence** changed from Apache-2.0 to MIT.
+
+### First build
 
 ### Added
 
