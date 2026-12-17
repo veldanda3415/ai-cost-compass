@@ -131,3 +131,9 @@ def test_toolset_lists_the_server_tools_over_stdio() -> None:
 
     names = asyncio.run(scenario())
     assert sorted(names) == sorted(agent_module.TOOLS)
+
+
+def test_root_env_example_has_names_only() -> None:
+    lines = (ROOT / ".env.example").read_text().splitlines()
+    settings = [line for line in lines if line and not line.startswith("#")]
+    assert [line.partition("=") for line in settings] == [("GCP_PRICING_API_KEY", "=", "")]

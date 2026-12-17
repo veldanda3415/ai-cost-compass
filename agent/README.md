@@ -19,6 +19,8 @@ uv run adk web agent        # browser dev UI from ADK
 uv run adk run agent/cost_architect
 ```
 
+By default the agent starts the MCP server itself over stdio. To use a server you started in another terminal with `make serve`, set `COMPASS_MCP_URL=http://127.0.0.1:8080/mcp` in `agent/cost_architect/.env`.
+
 You need a Gemini API key (`GOOGLE_API_KEY`) or Vertex AI credentials (`GOOGLE_GENAI_USE_VERTEXAI=TRUE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` and `gcloud auth application-default login`). Calls to the model are billed to that account.
 
 ## Settings
@@ -26,7 +28,7 @@ You need a Gemini API key (`GOOGLE_API_KEY`) or Vertex AI credentials (`GOOGLE_G
 | Variable | Default | Meaning |
 |---|---|---|
 | `COMPASS_AGENT_MODEL` | `gemini-3.5-flash` | Model the agent runs on |
-| `COMPASS_MCP_URL` | unset | Unset: start `ai-cost-compass-mcp` locally over stdio. Set: use streamable HTTP at this URL, for example `https://<service>.run.app/mcp` |
+| `COMPASS_MCP_URL` | unset | Unset: start `ai-cost-compass-mcp` locally over stdio. Set: use streamable HTTP at this URL, for example `http://127.0.0.1:8080/mcp` from `make serve`, or your own hosted `https://<service>.run.app/mcp` |
 | `COMPASS_MCP_AUDIENCE` | unset | When set, every MCP request carries a Google identity token for this audience (the Cloud Run service URL) |
 
-To deploy the agent to Agent Engine, see `deploy/agent_engine/README.md`. To run the evaluation cases, see `agent/eval/README.md`.
+To host your own copy on Agent Engine (optional), see `deploy/agent_engine/README.md`. To run the evaluation cases, see `agent/eval/README.md`.

@@ -3,7 +3,8 @@
 Routes (docs/CONTRACT.md section 5): ``POST /estimate``, ``POST /compare``, ``GET /options``,
 ``GET /catalog?q=&limit=``, ``GET /healthz`` and ``/mcp``. No route keeps state between
 requests; the only module-level state is the read-only snapshot cache in ``pricing.store``.
-``ai-cost-compass-http`` serves it with uvicorn on ``0.0.0.0:$PORT`` (default 8080).
+``ai-cost-compass-http`` serves it with uvicorn on ``$HOST:$PORT`` (default 127.0.0.1:8080, this
+machine only; the container image sets ``HOST=0.0.0.0``).
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ from ai_cost_compass.request import CompareRequest, EstimateRequest
 from ai_cost_compass.resolve import ResolveError
 from ai_cost_compass.server import build_server
 
+DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8080
 MAX_CATALOG_LIMIT = 100
 USER_ERRORS = (ResolveError, RateNotFound, PricingError, UnknownProvider)
@@ -127,8 +129,9 @@ def create_app() -> Starlette:
 def main() -> None:
     import uvicorn
 
+    host = os.environ.get("HOST", DEFAULT_HOST)
     port = int(os.environ.get("PORT", DEFAULT_PORT))
-    uvicorn.run(create_app(), host="0.0.0.0", port=port, log_level="info")
+    uvicorn.run(create_app(), host=host, port=port, log_level="info")
 
 
 if __name__ == "__main__":

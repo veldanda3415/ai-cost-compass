@@ -4,7 +4,7 @@ Know what an AI agent, and the data platform around it, will cost per month befo
 
 ai-cost-compass gives a **low, likely and high** monthly range for an AI agent workload, split into five blocks: AI models, knowledge and RAG, data and analytics, compute and runtime, and networking and operations. Every line is traced to a list price, its source page and the date it was checked. The first provider is **Google Cloud**, and the design leaves room for other clouds.
 
-> **Status: first build done; prices not yet verified.** The engine, the MCP server, the HTTP routes and the ADK agent are built and tested. Every real rate in `rates/gcp/` is still a placeholder (`price_usd: null`), waiting for a human to copy it from Google's pricing page and stamp it (human step H1 in `TASKS.md`). Until then, estimates count those lines as zero, list them as unpriced and warn about it. Treat totals as **not yet meaningful**.
+> **Status: prices filled in, still being reviewed.** 134 of the 141 Google Cloud rates are list prices: 119 come straight from the Cloud Billing Catalog API, 15 from Google's pricing pages, each with its source and the date it was checked. Seven stay empty because Google publishes no price for them (Gemini 2.5 batch-mode cached input, and text-embedding-005, which is priced per character); estimates that use them say so. The usage presets behind each dropdown are first-pass numbers to be tuned. It runs on your machine: nothing is hosted.
 
 ## Quick start
 
@@ -60,32 +60,39 @@ The example request, [`examples/support_chatbot.json`](examples/support_chatbot.
     "compute":   {"preset": {"runs_on": "agent_engine"}},
     "network_ops": {"preset": {"exposure": "public_lb", "private_link": "ha_vpn"}}
   },
-  "extras": [{"catalog_service": "Pub/Sub", "sku_id": "picked-from-search", "quantity": 200, "unit": "GiB"}]
+  "extras": [{"catalog_service": "Pub/Sub", "sku_id": "027D-B6C7-CCA2", "quantity": 200, "unit": "GiB"}]
 }
 ```
 
 (The file in `examples/` spells out every dropdown; anything you leave out takes the template's default.)
 
-With the current snapshot, where no rate has been verified yet, the output looks like this:
+The output looks like this (snapshot 2026-12-17):
 
 ```text
 Estimated monthly cost in USD (snapshot 2026-12-17, as of 2026-12-17)
 
-Block                        Low  Likely   High  Share
--------------------------  -----  ------  -----  -----
-AI models                  $0.00   $0.00  $0.00     0%
-Knowledge and RAG          $0.00   $0.00  $0.00     0%
-...
-Total per month            $0.00   $0.00  $0.00
+Block                          Low     Likely       High  Share
+-------------------------  -------  ---------  ---------  -----
+AI models                  $179.10    $911.52  $2,389.68    76%
+Knowledge and RAG            $8.58     $40.20    $179.55     3%
+Data and analytics          $20.99     $32.76     $62.56     3%
+Compute and runtime         $61.83    $103.24    $165.57     9%
+Networking and operations   $91.21     $96.57    $119.22     8%
+Added services               $7.42      $7.42      $7.42     1%
+Total per month            $369.13  $1,191.71  $2,924.01
+Per conversation             $0.01      $0.02      $0.05
+One-time setup             $150.00    $375.00    $675.00
 
 Top drivers:
-  gemini.input_tokens_per_turn (ai_models): unpriced
-Unpriced lines: 28
+  gemini.thinking_tokens_per_turn (ai_models): $1,350.00
+  gemini.output_tokens_per_turn (ai_models): $360.00
+  gemini.input_tokens_per_turn (ai_models): $354.78
+Biggest line: gemini-2.5-flash output tokens, thinking included (main, standard, le_200k) ($675.00)
 Warnings:
-  [unpriced_rates] 28 lines use rates that are not filled in yet; they count as zero, so the totals are too low until those rates are verified.
+  [wide_range] The high estimate is more than 3x the low estimate. The biggest driver is gemini.thinking_tokens_per_turn.
 ```
 
-Once H1 is done, the same command prints real amounts for each block. The `--json` form returns the full `EstimateResult`, described in [`docs/CONTRACT.md`](docs/CONTRACT.md): per-block and per-line low/likely/high, the rate id, unit price, source page and verification date for every line, the top drivers, the biggest line, warnings, and an echo of the resolved request.
+The `--json` form returns the full `EstimateResult`, described in [`docs/CONTRACT.md`](docs/CONTRACT.md): per-block and per-line low/likely/high, the rate id, unit price, source page and verification date for every line, the top drivers, the biggest line, warnings, and an echo of the resolved request.
 
 ## Use it from an MCP client
 
@@ -123,9 +130,48 @@ claude mcp add ai-cost-compass -- uv run --directory /absolute/path/to/ai-cost-c
 }
 ```
 
-Then ask in plain English, for example: *"What would a support bot for 2,000 users a day on Gemini Flash with RAG cost per month?"* For the deployed HTTP server and its identity tokens, see [`docs/CLIENTS.md`](docs/CLIENTS.md).
+Then ask in plain English, for example: *"What would a support bot for 2,000 users a day on Gemini Flash with RAG cost per month?"*
 
-The same server runs over stateless streamable HTTP with `uv run ai-cost-compass-http`. It serves `/mcp` plus plain JSON routes: `POST /estimate`, `POST /compare`, `GET /options`, `GET /catalog?q=&limit=` and `GET /healthz`. [`deploy/cloud_run/`](deploy/cloud_run/README.md) holds the container and a Cloud Run deploy script. [`agent/`](agent/README.md) holds an ADK agent (`cost_architect`) that turns a description into a request and explains the result.
+### Run the server in one terminal, connect from another
+
+The same server also runs over stateless streamable HTTP on this machine. Start it in one terminal:
+
+```bash
+make serve            # http://127.0.0.1:8080/mcp, plus POST /estimate, POST /compare,
+                      # GET /options, GET /catalog?q=&limit= and GET /healthz
+```
+
+Then connect from a second terminal, either with the sample client:
+
+```bash
+uv run python examples/mcp_http_client.py          # lists the tools, estimates, compares
+```
+
+or from Claude Code:
+
+```bash
+claude mcp add --transport http ai-cost-compass http://127.0.0.1:8080/mcp
+```
+
+It listens on `127.0.0.1` only; set `HOST` and `PORT` to change that. If somebody hosts the server, point the same client or `claude mcp add` at their URL instead. More client setups are in [`docs/CLIENTS.md`](docs/CLIENTS.md).
+
+[`agent/`](agent/README.md) holds an ADK agent (`cost_architect`) that turns a description into a request and explains the result; it can start the server itself or use the one from `make serve`.
+
+### Hosting it yourself (optional)
+
+Nothing here is hosted for you. [`deploy/cloud_run/`](deploy/cloud_run/README.md) holds a container and a Cloud Run deploy script, and [`deploy/agent_engine/`](deploy/agent_engine/README.md) an Agent Engine deploy script, for anyone who wants to run their own copy. Both cost money while they run.
+
+## Keeping prices current
+
+Prices live in `rates/gcp/*.yaml`. Rows that name a Billing Catalog SKU are refreshed from the Cloud Billing Catalog API:
+
+```bash
+cp .env.example .env      # then set GCP_PRICING_API_KEY (an API key restricted to the Cloud Billing API)
+make refresh              # rewrites changed prices in rates/gcp, rebuilds the snapshot, checks it
+git diff rates/           # review what Google changed before committing
+```
+
+List prices change a few times a year, not daily, so a weekly refresh is plenty; the `Refresh prices` GitHub workflow does the same every Monday and opens a pull request. Estimating never calls the network: it reads the snapshot bundled with the package.
 
 ## How the ranges work
 
@@ -171,8 +217,8 @@ Open an issue with the rate id (shown on every line of the result), the price yo
 | [`docs/CONTRACT.md`](docs/CONTRACT.md) | The request JSON, the options file, the result, MCP tools and HTTP routes |
 | [`docs/COST_MODEL.md`](docs/COST_MODEL.md) | Rate records and the pricing rules for each block, free tiers, ranges, drivers, compare |
 | [`docs/CLIENTS.md`](docs/CLIENTS.md) | MCP client configurations, local and deployed |
-| [`docs/BUILD_REPORT.md`](docs/BUILD_REPORT.md) | What the first build did, what it could not check, and the human steps left |
-| [`TASKS.md`](TASKS.md) | 30 numbered build tasks plus 7 human steps, each with files, details and checks |
+| [`docs/BUILD_REPORT.md`](docs/BUILD_REPORT.md) | What each build did, what it could not check, and what is left for a human |
+| [`TASKS.md`](TASKS.md) | Numbered build tasks plus the human steps, each with files, details and checks |
 | [`PROMPT.md`](PROMPT.md) | The single prompt to paste into Claude Code |
 | [`CLAUDE.md`](CLAUDE.md) | Rules every coding session follows |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Adding rates, templates and providers; running checks |
@@ -189,4 +235,4 @@ Paste the prompt from [`PROMPT.md`](PROMPT.md). Claude Code works through `TASKS
 
 ## Licence
 
-Apache-2.0. See [`LICENSE`](LICENSE).
+MIT. See [`LICENSE`](LICENSE).
