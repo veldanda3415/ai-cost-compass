@@ -32,7 +32,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T15 | Block: compute and runtime | Engine | T05, T11 | claude-code | done | |
 | T16 | Block: networking and operations, overhead line | Engine | T05, T11 | claude-code | done | |
 | T17 | Added services and catalog search | Engine | T09, T11 | claude-code | done | |
-| T18 | estimate(): three runs, summary, warnings, echo | Engine | T06, T12 to T17 | claude-code | todo | |
+| T18 | estimate(): three runs, summary, warnings, echo | Engine | T06, T12 to T17 | claude-code | done | |
 | T19 | Drivers | Engine | T18 | claude-code | todo | |
 | T20 | Compare | Engine | T18 | claude-code | todo | |
 | T21 | Golden tests, no-network test, CLI | Engine | T18 to T20 | claude-code | todo | |
