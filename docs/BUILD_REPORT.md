@@ -85,13 +85,13 @@ The branch was cloned into an empty temporary directory, and these commands were
 - **Real prices and totals.** No rate is filled in (H1), so no real dollar figure has been checked. All pricing logic is tested only against the TEST ONLY fixture.
 - **Google's worked examples.** The golden cases are placeholders (H2).
 - **The live Cloud Billing Catalog API.** No API key is available (H4). The client is tested on recorded responses in `tests/fixtures/catalog/`, and the five `prefer: catalog` rows use best-guess `catalog_match` patterns that need checking against the live catalog.
-- **GitHub workflows.** `refresh-prices.yml` and `release.yml` were checked only by parsing them and by a test of the release triggers. They have not been run on GitHub. CI (`ci.yml`) runs on the pull request.
+- **GitHub workflows.** `refresh-prices.yml` and `release.yml` were checked only by parsing them and by a test of the release triggers. They have not been run on GitHub. CI (`ci.yml`) passed on the pull request for Python 3.11 and 3.12.
 - **Docker Engine.** On this machine, `docker` is podman 5.7.0 behind the Docker CLI. The image was built with `docker build -t ai-cost-compass .` and run with `docker run -p 8080:8080`. It answered `/healthz` and `/estimate` with 200, served MCP at `/mcp`, and ran as a non-root user. It was not built with Docker Engine itself or by Cloud Build.
 - **`adk web` with a model.** `uv run adk web agent` started and served locally. No conversation was run, because there are no Gemini or Vertex AI credentials here, so the agent's behaviour with a real model is unchecked.
 - **ADK evals with a model.** `adk eval` needs model credentials and is billed. Only the eval files' loading, the validity of the expected requests and the custom metrics were tested.
 - **Deploys.** Nothing was deployed: no Cloud Run service and no Agent Engine instance (H6). Only the dry runs were checked.
 - **MCP clients.** The Claude Code, Claude Desktop and Gemini CLI configs in `docs/CLIENTS.md` were not tried in those clients (H7). The server was exercised with the MCP Python SDK client.
-- **Python 3.11 locally.** Only 3.12 was used locally; the CI matrix covers 3.11. `pip install` from the clone was also checked on Python 3.14.
+- **Python 3.11 locally.** Only 3.12 was used locally. CI passed on 3.11, and `pip install` from the clone was also checked on Python 3.14.
 
 ## Human steps left (H1 to H7)
 
