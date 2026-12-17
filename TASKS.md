@@ -28,7 +28,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T11 | Pricing core: free tiers, tiers, units | Engine | T09 | claude-code | done | |
 | T12 | Block: AI models | Engine | T05, T11 | claude-code | done | |
 | T13 | Block: knowledge and RAG | Engine | T05, T11 | claude-code | done | |
-| T14 | Block: data and analytics | Engine | T05, T11 | claude-code | todo | |
+| T14 | Block: data and analytics | Engine | T05, T11 | claude-code | done | |
 | T15 | Block: compute and runtime | Engine | T05, T11 | claude-code | todo | |
 | T16 | Block: networking and operations, overhead line | Engine | T05, T11 | claude-code | todo | |
 | T17 | Added services and catalog search | Engine | T09, T11 | claude-code | todo | |
