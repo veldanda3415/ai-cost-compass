@@ -16,6 +16,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Typing :: Typed",
 ]
 dependencies = [
@@ -49,6 +50,7 @@ Homepage = "https://github.com/veldanda3415/ai-cost-compass"
 Repository = "https://github.com/veldanda3415/ai-cost-compass"
 Issues = "https://github.com/veldanda3415/ai-cost-compass/issues"
 Changelog = "https://github.com/veldanda3415/ai-cost-compass/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/veldanda3415/ai-cost-compass/tree/main/docs"
 
 [project.scripts]
 ai-cost-compass = "ai_cost_compass.cli:main"
@@ -81,6 +83,9 @@ include = [
     "docs",
     "tests",
     "scripts",
+    "agent",
+    "deploy",
+    "Makefile",
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
