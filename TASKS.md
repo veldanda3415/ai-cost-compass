@@ -39,7 +39,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T22 | MCP server over stdio | MCP | T18 to T21 | claude-code | done | stdio server; protocol 2026-07-28 checked in auto and pinned modes (mcp 2.3.0) |
 | T23 | Stateless streamable HTTP and plain routes | MCP | T22 | claude-code | done | /mcp stateless (json_response); 11 tests; served via uvicorn locally |
 | T24 | Container and Cloud Run deploy script | MCP | T23 | claude-code | done | dry-run OK; image built with podman (docker CLI emulation), /healthz and /estimate answered 200, runs as uid 10001 |
-| T25 | ADK agent | Agent | T22 | claude-code | todo | |
+| T25 | ADK agent | Agent | T22 | claude-code | done | McpToolset stdio/HTTP+ID token; adk web started locally (no model call made: no credentials) |
 | T26 | ADK evaluation cases | Agent | T25 | claude-code | todo | |
 | T27 | Agent Engine deploy script | Agent | T24, T25 | claude-code | todo | |
 | T28 | README and contributor docs | Docs | T22 to T27 | claude-code | todo | |
