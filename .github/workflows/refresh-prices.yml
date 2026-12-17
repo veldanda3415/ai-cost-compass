@@ -1,0 +1,78 @@
+name: Refresh prices
+
+# Rebuilds the price snapshot from the curated rates and the Cloud Billing Catalog and opens a
+# pull request with what changed. It never commits to main.
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"  # Mondays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --all-extras
+
+      - name: Today
+        id: today
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Build snapshot
+        env:
+          GCP_PRICING_API_KEY: ${{ secrets.GCP_PRICING_API_KEY }}
+        run: |
+          uv run python scripts/build_snapshot.py --allow-unpriced --out "$RUNNER_TEMP/snapshot.json"
+
+      - name: Verify curated rates against the catalog
+        run: |
+          uv run python scripts/verify_rates.py --snapshot "$RUNNER_TEMP/snapshot.json" --report-only \
+            > "$RUNNER_TEMP/verify.md"
+
+      - name: Diff snapshots
+        id: diff
+        run: |
+          uv run python scripts/diff_snapshot.py \
+            src/ai_cost_compass/data/snapshot.json "$RUNNER_TEMP/snapshot.json" \
+            --github-output "$GITHUB_OUTPUT" \
+            --changelog rates/PRICE_CHANGELOG.md \
+            > "$RUNNER_TEMP/diff.md"
+          cat "$RUNNER_TEMP/diff.md"
+
+      - name: Prepare pull request
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          cp "$RUNNER_TEMP/snapshot.json" src/ai_cost_compass/data/snapshot.json
+          {
+            cat "$RUNNER_TEMP/diff.md"
+            echo
+            echo "## Curated vs catalog"
+            echo
+            cat "$RUNNER_TEMP/verify.md"
+          } > "$RUNNER_TEMP/body.md"
+
+      - name: Open pull request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: prices/refresh-${{ steps.today.outputs.date }}
+          title: "Price refresh ${{ steps.today.outputs.date }}"
+          commit-message: "Price refresh ${{ steps.today.outputs.date }}"
+          body-path: ${{ runner.temp }}/body.md
+          add-paths: |
+            src/ai_cost_compass/data/snapshot.json
+            rates/PRICE_CHANGELOG.md
+          delete-branch: true
