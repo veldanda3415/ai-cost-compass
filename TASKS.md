@@ -29,7 +29,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T12 | Block: AI models | Engine | T05, T11 | claude-code | done | |
 | T13 | Block: knowledge and RAG | Engine | T05, T11 | claude-code | done | |
 | T14 | Block: data and analytics | Engine | T05, T11 | claude-code | done | |
-| T15 | Block: compute and runtime | Engine | T05, T11 | claude-code | todo | |
+| T15 | Block: compute and runtime | Engine | T05, T11 | claude-code | done | |
 | T16 | Block: networking and operations, overhead line | Engine | T05, T11 | claude-code | todo | |
 | T17 | Added services and catalog search | Engine | T09, T11 | claude-code | todo | |
 | T18 | estimate(): three runs, summary, warnings, echo | Engine | T06, T12 to T17 | claude-code | todo | |
