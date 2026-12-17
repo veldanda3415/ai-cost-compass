@@ -36,7 +36,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T19 | Drivers | Engine | T18 | claude-code | done | |
 | T20 | Compare | Engine | T18 | claude-code | done | |
 | T21 | Golden tests, no-network test, CLI | Engine | T18 to T20 | claude-code | done | |
-| T22 | MCP server over stdio | MCP | T18 to T21 | claude-code | todo | |
+| T22 | MCP server over stdio | MCP | T18 to T21 | claude-code | done | stdio server; protocol 2026-07-28 checked in auto and pinned modes (mcp 2.3.0) |
 | T23 | Stateless streamable HTTP and plain routes | MCP | T22 | claude-code | todo | |
 | T24 | Container and Cloud Run deploy script | MCP | T23 | claude-code | todo | |
 | T25 | ADK agent | Agent | T22 | claude-code | todo | |
