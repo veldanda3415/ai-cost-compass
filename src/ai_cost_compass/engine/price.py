@@ -100,13 +100,14 @@ def free_allowance(rate: RateRecord) -> Decimal:
 
 def price_run(lines: list[BillableLine], store: RateStore, as_of: date) -> list[PricedLine]:
     """Price one run. Returns one ``PricedLine`` per input line, in input order."""
-    groups: dict[str, list[BillableLine]] = {}
+    # Group by rate id and recurrence: a one-time setup line never shares a monthly allowance.
+    groups: dict[tuple[str, str], list[BillableLine]] = {}
     for line in lines:
-        groups.setdefault(line.rate_id, []).append(line)
+        groups.setdefault((line.rate_id, line.recurrence), []).append(line)
 
     priced: dict[int, PricedLine] = {}
     index = {id(line): i for i, line in enumerate(lines)}
-    for rate_id, group in groups.items():
+    for (rate_id, _recurrence), group in groups.items():
         first = group[0]
         # RateNotFound propagates with the block and item that asked for the rate.
         rate = store.get_rate(rate_id, as_of, context=f"{first.block}/{first.item}")

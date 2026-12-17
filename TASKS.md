@@ -26,7 +26,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T09 | Snapshot builder, store, verify script | Rates | T07, T08 | claude-code | done | |
 | T10 | Weekly price refresh workflow | Rates | T02, T09 | claude-code | done | |
 | T11 | Pricing core: free tiers, tiers, units | Engine | T09 | claude-code | done | |
-| T12 | Block: AI models | Engine | T05, T11 | claude-code | todo | |
+| T12 | Block: AI models | Engine | T05, T11 | claude-code | done | |
 | T13 | Block: knowledge and RAG | Engine | T05, T11 | claude-code | todo | |
 | T14 | Block: data and analytics | Engine | T05, T11 | claude-code | todo | |
 | T15 | Block: compute and runtime | Engine | T05, T11 | claude-code | todo | |
