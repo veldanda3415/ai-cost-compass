@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "provider": "gcp",
+  "as_of": "2026-12-17",
+  "region": "us-central1",
+  "currency": "USD",
+  "workload": {
+    "template": "support_chatbot",
+    "conversations_per_day": 2000,
+    "turns_per_conversation": 6,
+    "days_per_month": 30
+  },
+  "blocks": {
+    "ai_models": {
+      "preset": {"model": "gemini-flash", "prompt_size": "medium", "answer_length": "short", "caching": "some", "tier": "standard"},
+      "advanced": [
+        {"item": "gemini.thinking_tokens_per_turn", "quantity": {"low": 0, "likely": 500, "high": 1500}}
+      ]
+    },
+    "knowledge": {
+      "preset": {"retrieval": "rag_engine", "corpus_size": "10gb", "refresh": "monthly", "web_grounding": "off"},
+      "advanced": []
+    },
+    "data": {
+      "preset": {"bigquery_pricing": "on_demand", "scanned_per_month": "1tb", "stored": "1tb", "dashboards": "none"},
+      "advanced": [
+        {"item": "bigquery.storage.long_term_gb", "quantity": 600}
+      ]
+    },
+    "compute": {
+      "preset": {"runs_on": "agent_engine", "size": "medium", "always_on": "scale_to_zero", "seconds_per_turn": "5"},
+      "advanced": []
+    },
+    "network_ops": {
+      "preset": {"exposure": "public_lb", "private_link": "ha_vpn", "egress": "low", "observability": "basic"},
+      "advanced": [
+        {"item": "network.vpn.tunnels", "quantity": 2}
+      ]
+    }
+  },
+  "extras": [
+    {"catalog_service": "Pub/Sub", "sku_id": "picked-from-search", "quantity": 200, "unit": "GiB"}
+  ]
+}
