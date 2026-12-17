@@ -1,0 +1,153 @@
+{
+  "$defs": {
+    "ChangedLine": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "After",
+          "type": "string"
+        },
+        "before": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Before",
+          "type": "string"
+        },
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "rate_id": {
+          "title": "Rate Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block",
+        "item",
+        "rate_id",
+        "before",
+        "after"
+      ],
+      "title": "ChangedLine",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Low, likely and high money values (strings in JSON).",
+      "properties": {
+        "high": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "High",
+          "type": "string"
+        },
+        "likely": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Likely",
+          "type": "string"
+        },
+        "low": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Low",
+          "type": "string"
+        }
+      },
+      "required": [
+        "low",
+        "likely",
+        "high"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "VariantResult": {
+      "additionalProperties": false,
+      "properties": {
+        "changed_lines": {
+          "items": {
+            "$ref": "#/$defs/ChangedLine"
+          },
+          "title": "Changed Lines",
+          "type": "array"
+        },
+        "delta": {
+          "$ref": "#/$defs/Range"
+        },
+        "monthly": {
+          "$ref": "#/$defs/Range"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "one_time_setup": {
+          "$ref": "#/$defs/Range"
+        },
+        "rank": {
+          "title": "Rank",
+          "type": "integer"
+        },
+        "unpriced_lines": {
+          "title": "Unpriced Lines",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "rank",
+        "monthly",
+        "one_time_setup",
+        "delta",
+        "unpriced_lines"
+      ],
+      "title": "VariantResult",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "base": {
+      "$ref": "#/$defs/VariantResult"
+    },
+    "currency": {
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "disclaimer": {
+      "default": "List prices as of the snapshot date. No negotiated discounts, committed use or credits.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "snapshot_date": {
+      "format": "date",
+      "title": "Snapshot Date",
+      "type": "string"
+    },
+    "variants": {
+      "items": {
+        "$ref": "#/$defs/VariantResult"
+      },
+      "title": "Variants",
+      "type": "array"
+    }
+  },
+  "required": [
+    "base",
+    "variants",
+    "snapshot_date",
+    "as_of"
+  ],
+  "title": "CompareResult",
+  "type": "object"
+}

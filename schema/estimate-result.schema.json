@@ -1,0 +1,459 @@
+{
+  "$defs": {
+    "BiggestLine": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "likely": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Likely",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "block",
+        "label",
+        "likely"
+      ],
+      "title": "BiggestLine",
+      "type": "object"
+    },
+    "BlockTotal": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "high": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "High",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "likely": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Likely",
+          "type": "string"
+        },
+        "low": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Low",
+          "type": "string"
+        },
+        "share_of_likely": {
+          "title": "Share Of Likely",
+          "type": "number"
+        }
+      },
+      "required": [
+        "block",
+        "label",
+        "low",
+        "likely",
+        "high",
+        "share_of_likely"
+      ],
+      "title": "BlockTotal",
+      "type": "object"
+    },
+    "CostLine": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "cost": {
+          "$ref": "#/$defs/Range"
+        },
+        "free_tier_used": {
+          "$ref": "#/$defs/RunValues"
+        },
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "curated",
+            "catalog",
+            "derived"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "priced": {
+          "title": "Priced",
+          "type": "boolean"
+        },
+        "quantity": {
+          "$ref": "#/$defs/RunValues"
+        },
+        "quantity_source": {
+          "enum": [
+            "template",
+            "preset",
+            "user",
+            "derived"
+          ],
+          "title": "Quantity Source",
+          "type": "string"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rate"
+        },
+        "rate_id": {
+          "title": "Rate Id",
+          "type": "string"
+        },
+        "rate_unit": {
+          "title": "Rate Unit",
+          "type": "string"
+        },
+        "recurrence": {
+          "enum": [
+            "monthly",
+            "one_time"
+          ],
+          "title": "Recurrence",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Url"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "verified_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verified On"
+        }
+      },
+      "required": [
+        "block",
+        "item",
+        "label",
+        "quantity",
+        "unit",
+        "rate_id",
+        "rate",
+        "rate_unit",
+        "free_tier_used",
+        "cost",
+        "recurrence",
+        "quantity_source",
+        "origin",
+        "source_url",
+        "verified_on",
+        "priced"
+      ],
+      "title": "CostLine",
+      "type": "object"
+    },
+    "Driver": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "monthly_swing": {
+          "anyOf": [
+            {
+              "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Monthly Swing"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "block",
+        "monthly_swing",
+        "note"
+      ],
+      "title": "Driver",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Low, likely and high money values (strings in JSON).",
+      "properties": {
+        "high": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "High",
+          "type": "string"
+        },
+        "likely": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Likely",
+          "type": "string"
+        },
+        "low": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Low",
+          "type": "string"
+        }
+      },
+      "required": [
+        "low",
+        "likely",
+        "high"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "RunValues": {
+      "additionalProperties": false,
+      "description": "A quantity per run. Not necessarily ordered: a line's quantity can be largest in the low\nrun (for example cached tokens when cache share has cost direction ``down``).",
+      "properties": {
+        "high": {
+          "minimum": 0,
+          "title": "High",
+          "type": "number"
+        },
+        "likely": {
+          "minimum": 0,
+          "title": "Likely",
+          "type": "number"
+        },
+        "low": {
+          "minimum": 0,
+          "title": "Low",
+          "type": "number"
+        }
+      },
+      "required": [
+        "low",
+        "likely",
+        "high"
+      ],
+      "title": "RunValues",
+      "type": "object"
+    },
+    "Summary": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "currency": {
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "disclaimer": {
+          "default": "List prices as of the snapshot date. No negotiated discounts, committed use or credits.",
+          "title": "Disclaimer",
+          "type": "string"
+        },
+        "exact_monthly": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "monthly": {
+          "$ref": "#/$defs/Range"
+        },
+        "one_time_setup": {
+          "$ref": "#/$defs/Range"
+        },
+        "per_1000_conversations": {
+          "$ref": "#/$defs/Range"
+        },
+        "per_conversation": {
+          "$ref": "#/$defs/Range"
+        },
+        "snapshot_date": {
+          "format": "date",
+          "title": "Snapshot Date",
+          "type": "string"
+        },
+        "unpriced_lines": {
+          "title": "Unpriced Lines",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "monthly",
+        "per_conversation",
+        "per_1000_conversations",
+        "one_time_setup",
+        "snapshot_date",
+        "as_of",
+        "unpriced_lines"
+      ],
+      "title": "Summary",
+      "type": "object"
+    },
+    "Warning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/WarningCode"
+        },
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "rate_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rate Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Warning",
+      "type": "object"
+    },
+    "WarningCode": {
+      "enum": [
+        "rate_changes_soon",
+        "long_context",
+        "quantity_out_of_bounds",
+        "catalog_match_by_name",
+        "unpriced_rates",
+        "estimated_network_overhead",
+        "wide_range"
+      ],
+      "title": "WarningCode",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "biggest_line": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BiggestLine"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "blocks": {
+      "items": {
+        "$ref": "#/$defs/BlockTotal"
+      },
+      "title": "Blocks",
+      "type": "array"
+    },
+    "drivers": {
+      "items": {
+        "$ref": "#/$defs/Driver"
+      },
+      "title": "Drivers",
+      "type": "array"
+    },
+    "echo": {
+      "additionalProperties": true,
+      "title": "Echo",
+      "type": "object"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/CostLine"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "summary": {
+      "$ref": "#/$defs/Summary"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/Warning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "summary",
+    "blocks",
+    "lines"
+  ],
+  "title": "EstimateResult",
+  "type": "object"
+}
