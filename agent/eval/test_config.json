@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": {
+      "threshold": 1.0,
+      "match_type": "IN_ORDER",
+      "ignore_args": true
+    },
+    "request_fields_match": 1.0,
+    "response_mentions": 1.0
+  },
+  "custom_metrics": {
+    "request_fields_match": {
+      "code_config": {
+        "name": "cost_architect.eval_metrics.request_fields_match"
+      },
+      "description": "The estimate request carries the case's key fields (template, conversations_per_day, retrieval, bigquery_pricing)."
+    },
+    "response_mentions": {
+      "code_config": {
+        "name": "cost_architect.eval_metrics.response_mentions"
+      },
+      "description": "The final reply mentions low, likely, high and list prices."
+    }
+  }
+}

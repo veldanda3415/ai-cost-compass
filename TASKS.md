@@ -40,7 +40,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T23 | Stateless streamable HTTP and plain routes | MCP | T22 | claude-code | done | /mcp stateless (json_response); 11 tests; served via uvicorn locally |
 | T24 | Container and Cloud Run deploy script | MCP | T23 | claude-code | done | dry-run OK; image built with podman (docker CLI emulation), /healthz and /estimate answered 200, runs as uid 10001 |
 | T25 | ADK agent | Agent | T22 | claude-code | done | McpToolset stdio/HTTP+ID token; adk web started locally (no model call made: no credentials) |
-| T26 | ADK evaluation cases | Agent | T25 | claude-code | todo | |
+| T26 | ADK evaluation cases | Agent | T25 | claude-code | done | 3 cases; loads with ADK loader; custom metrics for request fields and response; adk eval is a human run |
 | T27 | Agent Engine deploy script | Agent | T24, T25 | claude-code | todo | |
 | T28 | README and contributor docs | Docs | T22 to T27 | claude-code | todo | |
 | T29 | Packaging and release workflow | Release | T28 | claude-code | todo | |
