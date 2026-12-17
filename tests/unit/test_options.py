@@ -129,12 +129,12 @@ def test_preset_settings_are_advanced_items_and_not_shared_between_dropdowns() -
                     assert owner.setdefault(item, dropdown_id) == dropdown_id, item
 
 
-def test_every_preset_setting_has_todo_tune_comment() -> None:
+def test_presets_are_tuned_and_their_basis_is_documented() -> None:
     setting_line = re.compile(r"^\s+[\w.]+: \{low: ")
     lines = [line for line in OPTIONS_TEXT.splitlines() if setting_line.match(line)]
     assert len(lines) > 50
-    for line in lines:
-        assert "# TODO tune" in line, line
+    assert "TODO" not in OPTIONS_TEXT
+    assert "# Basis for the presets" in OPTIONS_TEXT
 
 
 def test_every_template_loads_and_names_existing_values() -> None:

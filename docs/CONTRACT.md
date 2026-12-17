@@ -81,7 +81,7 @@ blocks:
           medium:
             label: Medium
             sets:
-              gemini.input_tokens_per_turn: {low: 1500, likely: 3000, high: 6000, unit: tokens, cost_direction: up}  # TODO tune
+              gemini.input_tokens_per_turn: {low: 1500, likely: 3000, high: 6000, unit: tokens, cost_direction: up}
           small: { ... }
           large: { ... }
     advanced:
@@ -94,7 +94,7 @@ blocks:
 Rules:
 
 - Every preset value lists the quantities it sets, each with `low`, `likely`, `high`, `unit` and `cost_direction` (`up` means more of it costs more; `down` means more of it costs less, such as cache hit share).
-- Every number carries a `# TODO tune` comment until a human tunes it.
+- The basis for the preset numbers is written at the top of the options file; change them when real traffic is known.
 - The `model` dropdown under `ai_models` has no fixed list: its values come from the Gemini models present in the snapshot, so it never goes stale. The options file holds only its default (`gemini-flash`) and the aliases (`gemini-flash`, `gemini-flash-lite`, `gemini-pro`) mapped to model ids in the snapshot.
 
 ### Dropdowns per block (default first)
