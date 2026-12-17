@@ -23,7 +23,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T06 | Result models, schema export, example | Contract | T03, T05 | claude-code | done | |
 | T07 | Rate records, curated placeholders, rate map | Rates | T03, T04 | claude-code | done | |
 | T08 | Billing Catalog client and allow-list | Rates | T07 | claude-code | done | |
-| T09 | Snapshot builder, store, verify script | Rates | T07, T08 | claude-code | todo | |
+| T09 | Snapshot builder, store, verify script | Rates | T07, T08 | claude-code | done | |
 | T10 | Weekly price refresh workflow | Rates | T02, T09 | claude-code | todo | |
 | T11 | Pricing core: free tiers, tiers, units | Engine | T09 | claude-code | todo | |
 | T12 | Block: AI models | Engine | T05, T11 | claude-code | todo | |
