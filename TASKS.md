@@ -15,27 +15,27 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 
 | # | Task | Phase | Depends on | Owner | Status | Notes |
 |---|---|---|---|---|---|---|
-| T01 | Repo scaffold and tooling | Setup | none | claude-code | done | |
-| T02 | CI workflow | Setup | T01 | claude-code | done | |
-| T03 | Request models | Contract | T01 | claude-code | done | |
-| T04 | Options file and templates | Contract | T03 | claude-code | done | |
-| T05 | Resolver | Contract | T03, T04 | claude-code | done | |
-| T06 | Result models, schema export, example | Contract | T03, T05 | claude-code | done | |
-| T07 | Rate records, curated placeholders, rate map | Rates | T03, T04 | claude-code | done | |
-| T08 | Billing Catalog client and allow-list | Rates | T07 | claude-code | done | |
-| T09 | Snapshot builder, store, verify script | Rates | T07, T08 | claude-code | done | |
-| T10 | Weekly price refresh workflow | Rates | T02, T09 | claude-code | done | |
-| T11 | Pricing core: free tiers, tiers, units | Engine | T09 | claude-code | done | |
-| T12 | Block: AI models | Engine | T05, T11 | claude-code | done | |
-| T13 | Block: knowledge and RAG | Engine | T05, T11 | claude-code | done | |
-| T14 | Block: data and analytics | Engine | T05, T11 | claude-code | done | |
-| T15 | Block: compute and runtime | Engine | T05, T11 | claude-code | done | |
-| T16 | Block: networking and operations, overhead line | Engine | T05, T11 | claude-code | done | |
-| T17 | Added services and catalog search | Engine | T09, T11 | claude-code | done | |
-| T18 | estimate(): three runs, summary, warnings, echo | Engine | T06, T12 to T17 | claude-code | done | |
-| T19 | Drivers | Engine | T18 | claude-code | done | |
-| T20 | Compare | Engine | T18 | claude-code | done | |
-| T21 | Golden tests, no-network test, CLI | Engine | T18 to T20 | claude-code | done | |
+| T01 | Repo scaffold and tooling | Setup | none | claude-code | done | uv sync, ruff, pytest OK; Python 3.12 pinned in .python-version |
+| T02 | CI workflow | Setup | T01 | claude-code | done | workflow YAML parses; matrix 3.11 and 3.12 runs on the PR |
+| T03 | Request models | Contract | T01 | claude-code | done | request models; quantities are JSON numbers |
+| T04 | Options file and templates | Contract | T03 | claude-code | done | options.yaml and 5 templates; preset numbers marked TODO tune (H3) |
+| T05 | Resolver | Contract | T03, T04 | claude-code | done | resolver layers template, preset, advanced, extras |
+| T06 | Result models, schema export, example | Contract | T03, T05 | claude-code | done | 4 JSON Schemas in schema/, drift check clean |
+| T07 | Rate records, curated placeholders, rate map | Rates | T03, T04 | claude-code | done | 141 placeholder rates, all price_usd null with TODO (H1) |
+| T08 | Billing Catalog client and allow-list | Rates | T07 | claude-code | done | tested on recorded API responses; live API not called (H4) |
+| T09 | Snapshot builder, store, verify script | Rates | T07, T08 | claude-code | done | strict build fails with 158 gaps as expected; offline allow-unpriced snapshot committed |
+| T10 | Weekly price refresh workflow | Rates | T02, T09 | claude-code | done | workflow YAML parses; not run on GitHub (needs H4 secret) |
+| T11 | Pricing core: free tiers, tiers, units | Engine | T09 | claude-code | done | free tiers, tiers, units in Decimal |
+| T12 | Block: AI models | Engine | T05, T11 | claude-code | done | tested on TEST ONLY fixture rates |
+| T13 | Block: knowledge and RAG | Engine | T05, T11 | claude-code | done | tested on TEST ONLY fixture rates |
+| T14 | Block: data and analytics | Engine | T05, T11 | claude-code | done | tested on TEST ONLY fixture rates |
+| T15 | Block: compute and runtime | Engine | T05, T11 | claude-code | done | tested on TEST ONLY fixture rates |
+| T16 | Block: networking and operations, overhead line | Engine | T05, T11 | claude-code | done | overhead line replaces preset LB and egress at defaults |
+| T17 | Added services and catalog search | Engine | T09, T11 | claude-code | done | catalog empty in bundled snapshot until H4; extras then show as unpriced |
+| T18 | estimate(): three runs, summary, warnings, echo | Engine | T06, T12 to T17 | claude-code | done | three full runs; warnings; echo |
+| T19 | Drivers | Engine | T18 | claude-code | done | unpriced drivers reported with monthly_swing null |
+| T20 | Compare | Engine | T18 | claude-code | done | 1 to 6 variants, ranked by likely |
+| T21 | Golden tests, no-network test, CLI | Engine | T18 to T20 | claude-code | done | golden cases are TODO placeholders and skip until H2; no-network test passes |
 | T22 | MCP server over stdio | MCP | T18 to T21 | claude-code | done | stdio server; protocol 2026-07-28 checked in auto and pinned modes (mcp 2.3.0) |
 | T23 | Stateless streamable HTTP and plain routes | MCP | T22 | claude-code | done | /mcp stateless (json_response); 11 tests; served via uvicorn locally |
 | T24 | Container and Cloud Run deploy script | MCP | T23 | claude-code | done | dry-run OK; image built with podman (docker CLI emulation), /healthz and /estimate answered 200, runs as uid 10001 |
@@ -44,7 +44,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T27 | Agent Engine deploy script | Agent | T24, T25 | claude-code | done | wraps adk deploy agent_engine (ADK 2.17); dry run tested with sockets disabled |
 | T28 | README and contributor docs | Docs | T22 to T27 | claude-code | done | README quick start (uv, uvx --from ., pip) checked locally; CLIENTS.md; CONTRIBUTING.md |
 | T29 | Packaging and release workflow | Release | T28 | claude-code | done | uv build OK; wheel installed in fresh venv, sources works; wheel has snapshot, YAML, changelog |
-| T30 | Fresh-clone check and build report | Release | all above | claude-code | todo | |
+| T30 | Fresh-clone check and build report | Release | all above | claude-code | done | fresh clone: all listed commands pass; docs/BUILD_REPORT.md written |
 | H1 | Fill and verify every curated rate | Human | T07 | ravi | todo | |
 | H2 | Paste Google's worked pricing examples into golden tests | Human | T21 | ravi | todo | |
 | H3 | Tune preset numbers in options.yaml | Human | T04 | ravi | todo | |
