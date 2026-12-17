@@ -69,6 +69,9 @@ artifacts = [
     "src/ai_cost_compass/providers/**/*.yaml",
 ]
 
+[tool.hatch.build.targets.wheel.force-include]
+"rates/PRICE_CHANGELOG.md" = "ai_cost_compass/data/PRICE_CHANGELOG.md"
+
 [tool.hatch.build.targets.sdist]
 include = [
     "src/ai_cost_compass",
