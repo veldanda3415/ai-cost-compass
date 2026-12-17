@@ -21,7 +21,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T04 | Options file and templates | Contract | T03 | claude-code | done | |
 | T05 | Resolver | Contract | T03, T04 | claude-code | done | |
 | T06 | Result models, schema export, example | Contract | T03, T05 | claude-code | done | |
-| T07 | Rate records, curated placeholders, rate map | Rates | T03, T04 | claude-code | todo | |
+| T07 | Rate records, curated placeholders, rate map | Rates | T03, T04 | claude-code | done | |
 | T08 | Billing Catalog client and allow-list | Rates | T07 | claude-code | todo | |
 | T09 | Snapshot builder, store, verify script | Rates | T07, T08 | claude-code | todo | |
 | T10 | Weekly price refresh workflow | Rates | T02, T09 | claude-code | todo | |

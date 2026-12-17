@@ -1,0 +1,110 @@
+# Curated rates: Operations: Cloud Logging, Cloud Trace, Cloud Monitoring, Model Armor.
+#
+# Every price_usd is null until a human copies it from source_url and stamps
+# verified_on and verified_by (task H1). Never invent a price.
+
+rates:
+- id: gcp.cloud_logging.ingest
+  provider: gcp
+  family: operations
+  product: Cloud Logging
+  dimension: gb_ingested
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: GiB
+    scope: project
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/stackdriver/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/stackdriver/pricing and verify'
+  origin: curated
+- id: gcp.cloud_trace.spans
+  provider: gcp
+  family: operations
+  product: Cloud Trace
+  dimension: span
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: spans
+  unit_size: 1000000
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: spans
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/stackdriver/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/stackdriver/pricing and verify'
+  origin: curated
+- id: gcp.cloud_monitoring.metric_ingest
+  provider: gcp
+  family: operations
+  product: Cloud Monitoring
+  dimension: mib_ingested
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: MiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: MiB
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/stackdriver/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/stackdriver/pricing and verify'
+  origin: curated
+- id: gcp.model_armor.tokens
+  provider: gcp
+  family: operations
+  product: Model Armor
+  dimension: tokens_screened
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: tokens
+  unit_size: 1000000
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: tokens
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/security-command-center/pricing#model-armor
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/security-command-center/pricing#model-armor and verify'
+  origin: curated

@@ -1,0 +1,199 @@
+# Curated rates: Knowledge and RAG: embeddings, RAG Engine, Vector Search, Agent Search.
+#
+# Every price_usd is null until a human copies it from source_url and stamps
+# verified_on and verified_by (task H1). Never invent a price.
+
+rates:
+- id: gcp.embeddings.gemini-embedding-001.input
+  provider: gcp
+  family: knowledge
+  product: Gemini Embedding
+  model: gemini-embedding-001
+  dimension: input
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: tokens
+  unit_size: 1000000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#embedding-models
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#embedding-models and
+    verify. If the page prices per 1,000 characters, convert or change the unit'
+  origin: curated
+- id: gcp.embeddings.text-embedding-005.input
+  provider: gcp
+  family: knowledge
+  product: Text Embedding 005
+  model: text-embedding-005
+  dimension: input
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: tokens
+  unit_size: 1000000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#embedding-models
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#embedding-models and
+    verify. If the page prices per 1,000 characters, convert or change the unit'
+  origin: curated
+- id: gcp.rag_engine.us-central1.retrieval_query
+  provider: gcp
+  family: knowledge
+  product: Vertex AI RAG Engine
+  dimension: request
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: queries
+  unit_size: 1000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#rag-engine
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#rag-engine and verify'
+  origin: curated
+- id: gcp.rag_engine.us-central1.index_storage
+  provider: gcp
+  family: knowledge
+  product: Vertex AI RAG Engine
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#rag-engine
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#rag-engine and verify'
+  origin: curated
+- id: gcp.vector_search.us-central1.index_storage
+  provider: gcp
+  family: knowledge
+  product: Vector Search
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/pricing#vector-search
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vector-search and verify'
+  origin: curated
+- id: gcp.vector_search.us-central1.node_hour
+  provider: gcp
+  family: knowledge
+  product: Vector Search
+  dimension: node_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: node_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/pricing#vector-search
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vector-search and verify'
+  origin: curated
+- id: gcp.vector_search.us-central1.query
+  provider: gcp
+  family: knowledge
+  product: Vector Search
+  dimension: request
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: queries
+  unit_size: 1000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/pricing#vector-search
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vector-search and verify'
+  origin: curated
+- id: gcp.agent_search.global.query
+  provider: gcp
+  family: knowledge
+  product: Vertex AI Search (Agent Search)
+  dimension: request
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: queries
+  unit_size: 1000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/generative-ai-app-builder/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/generative-ai-app-builder/pricing and verify'
+  origin: curated
+- id: gcp.agent_search.global.index_storage
+  provider: gcp
+  family: knowledge
+  product: Vertex AI Search (Agent Search)
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/generative-ai-app-builder/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/generative-ai-app-builder/pricing and verify'
+  origin: curated

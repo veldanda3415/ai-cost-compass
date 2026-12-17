@@ -1,0 +1,74 @@
+# Curated rates: Grounding: Google Search, Web Grounding for Enterprise, your own data.
+#
+# Every price_usd is null until a human copies it from source_url and stamps
+# verified_on and verified_by (task H1). Never invent a price.
+
+rates:
+- id: gcp.grounding.google_search.query
+  provider: gcp
+  family: grounding
+  product: Grounding with Google Search
+  dimension: grounding_query
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: queries
+  unit_size: 1000
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: queries
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding and verify'
+  origin: curated
+- id: gcp.grounding.enterprise_web.query
+  provider: gcp
+  family: grounding
+  product: Web Grounding for Enterprise
+  dimension: grounding_query
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: queries
+  unit_size: 1000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding and verify'
+  origin: curated
+- id: gcp.grounding.own_data.prompt
+  provider: gcp
+  family: grounding
+  product: Grounding with your data
+  dimension: grounded_prompt
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: prompts
+  unit_size: 1000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding and verify'
+  origin: curated

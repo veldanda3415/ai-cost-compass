@@ -1,0 +1,413 @@
+# Curated rates: Networking: load balancing, API Gateway, Cloud Armor, VPN, Interconnect, NAT, DNS, PSC, egress.
+#
+# Every price_usd is null until a human copies it from source_url and stamps
+# verified_on and verified_by (task H1). Never invent a price.
+
+rates:
+- id: gcp.network.us-central1.lb_forwarding_rule_hour
+  provider: gcp
+  family: network
+  product: Cloud Load Balancing
+  dimension: rule_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: rule_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vpc/network-pricing#lb
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing#lb and verify'
+  origin: curated
+- id: gcp.network.us-central1.lb_data_processed
+  provider: gcp
+  family: network
+  product: Cloud Load Balancing
+  dimension: gb_processed
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vpc/network-pricing#lb
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing#lb and verify'
+  origin: curated
+- id: gcp.api_gateway.calls
+  provider: gcp
+  family: network
+  product: API Gateway
+  dimension: request
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: calls
+  unit_size: 1000000
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: calls
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/api-gateway/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/api-gateway/pricing and verify'
+  origin: curated
+- id: gcp.cloud_armor.policy_month
+  provider: gcp
+  family: network
+  product: Cloud Armor
+  dimension: policy_month
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: policies
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/armor/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/armor/pricing and verify'
+  origin: curated
+- id: gcp.cloud_armor.rule_month
+  provider: gcp
+  family: network
+  product: Cloud Armor
+  dimension: rule_month
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: rules
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/armor/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/armor/pricing and verify'
+  origin: curated
+- id: gcp.cloud_armor.requests
+  provider: gcp
+  family: network
+  product: Cloud Armor
+  dimension: request
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: requests
+  unit_size: 1000000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/armor/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/armor/pricing and verify'
+  origin: curated
+- id: gcp.network.us-central1.vpn_tunnel_hour
+  provider: gcp
+  family: network
+  product: Cloud VPN (HA VPN)
+  dimension: tunnel_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: tunnel_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/network-connectivity/docs/vpn/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/network-connectivity/docs/vpn/pricing and verify'
+  origin: curated
+- id: gcp.network.us-central1.vpn_egress
+  provider: gcp
+  family: network
+  product: Cloud VPN (HA VPN)
+  dimension: gb_out
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/network-connectivity/docs/vpn/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/network-connectivity/docs/vpn/pricing and verify'
+  origin: curated
+- id: gcp.network.us-central1.interconnect_attachment_hour
+  provider: gcp
+  family: network
+  product: Cloud Interconnect
+  dimension: attachment_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: gbps_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/network-connectivity/docs/interconnect/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/network-connectivity/docs/interconnect/pricing and
+    verify. Priced per attachment-hour per Gbps of capacity; pick the capacity row that matches'
+  origin: curated
+- id: gcp.network.us-central1.interconnect_egress
+  provider: gcp
+  family: network
+  product: Cloud Interconnect
+  dimension: gb_out
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/network-connectivity/docs/interconnect/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/network-connectivity/docs/interconnect/pricing and
+    verify'
+  origin: curated
+- id: gcp.network.us-central1.nat_gateway_hour
+  provider: gcp
+  family: network
+  product: Cloud NAT
+  dimension: gateway_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: gateway_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/nat/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/nat/pricing and verify'
+  origin: curated
+- id: gcp.network.us-central1.nat_data_processed
+  provider: gcp
+  family: network
+  product: Cloud NAT
+  dimension: gb_processed
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/nat/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/nat/pricing and verify'
+  origin: curated
+- id: gcp.cloud_dns.zone_month
+  provider: gcp
+  family: network
+  product: Cloud DNS
+  dimension: zone_month
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: zones
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/dns/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/dns/pricing and verify'
+  origin: curated
+- id: gcp.cloud_dns.queries
+  provider: gcp
+  family: network
+  product: Cloud DNS
+  dimension: request
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: queries
+  unit_size: 1000000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/dns/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/dns/pricing and verify'
+  origin: curated
+- id: gcp.network.us-central1.psc_endpoint_hour
+  provider: gcp
+  family: network
+  product: Private Service Connect
+  dimension: endpoint_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: endpoint_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vpc/network-pricing#psc
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing#psc and verify'
+  origin: curated
+- id: gcp.network.us-central1.psc_data_processed
+  provider: gcp
+  family: network
+  product: Private Service Connect
+  dimension: gb_processed
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vpc/network-pricing#psc
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing#psc and verify'
+  origin: curated
+- id: gcp.network.us-central1.egress.intra_region
+  provider: gcp
+  family: network
+  product: Network egress
+  dimension: gb_out
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vpc/network-pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing and verify'
+  origin: curated
+- id: gcp.network.us-central1.egress.inter_region
+  provider: gcp
+  family: network
+  product: Network egress
+  dimension: gb_out
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vpc/network-pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing and verify'
+  origin: curated
+- id: gcp.network.us-central1.egress.internet
+  provider: gcp
+  family: network
+  product: Network egress
+  dimension: gb_out
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vpc/network-pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing and verify. Internet egress is
+    tiered; fill tiers rather than price_usd'
+  origin: curated

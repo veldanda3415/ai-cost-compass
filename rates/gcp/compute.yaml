@@ -1,0 +1,355 @@
+# Curated rates: Compute and runtime: Agent Engine, Sessions, Memory Bank, Cloud Run, GKE Autopilot.
+#
+# Every price_usd is null until a human copies it from source_url and stamps
+# verified_on and verified_by (task H1). Never invent a price.
+
+rates:
+- id: gcp.agent_engine.us-central1.vcpu_hour
+  provider: gcp
+  family: compute
+  product: Vertex AI Agent Engine
+  dimension: vcpu_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: vcpu_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: vcpu_hours
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  origin: curated
+- id: gcp.agent_engine.us-central1.gib_hour
+  provider: gcp
+  family: compute
+  product: Vertex AI Agent Engine
+  dimension: gib_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: gib_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: gib_hours
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  origin: curated
+- id: gcp.agent_engine.us-central1.session_event
+  provider: gcp
+  family: compute
+  product: Agent Engine Sessions
+  dimension: request
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: events
+  unit_size: 1000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  origin: curated
+- id: gcp.agent_engine.us-central1.memory_retrieval
+  provider: gcp
+  family: compute
+  product: Agent Engine Memory Bank
+  dimension: request
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: operations
+  unit_size: 1000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  origin: curated
+- id: gcp.agent_engine.us-central1.memory_write
+  provider: gcp
+  family: compute
+  product: Agent Engine Memory Bank
+  dimension: request
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: operations
+  unit_size: 1000
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  origin: curated
+- id: gcp.agent_engine.us-central1.memory_storage
+  provider: gcp
+  family: compute
+  product: Agent Engine Memory Bank
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  origin: curated
+- id: gcp.cloud_run.us-central1.vcpu_second.request_based
+  provider: gcp
+  family: compute
+  product: Cloud Run
+  dimension: vcpu_second
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: vcpu_seconds
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: vcpu_seconds
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/run/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify. catalog_match is a best guess:
+    confirm the SKU description in the catalog'
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Run
+    description: ^Services CPU \(Request-based billing\) in us-central1$
+    region: us-central1
+- id: gcp.cloud_run.us-central1.gib_second.request_based
+  provider: gcp
+  family: compute
+  product: Cloud Run
+  dimension: gib_second
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: gib_seconds
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: gib_seconds
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/run/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify. catalog_match is a best guess:
+    confirm the SKU description in the catalog'
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Run
+    description: ^Services Memory \(Request-based billing\) in us-central1$
+    region: us-central1
+- id: gcp.cloud_run.us-central1.vcpu_second.instance_based
+  provider: gcp
+  family: compute
+  product: Cloud Run
+  dimension: vcpu_second
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: vcpu_seconds
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/run/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify. catalog_match is a best guess:
+    confirm the SKU description in the catalog'
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Run
+    description: ^Services CPU \(Instance-based billing\) in us-central1$
+    region: us-central1
+- id: gcp.cloud_run.us-central1.gib_second.instance_based
+  provider: gcp
+  family: compute
+  product: Cloud Run
+  dimension: gib_second
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: gib_seconds
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/run/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify. catalog_match is a best guess:
+    confirm the SKU description in the catalog'
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Run
+    description: ^Services Memory \(Instance-based billing\) in us-central1$
+    region: us-central1
+- id: gcp.cloud_run.us-central1.requests
+  provider: gcp
+  family: compute
+  product: Cloud Run
+  dimension: request
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: requests
+  unit_size: 1000000
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: requests
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/run/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify'
+  origin: curated
+- id: gcp.gke_autopilot.us-central1.vcpu_hour
+  provider: gcp
+  family: compute
+  product: GKE Autopilot
+  dimension: vcpu_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: vcpu_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/kubernetes-engine/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/kubernetes-engine/pricing and verify'
+  origin: curated
+- id: gcp.gke_autopilot.us-central1.gib_hour
+  provider: gcp
+  family: compute
+  product: GKE Autopilot
+  dimension: gib_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: gib_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/kubernetes-engine/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/kubernetes-engine/pricing and verify'
+  origin: curated
+- id: gcp.gke.cluster_management_hour
+  provider: gcp
+  family: compute
+  product: GKE cluster management fee
+  dimension: cluster_hour
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: cluster_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: cluster_hours
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/kubernetes-engine/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/kubernetes-engine/pricing and verify. The free tier
+    is a monthly credit; enter it as cluster-hours'
+  origin: curated

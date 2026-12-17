@@ -1,0 +1,331 @@
+# Curated rates: BigQuery, Cloud Storage and Looker Studio Pro.
+#
+# Every price_usd is null until a human copies it from source_url and stamps
+# verified_on and verified_by (task H1). Never invent a price.
+
+rates:
+- id: gcp.bigquery.us-central1.on_demand_scan
+  provider: gcp
+  family: data
+  product: BigQuery
+  dimension: tib_scanned
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: TiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: TiB
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/bigquery/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify. catalog_match is a best
+    guess: confirm the SKU description in the catalog'
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: BigQuery
+    description: ^Analysis \(us-central1\)$
+    region: us-central1
+- id: gcp.bigquery.us-central1.slot_hour.standard
+  provider: gcp
+  family: data
+  product: BigQuery Standard edition
+  dimension: slot_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: slot_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/bigquery/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  origin: curated
+- id: gcp.bigquery.us-central1.slot_hour.enterprise
+  provider: gcp
+  family: data
+  product: BigQuery Enterprise edition
+  dimension: slot_hour
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: slot_hours
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/bigquery/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  origin: curated
+- id: gcp.bigquery.us-central1.storage.active.logical
+  provider: gcp
+  family: data
+  product: BigQuery storage
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: GiB_month
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/bigquery/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  origin: curated
+- id: gcp.bigquery.us-central1.storage.active.physical
+  provider: gcp
+  family: data
+  product: BigQuery storage
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: GiB_month
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/bigquery/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  origin: curated
+- id: gcp.bigquery.us-central1.storage.long_term.logical
+  provider: gcp
+  family: data
+  product: BigQuery storage
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/bigquery/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  origin: curated
+- id: gcp.bigquery.us-central1.storage.long_term.physical
+  provider: gcp
+  family: data
+  product: BigQuery storage
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/bigquery/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  origin: curated
+- id: gcp.bigquery.us-central1.streaming_insert
+  provider: gcp
+  family: data
+  product: BigQuery streaming inserts
+  dimension: gib_ingested
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/bigquery/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  origin: curated
+- id: gcp.bigquery.us-central1.storage_write_api
+  provider: gcp
+  family: data
+  product: BigQuery Storage Write API
+  dimension: gib_ingested
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: GiB
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/bigquery/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  origin: curated
+- id: gcp.gcs.us-central1.storage.standard
+  provider: gcp
+  family: data
+  product: Cloud Storage Standard
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier:
+    quantity: null
+    unit: GiB_month
+    scope: billing_account
+    period: month
+    notes: 'TODO: fill the free monthly allowance from the pricing page'
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/storage/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/storage/pricing and verify'
+  origin: curated
+- id: gcp.gcs.us-central1.storage.nearline
+  provider: gcp
+  family: data
+  product: Cloud Storage Nearline
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/storage/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/storage/pricing and verify'
+  origin: curated
+- id: gcp.gcs.us-central1.storage.coldline
+  provider: gcp
+  family: data
+  product: Cloud Storage Coldline
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/storage/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/storage/pricing and verify'
+  origin: curated
+- id: gcp.gcs.us-central1.storage.archive
+  provider: gcp
+  family: data
+  product: Cloud Storage Archive
+  dimension: gib_month
+  tier: none
+  endpoint: none
+  region: us-central1
+  context_band: none
+  unit: GiB_month
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/storage/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/storage/pricing and verify'
+  origin: curated
+- id: gcp.looker_studio_pro.seat
+  provider: gcp
+  family: data
+  product: Looker Studio Pro
+  dimension: seat_month
+  tier: none
+  endpoint: none
+  region: null
+  context_band: none
+  unit: seats
+  unit_size: 1
+  price_usd: null
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/looker-studio/pricing
+  verified_on: null
+  verified_by: null
+  notes: 'TODO: fill from https://cloud.google.com/looker-studio/pricing and verify'
+  origin: curated
