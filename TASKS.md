@@ -34,7 +34,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T17 | Added services and catalog search | Engine | T09, T11 | claude-code | done | |
 | T18 | estimate(): three runs, summary, warnings, echo | Engine | T06, T12 to T17 | claude-code | done | |
 | T19 | Drivers | Engine | T18 | claude-code | done | |
-| T20 | Compare | Engine | T18 | claude-code | todo | |
+| T20 | Compare | Engine | T18 | claude-code | done | |
 | T21 | Golden tests, no-network test, CLI | Engine | T18 to T20 | claude-code | todo | |
 | T22 | MCP server over stdio | MCP | T18 to T21 | claude-code | todo | |
 | T23 | Stateless streamable HTTP and plain routes | MCP | T22 | claude-code | todo | |

@@ -207,3 +207,29 @@ class EstimateRequest(StrictModel):
         if value not in SUPPORTED_CURRENCIES:
             raise ValueError(f"currency {value!r} is not supported; only USD is supported")
         return value
+
+
+MAX_VARIANTS = 6
+
+
+class Variant(StrictModel):
+    """A named partial request deep-merged over the base (dicts merge, lists replace)."""
+
+    name: str = Field(min_length=1, max_length=80)
+    overrides: dict[str, Any] = Field(default_factory=dict)
+
+
+class CompareRequest(StrictModel):
+    request: EstimateRequest
+    variants: list[Variant] = Field(min_length=1, max_length=MAX_VARIANTS)
+
+    @field_validator("variants")
+    @classmethod
+    def _unique_names(cls, variants: list[Variant]) -> list[Variant]:
+        names = [v.name for v in variants]
+        duplicates = sorted({n for n in names if names.count(n) > 1})
+        if duplicates or "base" in names:
+            raise ValueError(
+                f"variant names must be unique and not 'base' (repeated: {', '.join(duplicates)})"
+            )
+        return variants
