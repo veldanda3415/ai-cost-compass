@@ -15,20 +15,23 @@ rates:
   context_band: none
   unit: queries
   unit_size: 1000
-  price_usd: null
+  price_usd: '35'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '45000'
     unit: queries
     scope: billing_account
     period: month
-    notes: 'TODO: fill the free monthly allowance from the pricing page'
+    notes: 'Page: 1,500 grounding prompts per day free for 2.5 Flash and Flash-Lite combined (10,000 per
+      day for 2.5 Pro). Entered as 45,000 a month (1,500 x 30 days); the engine has monthly allowances
+      only'
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding and verify'
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-17
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Pricing with grounding'' (Gemini 2.5): $35 per 1,000 grounding prompts above
+    the free allowance'
   origin: curated
 - id: gcp.grounding.enterprise_web.query
   provider: gcp
@@ -41,16 +44,23 @@ rates:
   context_band: none
   unit: queries
   unit_size: 1000
-  price_usd: null
+  price_usd: '45'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4049-B70E-7332 (Number of queries with enterprise web grounding.)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: ^Number of queries with enterprise web grounding\.$
+    region: global
+    unit: count
+  sku_id: 4049-B70E-7332
 - id: gcp.grounding.own_data.prompt
   provider: gcp
   family: grounding
@@ -62,13 +72,21 @@ rates:
   context_band: none
   unit: prompts
   unit_size: 1000
-  price_usd: null
+  price_usd: '2.5'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#grounding and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1D34-A8D0-F8FE (Grounding on your data and 3P data per prompt
+    price (incl. retrieved tokens input into LLM) )
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: ^Grounding on your data and 3P data per prompt price
+    region: global
+    unit: count
+  sku_id: 1D34-A8D0-F8FE

@@ -2,7 +2,9 @@
 #
 # Names must match the catalog's service displayName exactly. The build script reports any
 # name the catalog does not have, so a renamed service shows up in the refresh pull request.
-# Only SKUs offered in one of the regions below are kept.
+# Only SKUs offered in one of the regions below are kept. Some products have no service of
+# their own: Cloud Armor and Private Service Connect SKUs are under Networking, Cloud
+# Interconnect under Compute Engine, Model Armor under Security Command Center.
 
 regions: [us-central1, global, us, multi-regions]
 
@@ -10,24 +12,23 @@ services:
   # Services the five blocks price
   - Vertex AI
   - Gemini API
-  - Discovery Engine
+  - Vertex AI Search
+  - Vector Search
   - BigQuery
   - BigQuery Reservation API
   - BigQuery Storage API
   - Cloud Storage
-  - Looker Studio
+  - Looker
   - Cloud Run
   - Cloud Run Functions
   - Kubernetes Engine
   - Compute Engine
   - Networking
-  - Cloud Armor
   - Cloud DNS
   - Cloud Logging
   - Cloud Monitoring
   - Cloud Trace
   - API Gateway
-  - Model Armor
   - Security Command Center
   # Common added services
   - Cloud Pub/Sub
@@ -36,8 +37,6 @@ services:
   - AlloyDB
   - Cloud Firestore
   - Cloud Memorystore for Redis
-  - Cloud Interconnect
-  - Private Service Connect
   - Secret Manager
   - Artifact Registry
   - Cloud Scheduler
@@ -48,5 +47,5 @@ services:
   - Cloud Spanner
   - Cloud Key Management Service (KMS)
   - Cloud Bigtable
-  - Document AI
+  - Cloud Document AI API
   - Cloud Composer

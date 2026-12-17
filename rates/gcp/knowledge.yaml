@@ -16,17 +16,23 @@ rates:
   context_band: none
   unit: tokens
   unit_size: 1000000
-  price_usd: null
+  price_usd: '0.15'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#embedding-models
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#embedding-models and
-    verify. If the page prices per 1,000 characters, convert or change the unit'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E4FB-7AE2-9CAE (Large Text Embedding Model - Predictions)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: ^Large Text Embedding Model - Predictions$
+    region: global
+    unit: count
+  sku_id: E4FB-7AE2-9CAE
 - id: gcp.embeddings.text-embedding-005.input
   provider: gcp
   family: knowledge
@@ -47,8 +53,9 @@ rates:
   source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#embedding-models
   verified_on: null
   verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#embedding-models and
-    verify. If the page prices per 1,000 characters, convert or change the unit'
+  notes: 'Not priced per token: the pricing page bills non-Gemini text embedding models per 1,000 characters
+    ($0.000025 online, $0.00002 batch, ''Embeddings for Text'' SKU E7B1-197A-4394) and the engine counts
+    tokens. Left null; use gemini-embedding-001 (the default) or add a characters-per-token assumption'
   origin: curated
 - id: gcp.rag_engine.us-central1.retrieval_query
   provider: gcp
@@ -61,15 +68,16 @@ rates:
   context_band: none
   unit: queries
   unit_size: 1000
-  price_usd: null
+  price_usd: '0'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#rag-engine
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#rag-engine and verify'
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-engine-billing
+  verified_on: &id001 2026-12-17
+  verified_by: claude-code (pricing page)
+  notes: 'RAG Engine billing page: no RAG Engine charge per retrieval query. Costs come from the RAG-managed
+    Spanner instance and the embedding and reranking models, which are priced on their own rows'
   origin: curated
 - id: gcp.rag_engine.us-central1.index_storage
   provider: gcp
@@ -82,15 +90,17 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing#rag-engine
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/generative-ai/pricing#rag-engine and verify'
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/docs/rag-engine/rag-engine-billing
+  verified_on: *id001
+  verified_by: claude-code (pricing page)
+  notes: 'RAG Engine billing page: no per-GiB storage charge. A corpus that uses the RAG-managed database
+    is billed as a Spanner instance (Basic tier 100 processing units, Scaled tier 1 to 10 nodes); add
+    Cloud Spanner as an added service to price it'
   origin: curated
 - id: gcp.vector_search.us-central1.index_storage
   provider: gcp
@@ -103,15 +113,17 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '3.00'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/pricing#vector-search
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vector-search and verify'
+  source_url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  verified_on: *id001
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Vector Search'': no storage charge, but $3.00 per GiB of data processed when
+    an index is built or updated. This row carries that build price on the index size, i.e. one full rebuild
+    a month'
   origin: curated
 - id: gcp.vector_search.us-central1.node_hour
   provider: gcp
@@ -124,16 +136,25 @@ rates:
   context_band: none
   unit: node_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.7504672'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vertex-ai/pricing#vector-search
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vector-search and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU DE9A-5E48-F861 (Vector Search Index Serving e2-standard-16 in
+    us-central1)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: ^Vector Search Index Serving e2-standard-16 in us-central1$
+    region: us-central1
+    unit: hours
+    note: e2-standard-16, the machine in the pricing page's examples; other machine types differ
+  sku_id: DE9A-5E48-F861
 - id: gcp.vector_search.us-central1.query
   provider: gcp
   family: knowledge
@@ -145,15 +166,16 @@ rates:
   context_band: none
   unit: queries
   unit_size: 1000
-  price_usd: null
+  price_usd: '0'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/pricing#vector-search
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vector-search and verify'
+  source_url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  verified_on: *id001
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Vector Search'': no per-query charge; queries are served by the index serving
+    nodes priced on the node_hour row'
   origin: curated
 - id: gcp.agent_search.global.query
   provider: gcp
@@ -166,16 +188,31 @@ rates:
   context_band: none
   unit: queries
   unit_size: 1000
-  price_usd: null
+  price_usd: '1.5'
   tiers: null
-  free_tier: null
+  free_tier:
+    quantity: '10000'
+    unit: queries
+    scope: billing_account
+    period: month
+    notes: first catalog tier is free
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/generative-ai-app-builder/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/generative-ai-app-builder/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: 'Priced from Billing Catalog SKU BADA-EE26-7BDA (Vertex AI Search: Search API Request Count -
+    Standard)'
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI Search
+    description: '^Vertex AI Search: Search API Request Count - Standard$'
+    region: global
+    unit: count
+    note: Search Standard edition; Enterprise edition is $4.00 per 1,000 and the Advanced Generative Answers
+      add-on another $4.00 per 1,000
+  sku_id: BADA-EE26-7BDA
 - id: gcp.agent_search.global.index_storage
   provider: gcp
   family: knowledge
@@ -187,13 +224,24 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '5'
   tiers: null
-  free_tier: null
+  free_tier:
+    quantity: '10'
+    unit: GiB_month
+    scope: billing_account
+    period: month
+    notes: first catalog tier is free
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/generative-ai-app-builder/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/generative-ai-app-builder/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: 'Priced from Billing Catalog SKU BC7D-6A97-90F8 (Vertex AI Search and Conversation: Data Index)'
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI Search
+    description: '^Vertex AI Search and Conversation: Data Index$'
+    region: global
+  sku_id: BC7D-6A97-90F8

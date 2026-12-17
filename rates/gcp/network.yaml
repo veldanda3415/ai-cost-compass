@@ -15,16 +15,25 @@ rates:
   context_band: none
   unit: rule_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.025'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vpc/network-pricing#lb
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing#lb and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU CBE2-3343-9091 (Cloud Load Balancer Forwarding Rule Minimum for
+    Americas (multi-region))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Cloud Load Balancer Forwarding Rule Minimum for Americas \(multi-region\)$
+    region: us-central1
+    unit: hours
+    note: Covers the first five forwarding rules; each further rule is billed at the 'Additional' SKU
+  sku_id: CBE2-3343-9091
 - id: gcp.network.us-central1.lb_data_processed
   provider: gcp
   family: network
@@ -36,16 +45,24 @@ rates:
   context_band: none
   unit: GiB
   unit_size: 1
-  price_usd: null
+  price_usd: '0.008'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vpc/network-pricing#lb
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing#lb and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1481-64C8-6805 (Global External Application Load Balancer Outbound
+    Data Processing for Iowa (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Global External Application Load Balancer Outbound Data Processing for Iowa \(us-central1\)$
+    region: us-central1
+    note: Inbound data processing is a separate SKU at the same price
+  sku_id: 1481-64C8-6805
 - id: gcp.api_gateway.calls
   provider: gcp
   family: network
@@ -58,19 +75,26 @@ rates:
   unit: calls
   unit_size: 1000000
   price_usd: null
-  tiers: null
+  tiers:
+  - from: '0'
+    to: '998000000'
+    price_usd: '3.00'
+  - from: '998000000'
+    to: null
+    price_usd: '1.50'
   free_tier:
-    quantity: null
+    quantity: '2000000'
     unit: calls
     scope: billing_account
     period: month
-    notes: 'TODO: fill the free monthly allowance from the pricing page'
+    notes: 'Pricing page: first 2 million calls a month at $0.00 per billing account'
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/api-gateway/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/api-gateway/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Per call pricing'' per billing account: 0-2M calls $0.00, 2M-1B $3.00 per million,
+    over 1B $1.50 per million. No Billing Catalog service for API Gateway calls'
   origin: curated
 - id: gcp.cloud_armor.policy_month
   provider: gcp
@@ -83,16 +107,23 @@ rates:
   context_band: none
   unit: policies
   unit_size: 1
-  price_usd: null
+  price_usd: '5'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/armor/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/armor/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4B13-E64F-4A2B (Networking Cloud Armor Policy)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Networking Cloud Armor Policy$
+    region: global
+    unit: mo
+  sku_id: 4B13-E64F-4A2B
 - id: gcp.cloud_armor.rule_month
   provider: gcp
   family: network
@@ -104,16 +135,23 @@ rates:
   context_band: none
   unit: rules
   unit_size: 1
-  price_usd: null
+  price_usd: '1'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/armor/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/armor/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A321-89BD-F5BC (Networking Cloud Armor Rule)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Networking Cloud Armor Rule$
+    region: global
+    unit: mo
+  sku_id: A321-89BD-F5BC
 - id: gcp.cloud_armor.requests
   provider: gcp
   family: network
@@ -125,16 +163,23 @@ rates:
   context_band: none
   unit: requests
   unit_size: 1000000
-  price_usd: null
+  price_usd: '0.75'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/armor/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/armor/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1A87-DEB9-C4BE (Networking Cloud Armor Requests)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Networking Cloud Armor Requests$
+    region: global
+    unit: count
+  sku_id: 1A87-DEB9-C4BE
 - id: gcp.network.us-central1.vpn_tunnel_hour
   provider: gcp
   family: network
@@ -146,16 +191,23 @@ rates:
   context_band: none
   unit: tunnel_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.05'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/network-connectivity/docs/vpn/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/network-connectivity/docs/vpn/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 6F2D-F158-5D10 (Networking Cloud VPN Tunnel Uscentral1)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Networking Cloud VPN Tunnel Uscentral1$
+    region: us-central1
+    unit: hours
+  sku_id: 6F2D-F158-5D10
 - id: gcp.network.us-central1.vpn_egress
   provider: gcp
   family: network
@@ -168,15 +220,31 @@ rates:
   unit: GiB
   unit_size: 1
   price_usd: null
-  tiers: null
+  tiers:
+  - from: '0'
+    to: '1024'
+    price_usd: '0.12'
+  - from: '1024'
+    to: '10240'
+    price_usd: '0.11'
+  - from: '10240'
+    to: null
+    price_usd: '0.08'
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/network-connectivity/docs/vpn/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/network-connectivity/docs/vpn/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1CA6-4113-9509 (Network Vpn Internet Data Transfer Out from Americas
+    to Americas)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Compute Engine
+    description: ^Network Vpn Internet Data Transfer Out from Americas to Americas$
+    region: us-central1
+  sku_id: 1CA6-4113-9509
 - id: gcp.network.us-central1.interconnect_attachment_hour
   provider: gcp
   family: network
@@ -188,17 +256,27 @@ rates:
   context_band: none
   unit: gbps_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.01'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/network-connectivity/docs/interconnect/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/network-connectivity/docs/interconnect/pricing and
-    verify. Priced per attachment-hour per Gbps of capacity; pick the capacity row that matches'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU AB20-3021-9C97 (Cloud Interconnect - 10Gbps VLAN attachment via
+    Dedicated Interconnect)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Compute Engine
+    description: ^Cloud Interconnect - 10Gbps VLAN attachment via Dedicated Interconnect$
+    region: global
+    unit: hours
+    per_unit: '0.1'
+    note: Priced from the 10 Gbps attachment; 20, 50, 100 and 400 Gbps attachments are the same price
+      per Gbps
+  sku_id: AB20-3021-9C97
 - id: gcp.network.us-central1.interconnect_egress
   provider: gcp
   family: network
@@ -210,17 +288,22 @@ rates:
   context_band: none
   unit: GiB
   unit_size: 1
-  price_usd: null
+  price_usd: '0.02'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/network-connectivity/docs/interconnect/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/network-connectivity/docs/interconnect/pricing and
-    verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4901-BA1B-C66A (Cloud Interconnect - Local Data Transfer in UnitedStates)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Compute Engine
+    description: ^Cloud Interconnect - Local Data Transfer in UnitedStates$
+    region: global
+  sku_id: 4901-BA1B-C66A
 - id: gcp.network.us-central1.nat_gateway_hour
   provider: gcp
   family: network
@@ -232,16 +315,24 @@ rates:
   context_band: none
   unit: gateway_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.0014'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/nat/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/nat/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 32E2-4EFC-EF9F (Networking Cloud Nat Gateway Uptime)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Networking Cloud Nat Gateway Uptime$
+    region: global
+    unit: hours
+    note: The catalog bills NAT gateway uptime per VM-hour, up to 32 VMs per gateway
+  sku_id: 32E2-4EFC-EF9F
 - id: gcp.network.us-central1.nat_data_processed
   provider: gcp
   family: network
@@ -253,16 +344,22 @@ rates:
   context_band: none
   unit: GiB
   unit_size: 1
-  price_usd: null
+  price_usd: '0.045'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/nat/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/nat/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 015F-5732-FFF0 (Networking Cloud Nat Data Processing)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Networking Cloud Nat Data Processing$
+    region: global
+  sku_id: 015F-5732-FFF0
 - id: gcp.cloud_dns.zone_month
   provider: gcp
   family: network
@@ -275,15 +372,31 @@ rates:
   unit: zones
   unit_size: 1
   price_usd: null
-  tiers: null
+  tiers:
+  - from: '0'
+    to: '25'
+    price_usd: '0.2'
+  - from: '25'
+    to: '10000'
+    price_usd: '0.1'
+  - from: '10000'
+    to: null
+    price_usd: '0.03'
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/dns/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/dns/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8C22-6FC3-D478 (ManagedZone)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud DNS
+    description: ^ManagedZone$
+    region: global
+    unit: mo
+  sku_id: 8C22-6FC3-D478
 - id: gcp.cloud_dns.queries
   provider: gcp
   family: network
@@ -296,15 +409,28 @@ rates:
   unit: queries
   unit_size: 1000000
   price_usd: null
-  tiers: null
+  tiers:
+  - from: '0'
+    to: '1000000000'
+    price_usd: '0.4'
+  - from: '1000000000'
+    to: null
+    price_usd: '0.2'
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/dns/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/dns/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 6DFF-5025-A128 (DNS Query (port 53))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud DNS
+    description: ^DNS Query \(port 53\)$
+    region: global
+    unit: count
+  sku_id: 6DFF-5025-A128
 - id: gcp.network.us-central1.psc_endpoint_hour
   provider: gcp
   family: network
@@ -316,16 +442,24 @@ rates:
   context_band: none
   unit: endpoint_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.01'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vpc/network-pricing#psc
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing#psc and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 9E4E-F9A7-5EAE (Networking Private Service Connect Consumer End
+    Point)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Networking Private Service Connect Consumer End Point$
+    region: global
+    unit: hours
+  sku_id: 9E4E-F9A7-5EAE
 - id: gcp.network.us-central1.psc_data_processed
   provider: gcp
   family: network
@@ -338,15 +472,31 @@ rates:
   unit: GiB
   unit_size: 1
   price_usd: null
-  tiers: null
+  tiers:
+  - from: '0'
+    to: '1048576'
+    price_usd: '0.01'
+  - from: '1048576'
+    to: '5242880'
+    price_usd: '0.006'
+  - from: '5242880'
+    to: null
+    price_usd: '0.004'
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vpc/network-pricing#psc
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing#psc and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C40A-084F-09B4 (Networking Private Service Connect Consumer Data
+    Processing)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Networking
+    description: ^Networking Private Service Connect Consumer Data Processing$
+    region: global
+  sku_id: C40A-084F-09B4
 - id: gcp.network.us-central1.egress.intra_region
   provider: gcp
   family: network
@@ -358,16 +508,23 @@ rates:
   context_band: none
   unit: GiB
   unit_size: 1
-  price_usd: null
+  price_usd: '0.01'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vpc/network-pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU DE9E-AFBC-A15A (Network Inter Zone Data Transfer Out)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Compute Engine
+    description: ^Network Inter Zone Data Transfer Out$
+    region: us-central1
+    note: Between zones of one region; traffic within one zone is free
+  sku_id: DE9E-AFBC-A15A
 - id: gcp.network.us-central1.egress.inter_region
   provider: gcp
   family: network
@@ -379,16 +536,28 @@ rates:
   context_band: none
   unit: GiB
   unit_size: 1
-  price_usd: null
+  price_usd: '0.02'
   tiers: null
-  free_tier: null
+  free_tier:
+    quantity: '1'
+    unit: GiB
+    scope: billing_account
+    period: month
+    notes: first catalog tier is free
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vpc/network-pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C8EA-1A86-3D28 (Network Inter Region Data Transfer Out from Americas
+    to Americas)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Compute Engine
+    description: ^Network Inter Region Data Transfer Out from Americas to Americas$
+    region: us-central1
+  sku_id: C8EA-1A86-3D28
 - id: gcp.network.us-central1.egress.internet
   provider: gcp
   family: network
@@ -401,13 +570,33 @@ rates:
   unit: GiB
   unit_size: 1
   price_usd: null
-  tiers: null
-  free_tier: null
+  tiers:
+  - from: '0'
+    to: '1023'
+    price_usd: '0.12'
+  - from: '1023'
+    to: '10239'
+    price_usd: '0.11'
+  - from: '10239'
+    to: null
+    price_usd: '0.08'
+  free_tier:
+    quantity: '1'
+    unit: GiB
+    scope: billing_account
+    period: month
+    notes: first catalog tier is free
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/vpc/network-pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vpc/network-pricing and verify. Internet egress is
-    tiered; fill tiers rather than price_usd'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F274-1692-F213 (Network Internet Data Transfer Out from Americas
+    to Americas)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Compute Engine
+    description: ^Network Internet Data Transfer Out from Americas to Americas$
+    region: us-central1
+  sku_id: F274-1692-F213
