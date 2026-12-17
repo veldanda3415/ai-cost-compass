@@ -48,6 +48,11 @@ WORKLOAD_BLOCK = "workload"
 CONVERSATIONS_PER_DAY = "workload.conversations_per_day"
 TURNS_PER_CONVERSATION = "workload.turns_per_conversation"
 DAYS_PER_MONTH = "workload.days_per_month"
+EXTRAS_BLOCK = "extras"
+
+
+def extra_item(index: int) -> str:
+    return f"extras.{index}"
 
 
 class ResolveError(ValueError):
@@ -473,6 +478,23 @@ def resolve(request: EstimateRequest, today: date | None = None) -> ResolvedRequ
             spec = specs.get(line.item)
             warnings.extend(_bounds_warnings(line, spec.bounds if spec else None))
         all_lines.extend(ordered)
+
+    # ---- extras: one quantity line each, so they take part in the three runs and drivers.
+    for index, extra in enumerate(request.extras):
+        attributes = {"catalog_service": extra.catalog_service}
+        if extra.sku_id:
+            attributes["sku_id"] = extra.sku_id
+        all_lines.append(
+            _line(
+                EXTRAS_BLOCK,
+                extra_item(index),
+                extra.unit,
+                extra.quantity,
+                "up",
+                "user",
+                attributes,
+            )
+        )
 
     workload = _workload_totals(all_lines)
     return ResolvedRequest(

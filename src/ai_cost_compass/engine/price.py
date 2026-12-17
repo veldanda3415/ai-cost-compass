@@ -98,8 +98,18 @@ def free_allowance(rate: RateRecord) -> Decimal:
     return convert(free.quantity, free.unit, rate.unit)
 
 
-def price_run(lines: list[BillableLine], store: RateStore, as_of: date) -> list[PricedLine]:
-    """Price one run. Returns one ``PricedLine`` per input line, in input order."""
+def price_run(
+    lines: list[BillableLine],
+    store: RateStore,
+    as_of: date,
+    overrides: dict[str, RateRecord] | None = None,
+) -> list[PricedLine]:
+    """Price one run. Returns one ``PricedLine`` per input line, in input order.
+
+    ``overrides`` supplies rate rows that are not in the snapshot (an added service whose
+    catalog has not been fetched yet); they are looked up before the snapshot.
+    """
+    overrides = overrides or {}
     # Group by rate id and recurrence: a one-time setup line never shares a monthly allowance.
     groups: dict[tuple[str, str], list[BillableLine]] = {}
     for line in lines:
@@ -110,7 +120,9 @@ def price_run(lines: list[BillableLine], store: RateStore, as_of: date) -> list[
     for (rate_id, _recurrence), group in groups.items():
         first = group[0]
         # RateNotFound propagates with the block and item that asked for the rate.
-        rate = store.get_rate(rate_id, as_of, context=f"{first.block}/{first.item}")
+        rate = overrides.get(rate_id) or store.get_rate(
+            rate_id, as_of, context=f"{first.block}/{first.item}"
+        )
         converted: list[Decimal] = []
         for line in group:
             try:
