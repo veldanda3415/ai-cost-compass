@@ -42,7 +42,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T25 | ADK agent | Agent | T22 | claude-code | done | McpToolset stdio/HTTP+ID token; adk web started locally (no model call made: no credentials) |
 | T26 | ADK evaluation cases | Agent | T25 | claude-code | done | 3 cases; loads with ADK loader; custom metrics for request fields and response; adk eval is a human run |
 | T27 | Agent Engine deploy script | Agent | T24, T25 | claude-code | done | wraps adk deploy agent_engine (ADK 2.17); dry run tested with sockets disabled |
-| T28 | README and contributor docs | Docs | T22 to T27 | claude-code | todo | |
+| T28 | README and contributor docs | Docs | T22 to T27 | claude-code | done | README quick start (uv, uvx --from ., pip) checked locally; CLIENTS.md; CONTRIBUTING.md |
 | T29 | Packaging and release workflow | Release | T28 | claude-code | todo | |
 | T30 | Fresh-clone check and build report | Release | all above | claude-code | todo | |
 | H1 | Fill and verify every curated rate | Human | T07 | ravi | todo | |
