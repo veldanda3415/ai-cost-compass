@@ -4,7 +4,7 @@ import pytest
 
 from ai_cost_compass.engine.drivers import UNPRICED_NOTE
 from ai_cost_compass.engine.estimate import estimate
-from ai_cost_compass.pricing.store import load_snapshot
+from ai_cost_compass.pricing.store import RateStore, load_snapshot
 from ai_cost_compass.request import EstimateRequest
 
 FIXTURE = Path(__file__).parents[1] / "fixtures" / "test_snapshot.json"
@@ -63,8 +63,17 @@ def test_top_three_and_deterministic(store) -> None:
 
 
 def test_unpriced_drivers_are_reported_with_note() -> None:
+    bundled = load_snapshot().snapshot
+    unpriced = bundled.model_copy(
+        update={
+            "rates": [
+                r.model_copy(update={"price_usd": None, "tiers": None}) for r in bundled.rates
+            ],
+            "catalog": [],
+        }
+    )
     example = (Path(__file__).parents[2] / "examples" / "support_chatbot.json").read_text()
-    result = estimate(EstimateRequest.model_validate_json(example))  # bundled, unpriced
+    result = estimate(EstimateRequest.model_validate_json(example), store=RateStore(unpriced))
     assert result.drivers
     assert all(d.monthly_swing is None and d.note == UNPRICED_NOTE for d in result.drivers)
     assert result.biggest_line is None

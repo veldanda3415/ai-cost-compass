@@ -1,4 +1,6 @@
-# Deploy to Cloud Run
+# Deploy to Cloud Run (optional)
+
+ai-cost-compass is meant to run locally (see the README). This is for anyone who wants to host their own copy; nothing here runs automatically, and the service costs money while it runs.
 
 This deploys one Cloud Run service that serves:
 
@@ -7,7 +9,7 @@ This deploys one Cloud Run service that serves:
 
 The service reads the price snapshot built into the image. It makes no network calls at run time and keeps no state between requests.
 
-Nothing in this repository deploys automatically. Deploying is human step H6.
+Nothing in this repository deploys automatically.
 
 ## Before you start
 

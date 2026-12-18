@@ -15,10 +15,10 @@ rates:
   context_band: none
   unit: TiB
   unit_size: 1
-  price_usd: null
+  price_usd: '6.25'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '1'
     unit: TiB
     scope: billing_account
     period: month
@@ -26,16 +26,16 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/bigquery/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify. catalog_match is a best
-    guess: confirm the SKU description in the catalog'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3362-E469-6BEF (Analysis (us-central1))
   origin: curated
   prefer: catalog
   catalog_match:
     service: BigQuery
     description: ^Analysis \(us-central1\)$
     region: us-central1
+  sku_id: 3362-E469-6BEF
 - id: gcp.bigquery.us-central1.slot_hour.standard
   provider: gcp
   family: data
@@ -47,16 +47,23 @@ rates:
   context_band: none
   unit: slot_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.04'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/bigquery/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FB11-2FBB-FB57 (BigQuery Standard Edition for Iowa (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: BigQuery Reservation API
+    description: ^BigQuery Standard Edition for Iowa \(us-central1\)$
+    region: us-central1
+    unit: hours
+  sku_id: FB11-2FBB-FB57
 - id: gcp.bigquery.us-central1.slot_hour.enterprise
   provider: gcp
   family: data
@@ -68,16 +75,23 @@ rates:
   context_band: none
   unit: slot_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.06'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/bigquery/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 85AA-6B65-6D94 (BigQuery Enterprise Edition for Iowa (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: BigQuery Reservation API
+    description: ^BigQuery Enterprise Edition for Iowa \(us-central1\)$
+    region: us-central1
+    unit: hours
+  sku_id: 85AA-6B65-6D94
 - id: gcp.bigquery.us-central1.storage.active.logical
   provider: gcp
   family: data
@@ -89,10 +103,10 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0.023'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '10'
     unit: GiB_month
     scope: billing_account
     period: month
@@ -100,10 +114,16 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/bigquery/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 0018-A5A0-9D6D (Active Logical Storage (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: BigQuery
+    description: ^Active Logical Storage \(us-central1\)$
+    region: us-central1
+  sku_id: 0018-A5A0-9D6D
 - id: gcp.bigquery.us-central1.storage.active.physical
   provider: gcp
   family: data
@@ -115,10 +135,10 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0.04'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '10'
     unit: GiB_month
     scope: billing_account
     period: month
@@ -126,10 +146,16 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/bigquery/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D4B6-F772-0255 (Active Physical Storage (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: BigQuery
+    description: ^Active Physical Storage \(us-central1\)$
+    region: us-central1
+  sku_id: D4B6-F772-0255
 - id: gcp.bigquery.us-central1.storage.long_term.logical
   provider: gcp
   family: data
@@ -141,16 +167,27 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0.016'
   tiers: null
-  free_tier: null
+  free_tier:
+    quantity: '10'
+    unit: GiB_month
+    scope: billing_account
+    period: month
+    notes: first catalog tier is free
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/bigquery/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 55B3-2F73-B6A3 (Long Term Logical Storage (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: BigQuery
+    description: ^Long Term Logical Storage \(us-central1\)$
+    region: us-central1
+  sku_id: 55B3-2F73-B6A3
 - id: gcp.bigquery.us-central1.storage.long_term.physical
   provider: gcp
   family: data
@@ -162,16 +199,27 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0.02'
   tiers: null
-  free_tier: null
+  free_tier:
+    quantity: '10'
+    unit: GiB_month
+    scope: billing_account
+    period: month
+    notes: first catalog tier is free
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/bigquery/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 529F-C35B-E521 (Long-Term Physical Storage (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: BigQuery
+    description: ^Long-Term Physical Storage \(us-central1\)$
+    region: us-central1
+  sku_id: 529F-C35B-E521
 - id: gcp.bigquery.us-central1.streaming_insert
   provider: gcp
   family: data
@@ -183,16 +231,24 @@ rates:
   context_band: none
   unit: GiB
   unit_size: 1
-  price_usd: null
+  price_usd: '0.0512'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/bigquery/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E141-B443-33EE (Streaming Insert (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: BigQuery
+    description: ^Streaming Insert \(us-central1\)$
+    region: us-central1
+    unit: MiB
+    per_unit: '1024'
+  sku_id: E141-B443-33EE
 - id: gcp.bigquery.us-central1.storage_write_api
   provider: gcp
   family: data
@@ -204,10 +260,10 @@ rates:
   context_band: none
   unit: GiB
   unit_size: 1
-  price_usd: null
+  price_usd: '0.025'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '2048'
     unit: GiB
     scope: billing_account
     period: month
@@ -215,10 +271,16 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/bigquery/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/bigquery/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3BF6-FB49-384A (BigQuery Storage API - Write (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: BigQuery Storage API
+    description: ^BigQuery Storage API - Write \(us-central1\)$
+    region: us-central1
+  sku_id: 3BF6-FB49-384A
 - id: gcp.gcs.us-central1.storage.standard
   provider: gcp
   family: data
@@ -230,10 +292,10 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0.02'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '5'
     unit: GiB_month
     scope: billing_account
     period: month
@@ -241,10 +303,16 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/storage/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/storage/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E5F0-6A5D-7BAD (Standard Storage US Regional)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Storage
+    description: ^Standard Storage US Regional$
+    region: us-central1
+  sku_id: E5F0-6A5D-7BAD
 - id: gcp.gcs.us-central1.storage.nearline
   provider: gcp
   family: data
@@ -256,16 +324,22 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0.01'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/storage/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/storage/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4EE6-EF73-706C (Nearline Storage Iowa)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Storage
+    description: ^Nearline Storage Iowa$
+    region: us-central1
+  sku_id: 4EE6-EF73-706C
 - id: gcp.gcs.us-central1.storage.coldline
   provider: gcp
   family: data
@@ -277,16 +351,22 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0.004'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/storage/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/storage/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D716-3E59-667B (Coldline Storage Iowa)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Storage
+    description: ^Coldline Storage Iowa$
+    region: us-central1
+  sku_id: D716-3E59-667B
 - id: gcp.gcs.us-central1.storage.archive
   provider: gcp
   family: data
@@ -298,16 +378,22 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0.0012'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/storage/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/storage/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU EC4B-C190-470D (Archive Storage Iowa)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Storage
+    description: ^Archive Storage Iowa$
+    region: us-central1
+  sku_id: EC4B-C190-470D
 - id: gcp.looker_studio_pro.seat
   provider: gcp
   family: data
@@ -319,13 +405,14 @@ rates:
   context_band: none
   unit: seats
   unit_size: 1
-  price_usd: null
+  price_usd: '9'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/looker-studio/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/looker-studio/pricing and verify'
+  source_url: https://cloud.google.com/looker-studio
+  verified_on: 2026-12-17
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Data Studio pricing'' (Looker Studio is now Data Studio): Data Studio Pro (project
+    subscription) $9 per user per project per month'
   origin: curated

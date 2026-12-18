@@ -83,7 +83,7 @@ def test_in_process_with_sockets_disabled(socket_disabled) -> None:
     request = EstimateRequest.model_validate_json(
         (ROOT / "examples" / "support_chatbot.json").read_text()
     )
-    assert estimate(request).summary.unpriced_lines > 0
+    assert estimate(request).summary.monthly.likely > 0
     compare(request, [Variant(name="same")])
     search("pub sub")
     pricing_sources()

@@ -4,8 +4,8 @@ description: >-
   An agent that carries out business workflows by calling tools and APIs over longer
   conversations, with large prompts carrying tool definitions and state, running on Cloud Run.
 workload:
-  conversations_per_day: 500  # TODO tune
-  turns_per_conversation: 12  # TODO tune
+  conversations_per_day: 500
+  turns_per_conversation: 12
   region: us-central1
 blocks:
   ai_models:

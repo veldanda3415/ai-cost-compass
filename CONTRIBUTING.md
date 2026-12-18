@@ -2,11 +2,11 @@
 
 Thanks for helping. The rules in [`CLAUDE.md`](CLAUDE.md) apply to people too. The most important ones:
 
-- **Never invent a price.** Every price comes from the provider's public pricing page, with the link and the date you checked it.
+- **Never invent a price.** Every price comes from the provider's billing catalog API (`scripts/refresh_rates.py`) or its public pricing page, with the link and the date it was checked. A price neither publishes stays `null` with a note saying why.
 - **Money is `Decimal`.** Keep full precision inside the engine, and round to cents only for display.
 - **No network at run time.** Only the build-time catalog client (`src/ai_cost_compass/pricing/catalog.py`) may call the network, and a test enforces this.
 - **Keep core modules cloud-generic.** Provider-specific code and data live under `src/ai_cost_compass/providers/<provider>/` and `rates/<provider>/`.
-- **Secrets stay out of git.** `GCP_PRICING_API_KEY` comes from the environment or a GitHub secret.
+- **Secrets stay out of git.** `GCP_PRICING_API_KEY` comes from the environment, a git-ignored `.env` (copy `.env.example`), or a GitHub secret.
 
 ## Set up and run the checks
 

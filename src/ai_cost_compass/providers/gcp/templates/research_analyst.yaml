@@ -4,8 +4,8 @@ description: >-
   A research assistant that reads a large corpus with Vector Search, grounds some answers
   with Google Search, queries BigQuery and writes long answers with a Pro model.
 workload:
-  conversations_per_day: 200  # TODO tune
-  turns_per_conversation: 12  # TODO tune
+  conversations_per_day: 200
+  turns_per_conversation: 12
   region: us-central1
 blocks:
   ai_models:

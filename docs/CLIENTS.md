@@ -3,15 +3,33 @@
 The ai-cost-compass MCP server can run in two ways:
 
 - **stdio** (`ai-cost-compass-mcp`): the client starts it as a local process. No network is used, and it reads the bundled price snapshot.
-- **Stateless streamable HTTP** (`ai-cost-compass-http`, path `/mcp`): run it locally, or deploy it to Cloud Run with `deploy/cloud_run/deploy.sh`.
+- **Stateless streamable HTTP** (`ai-cost-compass-http` or `make serve`, path `/mcp`): run it on your machine in one terminal and connect from another (below). If you choose to host your own copy, `deploy/cloud_run/deploy.sh` puts it on Cloud Run; nothing is hosted for you.
 
 Both serve the same five tools (`estimate`, `compare`, `list_options`, `search_catalog`, `pricing_sources`) and two kinds of resources (`compass://templates/{name}` and `compass://price-changelog`). The server speaks MCP protocol revision 2026-07-28, which is stateless and has no initialize handshake, and still accepts older clients that use the handshake.
 
 The examples below use `/absolute/path/to/ai-cost-compass` for a local clone that has been set up with `uv sync --all-extras`. After the package is on PyPI, you can replace `uv run --directory <path> ai-cost-compass-mcp` with `uvx --from ai-cost-compass[mcp] ai-cost-compass-mcp`.
 
+## Two terminals: server in one, client in the other
+
+Terminal 1:
+
+```bash
+make serve        # uv run ai-cost-compass-http; listens on http://127.0.0.1:8080/mcp
+```
+
+Terminal 2, any of:
+
+```bash
+uv run python examples/mcp_http_client.py                       # sample client: tools, estimate, compare
+claude mcp add --transport http ai-cost-compass http://127.0.0.1:8080/mcp   # then: claude
+curl -s localhost:8080/healthz                                  # plain HTTP, see below
+```
+
+The server binds to `127.0.0.1`, so only this machine can reach it. Set `HOST=0.0.0.0` (and `PORT`) only if you mean to expose it.
+
 ## Claude Code
 
-Local (stdio):
+Local (stdio, Claude Code starts the server itself):
 
 ```bash
 claude mcp add ai-cost-compass -- uv run --directory /absolute/path/to/ai-cost-compass ai-cost-compass-mcp
@@ -31,7 +49,13 @@ To share it with everyone who works in a project, add `--scope project`. That wr
 }
 ```
 
-Deployed (HTTP, Cloud Run with IAM):
+Local HTTP (a server from `make serve`):
+
+```bash
+claude mcp add --transport http ai-cost-compass http://127.0.0.1:8080/mcp
+```
+
+Self-hosted (HTTP, your own Cloud Run service with IAM):
 
 ```bash
 claude mcp add --transport http ai-cost-compass https://ai-cost-compass-abc123-uc.a.run.app/mcp \
@@ -79,7 +103,9 @@ Local (stdio):
 }
 ```
 
-Deployed (streamable HTTP):
+Local HTTP: `"httpUrl": "http://127.0.0.1:8080/mcp"` with no headers.
+
+Self-hosted (streamable HTTP):
 
 ```json
 {
@@ -100,7 +126,7 @@ Run `/mcp` inside Gemini CLI to check that the five tools are listed.
 | Setting | Value |
 |---|---|
 | stdio command | `uv run --directory /absolute/path/to/ai-cost-compass ai-cost-compass-mcp` (or `python -m ai_cost_compass.server` inside the environment) |
-| HTTP URL | `http://localhost:8080/mcp` locally (`uv run ai-cost-compass-http`, port from `$PORT`), or `https://<service>.run.app/mcp` |
+| HTTP URL | `http://127.0.0.1:8080/mcp` locally (`make serve`; host and port from `$HOST` and `$PORT`), or your own `https://<service>.run.app/mcp` |
 | Transport | Streamable HTTP, stateless. Session ids are not used, and JSON responses are returned. |
 | Auth | None locally. On Cloud Run, a Google identity token whose audience is the service URL. |
 

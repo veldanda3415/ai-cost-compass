@@ -4,20 +4,20 @@ description: >-
   Offline document extraction: one model call per document, most sent through flex / batch
   processing, results written to BigQuery, running as Cloud Run functions.
 workload:
-  conversations_per_day: 10000  # TODO tune: documents per day
+  conversations_per_day: 10000  # documents per day
   turns_per_conversation: 1
   region: us-central1
 blocks:
   ai_models:
     preset: {model: gemini-flash-lite, prompt_size: large, answer_length: medium, caching: none, tier: standard}
     advanced:
-      - {item: gemini.batch_share, quantity: {low: 0.8, likely: 0.9, high: 1}}  # TODO tune
+      - {item: gemini.batch_share, quantity: {low: 0.8, likely: 0.9, high: 1}}
   knowledge:
     preset: {retrieval: none, corpus_size: 1gb, refresh: monthly, web_grounding: "off"}
   data:
     preset: {bigquery_pricing: on_demand, scanned_per_month: 1tb, stored: 1tb, dashboards: none}
     advanced:
-      - {item: bigquery.storage_write_gb, quantity: {low: 1, likely: 5, high: 20}}  # TODO tune
+      - {item: bigquery.storage_write_gb, quantity: {low: 1, likely: 5, high: 20}}
   compute:
     preset: {runs_on: cloud_run_functions, size: small, always_on: scale_to_zero, seconds_per_turn: "15"}
   network_ops:

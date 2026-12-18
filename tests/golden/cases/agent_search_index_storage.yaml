@@ -1,0 +1,18 @@
+# Google's Agent Search pricing page (formerly Vertex AI Search), "Index storage pricing":
+#   "Free quota of 10 GiB per month provided" (shared across Agent Search), and the page's own
+#   pricing example bills the 90 GB above the free 10 GB at "$5.00 / GB" a month
+#   ("* $5.00 / GB * 12 month = | $5,400" for the year, i.e. $450 a month).
+# 100 GiB of index storage for one month: (100 - 10) x $5.00 = $450.00.
+name: Agent Search index storage, 100 GiB with the 10 GiB free quota
+source_url: https://cloud.google.com/generative-ai-app-builder/pricing
+verified_on: 2026-12-17
+request:
+  workload: {template: custom, conversations_per_day: 100, turns_per_conversation: 1, days_per_month: 30}
+  blocks:
+    knowledge:
+      preset: {retrieval: agent_search}
+      advanced:
+        - {item: knowledge.index_gb, quantity: 100}
+expected_lines:
+  - rate_id: gcp.agent_search.global.index_storage
+    likely: "450.00"

@@ -15,10 +15,10 @@ rates:
   context_band: none
   unit: GiB
   unit_size: 1
-  price_usd: null
+  price_usd: '0.5'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '50'
     unit: GiB
     scope: project
     period: month
@@ -26,10 +26,16 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/stackdriver/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/stackdriver/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 143F-A1B0-E0BE (Log Storage cost)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Logging
+    description: ^Log Storage cost$
+    region: us-central1
+  sku_id: 143F-A1B0-E0BE
 - id: gcp.cloud_trace.spans
   provider: gcp
   family: operations
@@ -41,10 +47,10 @@ rates:
   context_band: none
   unit: spans
   unit_size: 1000000
-  price_usd: null
+  price_usd: '0.2'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '2500000'
     unit: spans
     scope: billing_account
     period: month
@@ -52,10 +58,17 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/stackdriver/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/stackdriver/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FFCF-0164-9BC0 (Spans ingested)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Trace
+    description: ^Spans ingested$
+    region: global
+    unit: count
+  sku_id: FFCF-0164-9BC0
 - id: gcp.cloud_monitoring.metric_ingest
   provider: gcp
   family: operations
@@ -68,9 +81,18 @@ rates:
   unit: MiB
   unit_size: 1
   price_usd: null
-  tiers: null
+  tiers:
+  - from: '0'
+    to: '99850'
+    price_usd: '0.258'
+  - from: '99850'
+    to: '249850'
+    price_usd: '0.151'
+  - from: '249850'
+    to: null
+    price_usd: '0.061'
   free_tier:
-    quantity: null
+    quantity: '150'
     unit: MiB
     scope: billing_account
     period: month
@@ -78,10 +100,16 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/stackdriver/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/stackdriver/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A924-09D0-8854 (Metric Volume)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Monitoring
+    description: ^Metric Volume$
+    region: global
+  sku_id: A924-09D0-8854
 - id: gcp.model_armor.tokens
   provider: gcp
   family: operations
@@ -93,10 +121,10 @@ rates:
   context_band: none
   unit: tokens
   unit_size: 1000000
-  price_usd: null
+  price_usd: '0.1'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '2000000'
     unit: tokens
     scope: billing_account
     period: month
@@ -104,7 +132,15 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/security-command-center/pricing#model-armor
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/security-command-center/pricing#model-armor and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1191-92C2-5EEB (Security Command Center Premium Model Armor)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Security Command Center
+    description: ^Security Command Center Premium Model Armor$
+    region: us-central1
+    unit: count
+    note: Project-level Model Armor SKU; organization-level and subscription SKUs differ
+  sku_id: 1191-92C2-5EEB

@@ -46,7 +46,7 @@ def test_limit_and_no_match(store) -> None:
     assert search("zzzz", store=store).hits == []
 
 
-def test_bundled_snapshot_without_catalog_explains_why() -> None:
+def test_bundled_snapshot_carries_the_catalog() -> None:
     result = search("pub sub")
-    assert result.catalog_size == 0
-    assert "GCP_PRICING_API_KEY" in result.note
+    assert result.catalog_size > 1000
+    assert result.hits

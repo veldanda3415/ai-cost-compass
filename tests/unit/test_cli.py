@@ -8,13 +8,13 @@ EXAMPLE = str(ROOT / "examples" / "support_chatbot.json")
 FIXTURE = str(ROOT / "tests" / "fixtures" / "test_snapshot.json")
 
 
-def test_estimate_table_with_unpriced_warning(capsys) -> None:
+def test_estimate_table(capsys) -> None:
     assert main(["estimate", EXAMPLE]) == 0
     out = capsys.readouterr().out
     for label in ("AI models", "Knowledge and RAG", "Data and analytics", "Compute and runtime"):
         assert label in out
     assert "Total per month" in out
-    assert "[unpriced_rates]" in out
+    assert "Unpriced lines" not in out  # printed only when some lines are unpriced
     assert "List prices" in out
 
 
@@ -61,7 +61,7 @@ def test_search(capsys) -> None:
     assert main(["--snapshot", FIXTURE, "search", "pub sub"]) == 0
     assert "TEST-PUBSUB-0001" in capsys.readouterr().out
     assert main(["search", "pub sub"]) == 0
-    assert "GCP_PRICING_API_KEY" in capsys.readouterr().out
+    assert "Pub/Sub" in capsys.readouterr().out
 
 
 def test_sources(capsys) -> None:

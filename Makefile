@@ -1,4 +1,4 @@
-.PHONY: install lint format test schema schema-check snapshot check
+.PHONY: install lint format test schema schema-check snapshot refresh serve check
 
 install:
 	uv sync --all-extras
@@ -22,5 +22,16 @@ schema-check: schema
 
 snapshot:
 	uv run python scripts/build_snapshot.py --offline --allow-unpriced
+
+# Fetch current prices into rates/gcp/*.yaml and rebuild the snapshot (needs .env with
+# GCP_PRICING_API_KEY; copy .env.example). Review the diff before committing it.
+refresh:
+	uv run python scripts/refresh_rates.py
+	uv run python scripts/build_snapshot.py --allow-unpriced
+	uv run python scripts/verify_rates.py --report-only | tail -n 1
+
+# Run the MCP server over streamable HTTP on http://127.0.0.1:8080/mcp (plus /estimate etc.).
+serve:
+	uv run ai-cost-compass-http
 
 check: lint test schema-check

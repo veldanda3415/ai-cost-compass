@@ -45,13 +45,19 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T28 | README and contributor docs | Docs | T22 to T27 | claude-code | done | README quick start (uv, uvx --from ., pip) checked locally; CLIENTS.md; CONTRIBUTING.md |
 | T29 | Packaging and release workflow | Release | T28 | claude-code | done | uv build OK; wheel installed in fresh venv, sources works; wheel has snapshot, YAML, changelog |
 | T30 | Fresh-clone check and build report | Release | all above | claude-code | done | fresh clone: all listed commands pass; docs/BUILD_REPORT.md written |
-| H1 | Fill and verify every curated rate | Human | T07 | ravi | todo | |
-| H2 | Paste Google's worked pricing examples into golden tests | Human | T21 | ravi | todo | |
-| H3 | Tune preset numbers in options.yaml | Human | T04 | ravi | todo | |
-| H4 | Create Billing Catalog API key and repo secret | Human | T10 | ravi | todo | |
-| H5 | Confirm licence, then make the repo public and publish to PyPI | Human | T29 | ravi | todo | |
-| H6 | Deploy to Cloud Run and Agent Engine | Human | T24, T27 | ravi | todo | |
-| H7 | Try it in Claude Code and Gemini CLI | Human | T22 | ravi | todo | |
+| T31 | Price sources rule, .env and .env.example | Local release | T30 | claude-code | done | CLAUDE.md rules 1, 3, 4, 10 updated; .env loaded by the build scripts |
+| T32 | Catalog matching with unit conversion; refresh writes rate files | Local release | T31 | claude-code | done | refresh_rates.py; offline builds keep the catalog; verify compares converted prices |
+| T33 | Fill rates from the Billing Catalog and pricing pages | Local release | T32 | claude-code | done | 119 catalog + 15 page rows; 7 null with reasons; verify: 119 same, 0 differ |
+| T34 | Golden cases from Google's worked examples | Local release | T33 | claude-code | done | 2 cases pass; pages without usable examples listed in tests/golden/README.md |
+| T35 | Preset basis | Local release | T33 | claude-code | done | values kept; TODO tune markers replaced by a documented basis |
+| T36 | Run locally: localhost server, sample client, MIT, docs | Local release | T31 | claude-code | done | make serve + examples/mcp_http_client.py checked in two processes |
+| H1 | Review the fetched prices | Human | T33 | ravi | todo | prices filled by T33; review the rates/ diff and the 7 null rows |
+| H2 | Review the golden cases | Human | T34 | ravi | todo | check the two cases against their pages |
+| H3 | Review the preset basis | Human | T35 | ravi | todo | change numbers once real traffic is known |
+| H4 | Create Billing Catalog API key and repo secret | Human | T10 | ravi | in progress | key created in your project and working from .env; repo secret for the weekly workflow still to add |
+| H5 | Confirm licence, then make the repo public and publish to PyPI | Human | T29 | ravi | todo | licence decided: MIT (T36); going public and PyPI remain |
+| H6 | Deploy to Cloud Run and Agent Engine | Human | T24, T27 | ravi | done | dropped: the project runs locally; deploy guides kept as optional |
+| H7 | Try it locally: server in one terminal, client in another | Human | T36 | ravi | todo | make serve, then examples/mcp_http_client.py or claude mcp add --transport http |
 
 ---
 
@@ -520,27 +526,93 @@ All engine code is pure: input objects in, result objects out, no I/O except rea
 
 ---
 
+## Phase 8: Local release
+
+Decided on 2026-12-17: prices are fetched rather than typed in, the project runs locally (nothing hosted), the licence is MIT, and MCP is tried with a server in one terminal and a client in another.
+
+### T31 · Price sources rule, .env and .env.example
+
+**Goal.** Let prices come from the Billing Catalog API or the pricing page, and keep the API key in a local file.
+
+**Files.** `CLAUDE.md`, `CONTRIBUTING.md`, `.env.example`, `agent/cost_architect/.env.example`, `src/ai_cost_compass/envfile.py`.
+
+**Details.**
+- Rule 1: a price comes from the catalog (`prefer: catalog`, `verified_by: cloud-billing-catalog`) or the pricing page (that page as `source_url`, date and reader stamped); a price neither publishes stays `null` with a note saying why; a human reviews every price change.
+- `.env.example` lists `GCP_PRICING_API_KEY` with no value; `envfile.load_env_file` sets keys not already in the environment.
+
+**Done when.** `test_root_env_example_has_names_only` and `test_env_file_sets_only_missing_keys` pass; `.env` is git-ignored.
+
+### T32 · Catalog matching with unit conversion; refresh writes rate files
+
+**Goal.** Price curated rows from SKUs whose unit differs from the row's, and keep the price in the rate file.
+
+**Files.** `pricing/models.py`, `pricing/build.py`, `pricing/refresh.py`, `scripts/refresh_rates.py`, `scripts/build_snapshot.py`, `scripts/verify_rates.py`, `.github/workflows/refresh-prices.yml`, `Makefile`.
+
+**Details.**
+- `catalog_match` takes the SKU's `unit` and `per_unit` (SKU units per row unit); a zero-priced first tier becomes the row's free tier.
+- `refresh_rates.py` rewrites price, tiers, free tier, `sku_id` and stamp of rows whose SKU changed; unchanged rows keep their stamp.
+- An offline `build_snapshot.py` carries the existing catalog section over and does not reprice.
+- `make refresh` and `make serve`.
+
+**Done when.** `tests/unit/test_refresh.py` and `test_offline_build_carries_the_catalog_over` pass; the workflow YAML parses.
+
+### T33 · Fill rates from the Billing Catalog and pricing pages
+
+**Goal.** Real list prices for every curated row Google publishes.
+
+**Files.** `rates/gcp/*.yaml`, `rates/PRICE_CHANGELOG.md`, `src/ai_cost_compass/data/snapshot.json`.
+
+**Done when.** `verify_rates.py` reports 0 differences; the only gaps are rows whose notes say Google publishes no price; the example estimate has no unpriced lines.
+
+### T34 · Golden cases from Google's worked examples
+
+**Goal.** Check the engine against Google's own arithmetic where the pages have usable examples.
+
+**Files.** `tests/golden/`.
+
+**Done when.** Every case passes to the cent and `tests/golden/README.md` lists each page checked and why its examples were used or not.
+
+### T35 · Preset basis
+
+**Goal.** Replace the `# TODO tune` markers with a stated basis for the usage numbers.
+
+**Files.** `providers/gcp/options.yaml`, `providers/gcp/templates/*.yaml`, `docs/CONTRACT.md`, `tests/unit/test_options.py`.
+
+**Done when.** No `TODO` remains in the options or templates and every template estimates with no unpriced lines.
+
+### T36 · Run locally: localhost server, sample client, MIT, docs
+
+**Goal.** Make the two-terminal setup the documented way to try MCP.
+
+**Files.** `src/ai_cost_compass/http_app.py`, `Dockerfile`, `examples/mcp_http_client.py`, `README.md`, `docs/CLIENTS.md`, `agent/README.md`, `deploy/*/README.md`, `LICENSE`, `pyproject.toml`.
+
+**Details.** The HTTP server binds to `127.0.0.1` unless `HOST` is set (the image sets `0.0.0.0`); deploy guides are marked optional; licence MIT.
+
+**Done when.** With `make serve` in one process, `examples/mcp_http_client.py` in another lists the five tools and returns an estimate; the wheel metadata says MIT.
+
+---
+
 ## Human steps
 
 These are for Ravi (or whoever he assigns). The code editor must not do them.
 
-### H1 · Fill and verify every curated rate
-For each row in `rates/gcp/*.yaml`: open its `source_url`, copy the list price, set `price_usd`, `verified_on`, `verified_by`. Run `uv run python scripts/build_snapshot.py --offline` (strict) until it passes, then `uv run python scripts/verify_rates.py`. Commit the new `snapshot.json`. Re-check rates on release day; Gemini prices change on fixed dates.
+### H1 · Review the fetched prices
+T33 filled 134 of 141 rows. Read the diff of `rates/gcp/*.yaml` (each catalog row names its SKU; each page row names its page), and decide on the 7 null rows: Gemini 2.5 batch cached input (Google publishes no price) and text-embedding-005 (priced per character). Calls worth a second look are listed in `docs/BUILD_REPORT.md`. After that, `make refresh` keeps catalog rows current; page rows need a re-check when Google changes those pages.
 
-### H2 · Paste Google's worked pricing examples into golden tests
-Copy each worked example from Google's Gemini and Agent Platform pricing pages into `tests/golden/cases/` with its source link and date, and remove the `TODO_` prefix. Every case must match to the cent.
+### H2 · Review the golden cases
+Check the two cases in `tests/golden/cases/` against the pages they quote. Add a case whenever a Google page gains a worked example the engine can express.
 
-### H3 · Tune preset numbers in `options.yaml`
-Replace each `# TODO tune` value with a number you are comfortable defending (tokens per turn, seconds per turn, corpus sizing, egress per answer).
+### H3 · Review the preset basis
+Read the "Basis for the presets" header in `providers/gcp/options.yaml` and change any number your real traffic contradicts.
 
 ### H4 · Create the Billing Catalog API key and repository secret
-Create an API key restricted to the Cloud Billing API in your own project and add it as the `GCP_PRICING_API_KEY` repository secret. Then run the refresh workflow once by hand.
+Done locally: the key is in `.env`. For the weekly `Refresh prices` workflow, also add it as the `GCP_PRICING_API_KEY` repository secret and run the workflow once by hand.
 
-### H5 · Confirm the licence, then go public
-Confirm Apache-2.0 (or change `LICENSE` and `pyproject.toml`). Making the repository public, setting up PyPI trusted publishing and tagging `v0.1.0` are your steps.
+### H5 · Go public
+The licence is MIT. Making the repository public, setting up PyPI trusted publishing and tagging `v0.1.0` are your steps.
 
-### H6 · Deploy to Cloud Run and Agent Engine
-Run `deploy/cloud_run/deploy.sh`, then `deploy/agent_engine/deploy.py` with the Cloud Run URL. Both cost money while they run; the READMEs explain how to remove them.
+### H6 · Deploy (dropped)
+Not needed: the project runs locally. `deploy/cloud_run/` and `deploy/agent_engine/` stay as optional guides for anyone hosting their own copy.
 
-### H7 · Try it in Claude Code and Gemini CLI
-Add the MCP server to both clients using `docs/CLIENTS.md`, ask for the example workload in plain English, and check both return the same numbers as `ai-cost-compass estimate examples/support_chatbot.json`.
+### H7 · Try it locally
+Terminal 1: `make serve`. Terminal 2: `uv run python examples/mcp_http_client.py`, or `claude mcp add --transport http ai-cost-compass http://127.0.0.1:8080/mcp` and ask Claude Code for the example workload in plain English. Both should match `uv run ai-cost-compass estimate examples/support_chatbot.json`.

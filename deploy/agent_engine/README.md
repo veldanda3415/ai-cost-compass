@@ -1,8 +1,8 @@
-# Deploy the agent to Agent Engine
+# Deploy the agent to Agent Engine (optional)
 
 `deploy.py` deploys the `cost_architect` ADK agent to Vertex AI Agent Engine. The deployed agent calls the ai-cost-compass MCP server on Cloud Run over streamable HTTP, and sends a Google identity token with each call.
 
-Nothing in this repository deploys automatically. Deploying is human step H6.
+This is optional: the agent runs locally with `adk web agent` (see `agent/README.md`). Nothing in this repository deploys automatically; deploy only if you want to host your own copy, and remember it costs money while it runs.
 
 ## Prerequisites
 
