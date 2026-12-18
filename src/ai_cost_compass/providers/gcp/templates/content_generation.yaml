@@ -1,0 +1,29 @@
+# Basis: generating product descriptions, reports or articles in bulk. 2,000 pieces a day, one
+# model call each. Prompts are medium (3k tokens: brief, style guide, source facts) and answers
+# long (2,000 tokens). Most of the work is not interactive, so 70-90% goes through flex /
+# batch. Results are stored in Cloud Storage; runs as Cloud Run functions with no public
+# endpoint.
+name: content_generation
+label: Content generation
+description: >-
+  Bulk generation of long texts (product descriptions, reports, articles), mostly through flex
+  / batch processing, stored in Cloud Storage. Runs as Cloud Run functions.
+workload:
+  conversations_per_day: 2000  # pieces per day
+  turns_per_conversation: 1
+  region: us-central1
+blocks:
+  ai_models:
+    preset: {model: "google:medium", prompt_size: medium, answer_length: long, caching: none, tier: standard}
+    advanced:
+      - {item: model.batch_share, quantity: {low: 0.7, likely: 0.8, high: 0.9}}
+  knowledge:
+    preset: {retrieval: none, corpus_size: 1gb, refresh: monthly, web_grounding: "off"}
+  data:
+    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, dashboards: none}
+    advanced:
+      - {item: gcs.standard_gb, quantity: {low: 10, likely: 50, high: 200}}
+  compute:
+    preset: {runs_on: cloud_run_functions, size: small, always_on: scale_to_zero, seconds_per_turn: "15"}
+  network_ops:
+    preset: {exposure: internal_only, private_link: none, egress: low, observability: basic}

@@ -6,6 +6,8 @@ ai-cost-compass gives a **low, likely and high** monthly range for an AI agent w
 
 > **Status: prices filled in, still being reviewed.** 134 of the 141 Google Cloud rates are list prices: 119 come straight from the Cloud Billing Catalog API, 15 from Google's pricing pages, each with its source and the date it was checked. Seven stay empty because Google publishes no price for them (Gemini 2.5 batch-mode cached input, and text-embedding-005, which is priced per character); estimates that use them say so. The usage presets behind each dropdown are first-pass numbers to be tuned. It runs on your machine: nothing is hosted.
 
+> **New here?** The [user guide](docs/USER_GUIDE.md) walks through installing, connecting an AI assistant over MCP, what to tell it, and how to read and refine the result.
+
 ## Quick start
 
 You need Python 3.11+ and [uv](https://docs.astral.sh/uv/). From a clone:
@@ -53,7 +55,7 @@ The example request, [`examples/support_chatbot.json`](examples/support_chatbot.
   "workload": {"template": "support_chatbot", "conversations_per_day": 2000, "turns_per_conversation": 6},
   "blocks": {
     "ai_models": {"preset": {"model": "gemini-flash", "caching": "some"},
-                  "advanced": [{"item": "gemini.thinking_tokens_per_turn",
+                  "advanced": [{"item": "model.thinking_tokens_per_turn",
                                 "quantity": {"low": 0, "likely": 500, "high": 1500}}]},
     "knowledge": {"preset": {"retrieval": "rag_engine", "corpus_size": "10gb"}},
     "data":      {"preset": {"bigquery_pricing": "on_demand", "scanned_per_month": "1tb"}},
@@ -66,10 +68,10 @@ The example request, [`examples/support_chatbot.json`](examples/support_chatbot.
 
 (The file in `examples/` spells out every dropdown; anything you leave out takes the template's default.)
 
-The output looks like this (snapshot 2026-12-17):
+The output looks like this (snapshot 2026-12-18; the assumptions list is cut short here):
 
 ```text
-Estimated monthly cost in USD (snapshot 2026-12-17, as of 2026-12-17)
+Estimated monthly cost in USD (snapshot 2026-12-18, as of 2026-12-17)
 
 Block                          Low     Likely       High  Share
 -------------------------  -------  ---------  ---------  -----
@@ -83,20 +85,27 @@ Total per month            $369.13  $1,191.71  $2,924.01
 Per conversation             $0.01      $0.02      $0.05
 One-time setup             $150.00    $375.00    $675.00
 
+Assumptions:
+  - Template: support_chatbot (set in the request).
+  - Conversations per day: 2,000 conversations (set in the request).
+  - Main model: gemini-2.5-flash (asked for as gemini-flash; set in the request).
+  - Share of input tokens served from the context cache: 30% (10% to 50%; preset caching = some).
+  ...
+
 Top drivers:
-  gemini.thinking_tokens_per_turn (ai_models): $1,350.00
-  gemini.output_tokens_per_turn (ai_models): $360.00
-  gemini.input_tokens_per_turn (ai_models): $354.78
+  model.thinking_tokens_per_turn (ai_models): $1,350.00
+  model.output_tokens_per_turn (ai_models): $360.00
+  model.input_tokens_per_turn (ai_models): $354.78
 Biggest line: gemini-2.5-flash output tokens, thinking included (main, standard, le_200k) ($675.00)
 Warnings:
-  [wide_range] The high estimate is more than 3x the low estimate. The biggest driver is gemini.thinking_tokens_per_turn.
+  [wide_range] The high estimate is more than 3x the low estimate. The biggest driver is model.thinking_tokens_per_turn.
 ```
 
 The `--json` form returns the full `EstimateResult`, described in [`docs/CONTRACT.md`](docs/CONTRACT.md): per-block and per-line low/likely/high, the rate id, unit price, source page and verification date for every line, the top drivers, the biggest line, warnings, and an echo of the resolved request.
 
 ## Use it from an MCP client
 
-The MCP server has five tools: `estimate`, `compare`, `list_options`, `search_catalog` and `pricing_sources`. It also offers the templates and the price changelog as resources. It speaks MCP protocol revision 2026-07-28 (stateless) and still answers older clients.
+The MCP server has six tools: `estimate`, `compare`, `compare_models`, `list_options`, `search_catalog` and `pricing_sources`. It also offers the templates and the price changelog as resources. It speaks MCP protocol revision 2026-07-28 (stateless) and still answers older clients.
 
 **Claude Code**
 
@@ -130,7 +139,7 @@ claude mcp add ai-cost-compass -- uv run --directory /absolute/path/to/ai-cost-c
 }
 ```
 
-Then ask in plain English, for example: *"What would a support bot for 2,000 users a day on Gemini Flash with RAG cost per month?"*
+Then ask in plain English, for example: *"What would a support bot for 2,000 users a day with RAG cost per month? Which model is cheapest for it?"* The [user guide](docs/USER_GUIDE.md#3-connect-an-ai-assistant-mcp) has more on what to ask and what each tool does.
 
 ### Run the server in one terminal, connect from another
 
@@ -138,7 +147,8 @@ The same server also runs over stateless streamable HTTP on this machine. Start 
 
 ```bash
 make serve            # http://127.0.0.1:8080/mcp, plus POST /estimate, POST /compare,
-                      # GET /options, GET /catalog?q=&limit= and GET /healthz
+                      # POST /compare-models, GET /options, GET /catalog?q=&limit=
+                      # and GET /healthz
 ```
 
 Then connect from a second terminal, either with the sample client:
@@ -216,6 +226,7 @@ Open an issue with the rate id (shown on every line of the result), the price yo
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Components, what runs where, repository layout |
 | [`docs/CONTRACT.md`](docs/CONTRACT.md) | The request JSON, the options file, the result, MCP tools and HTTP routes |
 | [`docs/COST_MODEL.md`](docs/COST_MODEL.md) | Rate records and the pricing rules for each block, free tiers, ranges, drivers, compare |
+| [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) | Install, connect, what to provide, reading and refining results |
 | [`docs/CLIENTS.md`](docs/CLIENTS.md) | MCP client configurations, local and deployed |
 | [`docs/BUILD_REPORT.md`](docs/BUILD_REPORT.md) | What each build did, what it could not check, and what is left for a human |
 | [`TASKS.md`](TASKS.md) | Numbered build tasks plus the human steps, each with files, details and checks |

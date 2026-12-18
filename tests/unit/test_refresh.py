@@ -176,3 +176,26 @@ def test_env_file_sets_only_missing_keys(tmp_path: Path, monkeypatch) -> None:
     assert os.environ["B_KEY"] == "b"
     assert os.environ["C_KEY"] == "from-env"
     assert load_env_file(tmp_path / "missing.env") == []
+
+
+def test_uncovered_models_names_new_catalog_models() -> None:
+    from ai_cost_compass.pricing.catalog import ModelSkus
+    from ai_cost_compass.pricing.refresh import uncovered_models
+
+    spec = ModelSkus(
+        service="Thing",
+        patterns=[r"^Model (?P<model>\w+ \d) (?:Input|Output)"],
+        ignore=[r"Old"],
+    )
+    catalog = [
+        sku("S1", "Model Alpha 1 Input", "count", "0.000001"),
+        sku("S2", "Model Alpha 1 Output", "count", "0.000002"),
+        sku("S3", "Model Beta 2 Input", "count", "0.000001"),
+        sku("S4", "Model Old 1 Input", "count", "0.000001"),
+        sku("S5", "Storage", "count", "1"),
+    ]
+    row = RateRecord.model_validate(
+        curated(catalog_match={"service": "Thing", "description": "^Model Alpha 1 Input$"})
+    )
+    # Alpha is priced (one of its SKUs is matched); Old is ignored; Beta is new.
+    assert uncovered_models(catalog, [row], spec) == ["Beta 2"]

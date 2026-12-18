@@ -2,17 +2,21 @@
 #
 # Placeholders: {model} (a model id in the snapshot), {tier} (standard, priority, flex_batch),
 # {endpoint} ("global", or the request region for a regional endpoint), {context_band}
-# (le_200k, gt_200k), {region} (the request region), {embedding_model}, {storage_class},
-# {billing_model} (logical, physical), {billing} (request_based, instance_based).
+# (none, or le_/gt_ with the model's threshold: 100k, 200k or 272k), {region} (the request
+# region), {embedding_model}, {storage_class}, {billing_model} (logical, physical), {billing}
+# (request_based, instance_based).
 
 version: 1
 provider: gcp
 blocks:
   ai_models:
-    gemini.input: "gcp.gemini.{model}.input.{tier}.{endpoint}.{context_band}"
-    gemini.cached_input: "gcp.gemini.{model}.cached_input.{tier}.{endpoint}.{context_band}"
-    gemini.output: "gcp.gemini.{model}.output.{tier}.{endpoint}.{context_band}"
-    gemini.cache_storage: "gcp.gemini.{model}.cache_storage.standard.{endpoint}.none"
+    model.input: "gcp.model.{model}.input.{tier}.{endpoint}.{context_band}"
+    model.cached_input: "gcp.model.{model}.cached_input.{tier}.{endpoint}.{context_band}"
+    model.cache_write: "gcp.model.{model}.cache_write.{tier}.{endpoint}.{context_band}"
+    model.output: "gcp.model.{model}.output.{tier}.{endpoint}.{context_band}"
+    model.input_audio: "gcp.model.{model}.input_audio.{tier}.{endpoint}.{context_band}"
+    model.output_audio: "gcp.model.{model}.output_audio.{tier}.{endpoint}.{context_band}"
+    model.cache_storage: "gcp.model.{model}.cache_storage.standard.{endpoint}.none"
 
   knowledge:
     knowledge.embedding: "gcp.embeddings.{embedding_model}.input"

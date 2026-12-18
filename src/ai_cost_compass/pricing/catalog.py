@@ -52,11 +52,22 @@ class CatalogKeyMissing(CatalogError):
     pass
 
 
+class ModelSkus(BaseModel):
+    """How to find model token SKUs in the catalog (see refresh.uncovered_models)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    service: str
+    patterns: list[str]
+    ignore: list[str] = Field(default_factory=list)
+
+
 class AllowList(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     services: list[str]
     regions: list[str] = Field(default_factory=lambda: ["us-central1", "global", "us"])
+    model_skus: ModelSkus | None = None
 
 
 def load_allow_list(path: Path) -> AllowList:

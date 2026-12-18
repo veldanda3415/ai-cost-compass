@@ -163,9 +163,9 @@ def build_lines(
         "gbps_hours",
     )
     tokens_per_turn = (
-        q(values, "gemini.input_tokens_per_turn")
-        + q(values, "gemini.output_tokens_per_turn")
-        + q(values, "gemini.thinking_tokens_per_turn")
+        q(values, "model.input_tokens_per_turn")
+        + q(values, "model.output_tokens_per_turn")
+        + q(values, "model.thinking_tokens_per_turn")
     )
     b.add(
         "ops.model_armor",
@@ -178,7 +178,7 @@ def build_lines(
 
     if overhead:
         bytes_per_token = load_options(resolved.provider).constant("bytes_per_token")
-        answer_tokens = q(values, "gemini.output_tokens_per_turn")
+        answer_tokens = q(values, "model.output_tokens_per_turn")
         b.add(
             "network.overhead.internet_egress",
             "Estimated internet egress for answers",
@@ -200,7 +200,7 @@ def build_lines(
     return b.lines()
 
 
-def pending_warnings(resolved: ResolvedRequest) -> list[PendingWarning]:
+def pending_warnings(resolved: ResolvedRequest, snapshot: RateStore) -> list[PendingWarning]:
     if not overhead_applies(resolved):
         return []
     return [

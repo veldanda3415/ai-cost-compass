@@ -5,7 +5,7 @@ The ai-cost-compass MCP server can run in two ways:
 - **stdio** (`ai-cost-compass-mcp`): the client starts it as a local process. No network is used, and it reads the bundled price snapshot.
 - **Stateless streamable HTTP** (`ai-cost-compass-http` or `make serve`, path `/mcp`): run it on your machine in one terminal and connect from another (below). If you choose to host your own copy, `deploy/cloud_run/deploy.sh` puts it on Cloud Run; nothing is hosted for you.
 
-Both serve the same five tools (`estimate`, `compare`, `list_options`, `search_catalog`, `pricing_sources`) and two kinds of resources (`compass://templates/{name}` and `compass://price-changelog`). The server speaks MCP protocol revision 2026-07-28, which is stateless and has no initialize handshake, and still accepts older clients that use the handshake.
+Both serve the same six tools (`estimate`, `compare`, `compare_models`, `list_options`, `search_catalog`, `pricing_sources`) and two kinds of resources (`compass://templates/{name}` and `compass://price-changelog`). The server speaks MCP protocol revision 2026-07-28, which is stateless and has no initialize handshake, and still accepts older clients that use the handshake.
 
 The examples below use `/absolute/path/to/ai-cost-compass` for a local clone that has been set up with `uv sync --all-extras`. After the package is on PyPI, you can replace `uv run --directory <path> ai-cost-compass-mcp` with `uvx --from ai-cost-compass[mcp] ai-cost-compass-mcp`.
 
@@ -119,7 +119,7 @@ Self-hosted (streamable HTTP):
 }
 ```
 
-Run `/mcp` inside Gemini CLI to check that the five tools are listed.
+Run `/mcp` inside Gemini CLI to check that the six tools are listed.
 
 ## Any other MCP client
 

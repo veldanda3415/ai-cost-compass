@@ -61,7 +61,7 @@ def test_result_round_trip_and_money_as_strings() -> None:
         lines=[
             CostLine(
                 block="ai_models",
-                item="gemini.input.uncached",
+                item="model.input.uncached",
                 label="input",
                 quantity=RunValues(low=3, likely=2, high=1),
                 unit="tokens",

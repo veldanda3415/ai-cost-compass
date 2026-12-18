@@ -30,7 +30,14 @@ from .prompts import INSTRUCTION
 
 DEFAULT_MODEL = "gemini-3.5-flash"
 AGENT_NAME = "cost_architect"
-TOOLS = ["estimate", "compare", "list_options", "search_catalog", "pricing_sources"]
+TOOLS = [
+    "estimate",
+    "compare",
+    "compare_models",
+    "list_options",
+    "search_catalog",
+    "pricing_sources",
+]
 STDIO_TIMEOUT_SECONDS = 30.0
 HTTP_TIMEOUT_SECONDS = 30.0
 

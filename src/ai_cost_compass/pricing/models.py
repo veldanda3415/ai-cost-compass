@@ -90,7 +90,11 @@ class RateRecord(_Model):
     tier: Literal["standard", "priority", "flex_batch", "none"] = "none"
     endpoint: Literal["global", "regional", "none"] = "none"
     region: str | None = None
-    context_band: Literal["le_200k", "gt_200k", "none"] = "none"
+    # Models whose price changes with prompt length have a short (le_*) and a long (gt_*) row;
+    # the threshold is in context_threshold_tokens.
+    context_band: Literal[
+        "le_100k", "gt_100k", "le_200k", "gt_200k", "le_272k", "gt_272k", "none"
+    ] = "none"
     context_threshold_tokens: int | None = None
     unit: str
     unit_size: Amount = Decimal(1)

@@ -23,16 +23,16 @@ def test_dated_change(store) -> None:
 
 def test_rate_not_found_names_id_and_date(store) -> None:
     with pytest.raises(RateNotFound) as err:
-        store.get_rate("gcp.nope", date(2026, 3, 4), context="ai_models/gemini.input")
+        store.get_rate("gcp.nope", date(2026, 3, 4), context="ai_models/model.input")
     message = str(err.value)
     assert "gcp.nope" in message and "2026-03-04" in message and "ai_models" in message
 
 
 def test_no_silent_fallback_for_tier_or_endpoint(store) -> None:
-    store.get_rate("gcp.gemini.gemini-2.5-flash.input.priority.global.le_200k", date(2026, 1, 2))
+    store.get_rate("gcp.model.gemini-2.5-flash.input.priority.global.le_200k", date(2026, 1, 2))
     with pytest.raises(RateNotFound):
         store.get_rate(
-            "gcp.gemini.gemini-2.5-flash.input.priority.us-central1.le_200k", date(2026, 1, 2)
+            "gcp.model.gemini-2.5-flash.input.priority.us-central1.le_200k", date(2026, 1, 2)
         )
 
 
@@ -44,8 +44,10 @@ def test_upcoming_changes_within_window(store) -> None:
 
 
 def test_models_and_find_rates(store) -> None:
-    assert store.models() == ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro"]
-    rows = store.find_rates("gcp.gemini.gemini-2.5-pro.output.*")
+    models = store.models()
+    assert {"gemini-2.5-flash", "claude-sonnet-5-5", "llama-4-maverick"} <= set(models)
+    assert models == sorted(models)
+    rows = store.find_rates("gcp.model.gemini-2.5-pro.output.*")
     assert rows and all(r.dimension == "output" for r in rows)
 
 

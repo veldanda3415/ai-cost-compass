@@ -20,8 +20,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from ai_cost_compass.envfile import load_env_file
+from ai_cost_compass.pricing.build import load_curated
 from ai_cost_compass.pricing.models import RateRecord
-from ai_cost_compass.pricing.refresh import apply_catalog
+from ai_cost_compass.pricing.refresh import apply_catalog, uncovered_models
 
 ROOT = Path(__file__).resolve().parents[1]
 RATES = ROOT / "rates" / "gcp"
@@ -65,6 +66,17 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\n{len(changes)} rows {'would change' if args.dry_run else 'changed'}")
     for change in changes:
         print(f"  {change.rate_id}: {change.old} -> {change.new} [{change.sku_id}]")
+
+    from ai_cost_compass.pricing.catalog import load_allow_list
+
+    spec = load_allow_list(args.rates / "catalog_services.yaml").model_skus
+    if spec is not None:
+        new_models = uncovered_models(catalog, load_curated(args.rates), spec)
+        print(f"\n{len(new_models)} models in the catalog that no rate row prices")
+        for name in new_models:
+            print(f"  {name}")
+        if new_models:
+            print("Price them and add them to the models list in options.yaml (task H8).")
     return 0
 
 

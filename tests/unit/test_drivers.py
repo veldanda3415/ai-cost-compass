@@ -25,18 +25,18 @@ def request(blocks: dict) -> EstimateRequest:
 def with_input_spread(pin_all) -> dict:
     blocks = pin_all({})
     for item in blocks["ai_models"]["advanced"]:
-        if item["item"] == "gemini.input_tokens_per_turn":
+        if item["item"] == "model.input_tokens_per_turn":
             item["quantity"] = {"low": 1000, "likely": 3000, "high": 9000}
     return blocks
 
 
 def test_only_spread_is_reported_first(store, pin_all) -> None:
     result = estimate(request(with_input_spread(pin_all)), store=store)
-    assert result.drivers[0].item == "gemini.input_tokens_per_turn"
+    assert result.drivers[0].item == "model.input_tokens_per_turn"
     assert result.drivers[0].block == "ai_models"
     assert result.drivers[0].monthly_swing > 0
     # Input tokens also feed Model Armor only when it is on; here it is the only spread.
-    assert [d.item for d in result.drivers] == ["gemini.input_tokens_per_turn"]
+    assert [d.item for d in result.drivers] == ["model.input_tokens_per_turn"]
     swing = result.summary.monthly.high - result.summary.monthly.low
     assert result.drivers[0].monthly_swing == swing
 
@@ -82,13 +82,13 @@ def test_unpriced_drivers_are_reported_with_note() -> None:
 def test_wide_range_names_top_driver(store, pin_all) -> None:
     blocks = pin_all({})
     for item in blocks["ai_models"]["advanced"]:
-        if item["item"] == "gemini.input_tokens_per_turn":
+        if item["item"] == "model.input_tokens_per_turn":
             item["quantity"] = {"low": 1000, "likely": 3000, "high": 2_000_000}
     result = estimate(request(blocks), store=store)
     assert result.summary.monthly.high > 3 * result.summary.monthly.low
     [wide] = [w for w in result.warnings if w.code.value == "wide_range"]
-    assert wide.items == ["gemini.input_tokens_per_turn"]
-    assert "gemini.input_tokens_per_turn" in wide.message
+    assert wide.items == ["model.input_tokens_per_turn"]
+    assert "model.input_tokens_per_turn" in wide.message
 
 
 def test_no_wide_range_when_spread_is_small(store, pin_all) -> None:

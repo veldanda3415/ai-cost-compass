@@ -9,15 +9,24 @@ catalog rows the network client fetched.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import yaml
 
-from ai_cost_compass.pricing.build import NOT_CURATED, load_curated, price_from_catalog
+from ai_cost_compass.pricing.build import (
+    NOT_CURATED,
+    load_curated,
+    match_catalog,
+    price_from_catalog,
+)
 from ai_cost_compass.pricing.models import RateRecord
+
+if TYPE_CHECKING:
+    from ai_cost_compass.pricing.catalog import ModelSkus
 
 HEADER_SPLIT = "\nrates:\n"
 WRITTEN_FIELDS = (
@@ -119,3 +128,42 @@ def apply_catalog(
         if dirty and write:
             write_rate_file(path, head, data)
     return changes, notes
+
+
+def uncovered_models(
+    catalog: list[RateRecord], curated: list[RateRecord], spec: ModelSkus
+) -> list[str]:
+    """Model names found in the catalog's token SKUs that no curated row prices.
+
+    A name counts as priced when any of its SKUs is the match of a curated row's
+    ``catalog_match``. Names matching ``spec.ignore`` were left out on purpose.
+    """
+    patterns = [re.compile(p) for p in spec.patterns]
+    ignore = [re.compile(p) for p in spec.ignore]
+
+    def name_of(sku: RateRecord) -> str | None:
+        if sku.service != spec.service or not sku.description:
+            return None
+        for pattern in patterns:
+            found = pattern.match(sku.description)
+            if found:
+                return found.group("model").strip()
+        return None
+
+    names: dict[str, str] = {}  # sku id -> model name
+    for sku in catalog:
+        name = name_of(sku)
+        if name is not None and sku.sku_id:
+            names[sku.sku_id] = name
+    covered = {
+        names[sku.sku_id]
+        for row in curated
+        if row.catalog_match is not None
+        for sku in match_catalog(row, catalog)
+        if sku.sku_id in names
+    }
+    return sorted(
+        name
+        for name in set(names.values())
+        if name not in covered and not any(p.search(name) for p in ignore)
+    )

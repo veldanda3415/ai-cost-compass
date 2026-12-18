@@ -49,12 +49,8 @@ def test_options(capsys) -> None:
     out = capsys.readouterr().out
     assert "support_chatbot" in out and "retrieval: rag_engine" in out
     assert main(["options", "--json"]) == 0
-    assert (
-        "gemini-flash"
-        in json.loads(capsys.readouterr().out)["blocks"]["ai_models"]["dropdowns"]["model"][
-            "default"
-        ]
-    )
+    model = json.loads(capsys.readouterr().out)["blocks"]["ai_models"]["dropdowns"]["model"]
+    assert model["default"] == "google:medium"
 
 
 def test_search(capsys) -> None:
@@ -78,3 +74,21 @@ def test_bad_value_is_a_clean_error(tmp_path: Path, capsys) -> None:
     assert main(["estimate", str(bad)]) == 2
     err = capsys.readouterr().err
     assert err.startswith("error:") and "rag_engine" in err and "Traceback" not in err
+
+
+def test_compare_models(capsys) -> None:
+    example = str(Path(__file__).parents[2] / "examples" / "compare_models.json")
+    assert main(["compare-models", example, "--model", "llama", "--model", "claude-sonnet"]) == 0
+    out = capsys.readouterr().out
+    assert out.index("llama-4-maverick") < out.index("claude-sonnet-5-5")
+    assert "ranks cost only" in out
+    assert main(["compare-models", example, "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["quality_assessed"] is False
+
+
+def test_estimate_prints_assumptions(capsys) -> None:
+    example = str(Path(__file__).parents[2] / "examples" / "support_chatbot.json")
+    assert main(["estimate", example]) == 0
+    out = capsys.readouterr().out
+    assert "Assumptions:" in out
+    assert "Conversations per day: 2,000 conversations (set in the request)." in out

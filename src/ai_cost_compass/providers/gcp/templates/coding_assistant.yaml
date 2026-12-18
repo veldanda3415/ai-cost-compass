@@ -1,0 +1,28 @@
+# Basis: a coding assistant for a team of about 100 developers. 300 sessions a day, 20 turns
+# each. Prompts are large (12k tokens likely; repository files, instructions and history) and
+# most of them repeat, so caching is heavy (70% of input read from the cache) and 10% of input
+# is written to the cache. Answers are long (2,000 tokens of code) with 1,000 thinking tokens.
+# No retrieval service (the client sends the code). Runs on Cloud Run.
+name: coding_assistant
+label: Coding assistant
+description: >-
+  A coding assistant with long prompts (code, instructions, history) and heavy context
+  caching, long answers and some thinking. Runs on Cloud Run without a retrieval service.
+workload:
+  conversations_per_day: 300
+  turns_per_conversation: 20
+  region: us-central1
+blocks:
+  ai_models:
+    preset: {model: "anthropic:medium", prompt_size: large, answer_length: long, caching: heavy, tier: standard}
+    advanced:
+      - {item: model.cache_write_share, quantity: {low: 0.05, likely: 0.1, high: 0.2}}
+      - {item: model.thinking_tokens_per_turn, quantity: {low: 0, likely: 1000, high: 4000}}
+  knowledge:
+    preset: {retrieval: none, corpus_size: 1gb, refresh: monthly, web_grounding: "off"}
+  data:
+    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, dashboards: none}
+  compute:
+    preset: {runs_on: cloud_run, size: medium, always_on: scale_to_zero, seconds_per_turn: "15"}
+  network_ops:
+    preset: {exposure: public_lb, private_link: none, egress: low, observability: basic}

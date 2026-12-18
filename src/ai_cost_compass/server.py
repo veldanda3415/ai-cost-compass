@@ -1,4 +1,4 @@
-"""MCP server: the five tools over stdio (``ai-cost-compass-mcp``).
+"""MCP server: the six tools over stdio (``ai-cost-compass-mcp``).
 
 Built on the MCP Python SDK's ``MCPServer`` (mcp 2.3), which serves protocol revision
 2026-07-28 (stateless: no protocol sessions, no initialize handshake, ``server/discover``)
@@ -22,6 +22,7 @@ from pydantic import ValidationError
 from ai_cost_compass import __version__
 from ai_cost_compass.engine.catalog_search import CatalogSearchResult, search
 from ai_cost_compass.engine.compare import compare as compare_engine
+from ai_cost_compass.engine.compare_models import compare_models as compare_models_engine
 from ai_cost_compass.engine.estimate import estimate as estimate_engine
 from ai_cost_compass.engine.listing import list_options as list_options_engine
 from ai_cost_compass.engine.price import PricingError
@@ -32,10 +33,17 @@ from ai_cost_compass.pricing.store import RateNotFound
 from ai_cost_compass.providers import UnknownProvider
 from ai_cost_compass.request import EstimateRequest, Variant
 from ai_cost_compass.resolve import ResolveError
-from ai_cost_compass.result import CompareResult, EstimateResult
+from ai_cost_compass.result import CompareModelsResult, CompareResult, EstimateResult
 
 NAME = "ai-cost-compass"
-TOOL_ORDER = ("estimate", "compare", "list_options", "search_catalog", "pricing_sources")
+TOOL_ORDER = (
+    "estimate",
+    "compare",
+    "compare_models",
+    "list_options",
+    "search_catalog",
+    "pricing_sources",
+)
 USER_ERRORS = (ResolveError, ValidationError, RateNotFound, PricingError, UnknownProvider)
 
 LIST_PRICES = (
@@ -46,7 +54,8 @@ INSTRUCTIONS = (
     "ai-cost-compass estimates what an AI agent and its data platform cost per month on Google "
     "Cloud, as a low, likely and high range over five blocks. Call list_options first to see "
     "templates, dropdowns and models; build an EstimateRequest; call estimate; use compare for "
-    "cheaper variants. " + LIST_PRICES
+    "cheaper variants and compare_models to price the same workload on several models. "
+    + LIST_PRICES
 )
 
 
@@ -79,6 +88,19 @@ def compare_summary(result: CompareResult) -> str:
         f"{best.name} at {_money(best.monthly.likely)} (delta {_money(best.delta.likely)}). "
         f"List prices as of snapshot {result.snapshot_date}."
     )
+
+
+def compare_models_summary(result: CompareModelsResult) -> str:
+    cheapest, dearest = result.rows[0], result.rows[-1]
+    text = (
+        f"{len(result.rows)} models priced. Cheapest: {cheapest.label} at "
+        f"{_money(cheapest.monthly.likely)} likely per month; most expensive: {dearest.label} at "
+        f"{_money(dearest.monthly.likely)}. List prices as of snapshot {result.snapshot_date}. "
+        + result.quality_note
+    )
+    if result.skipped:
+        text += f" Skipped {len(result.skipped)} models that cannot be priced for this request."
+    return text
 
 
 def _changelog_text() -> str:
@@ -146,6 +168,28 @@ def build_server() -> MCPServer:
             raise ToolError(str(exc)) from exc
         return CallToolResult(
             content=[TextContent(type="text", text=compare_summary(result))],
+            structured_content=result.model_dump(mode="json"),
+        )
+
+    @server.tool(
+        name="compare_models",
+        title="Compare models",
+        description=(
+            "Price one workload on several models and rank them by likely monthly total, with "
+            "cost per turn and per conversation and the change against the first model. Models "
+            "are model ids, aliases or <family>:<tier> (high, medium, low); with no list, every "
+            "family's high, medium and low tier. Ranks cost only, never quality. " + LIST_PRICES
+        ),
+    )
+    def compare_models(
+        request: EstimateRequest, models: list[str] | None = None
+    ) -> Annotated[CallToolResult, CompareModelsResult]:
+        try:
+            result = compare_models_engine(request, models)
+        except USER_ERRORS as exc:
+            raise ToolError(str(exc)) from exc
+        return CallToolResult(
+            content=[TextContent(type="text", text=compare_models_summary(result))],
             structured_content=result.model_dump(mode="json"),
         )
 

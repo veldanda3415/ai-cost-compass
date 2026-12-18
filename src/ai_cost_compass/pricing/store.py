@@ -30,6 +30,10 @@ class RateStore:
         for row in snapshot.rates:
             self._by_id.setdefault(row.id, []).append(row)
         self._catalog_by_sku = {row.sku_id: row for row in snapshot.catalog if row.sku_id}
+        self._bands: dict[str, set[str]] = {}
+        for row in snapshot.rates:
+            if row.family == "model_tokens" and row.model and row.dimension == "input":
+                self._bands.setdefault(row.model, set()).add(row.context_band)
         self._catalog_by_id = {row.id: row for row in snapshot.catalog}
 
     @property
@@ -54,7 +58,7 @@ class RateStore:
         return True
 
     def find_rates(self, pattern: str) -> list[RateRecord]:
-        """Rows whose id matches a shell-style pattern such as ``gcp.gemini.*.input.*``."""
+        """Rows whose id matches a shell-style pattern such as ``gcp.model.*.input.*``."""
         return [row for row in self.snapshot.rates if fnmatch.fnmatchcase(row.id, pattern)]
 
     def models(self) -> list[str]:
@@ -62,6 +66,14 @@ class RateStore:
         return sorted(
             {r.model for r in self.snapshot.rates if r.family == "model_tokens" and r.model}
         )
+
+    def model_bands(self, model: str) -> tuple[str, str] | None:
+        """The short and long context bands a model's input is priced in, such as
+        ``("le_200k", "gt_200k")``, or None when its price does not depend on prompt length."""
+        short = sorted(b for b in self._bands.get(model, set()) if b.startswith("le_"))
+        if not short:
+            return None
+        return short[0], "gt_" + short[0].removeprefix("le_")
 
     def upcoming_changes(
         self, ids: list[str] | set[str], as_of: date, days: int = 90

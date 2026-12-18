@@ -316,6 +316,8 @@ def _apply_advanced(
     specs: dict[str, AdvancedItemSpec],
 ) -> None:
     for item in items:
+        if item.item in options.item_aliases:
+            item = item.model_copy(update={"item": options.item_aliases[item.item]})
         spec = _check_item(block_id, block, item, options)
         if item.unit is not None and spec.unit is not None and item.unit != spec.unit:
             from ai_cost_compass.units import UnitError, convert

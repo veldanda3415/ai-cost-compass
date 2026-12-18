@@ -42,19 +42,19 @@ def test_cache_share_high_lands_in_low_run(store) -> None:
     blocks = {
         "ai_models": {
             "advanced": [
-                {"item": "gemini.input_tokens_per_turn", "quantity": 1000},
-                {"item": "gemini.output_tokens_per_turn", "quantity": 0},
+                {"item": "model.input_tokens_per_turn", "quantity": 1000},
+                {"item": "model.output_tokens_per_turn", "quantity": 0},
                 {
-                    "item": "gemini.cache_hit_share",
+                    "item": "model.cache_hit_share",
                     "quantity": {"low": 0, "likely": 0.5, "high": 0.9},
                 },
             ]
         }
     }
     full = estimate_full(request({"workload": SMALL, "blocks": blocks}), store=store)
-    assert full.runs["low"].values["gemini.cache_hit_share"] == Decimal("0.9")
-    assert full.runs["high"].values["gemini.cache_hit_share"] == 0
-    cached = next(line for line in full.result.lines if line.item == "gemini.input.cached")
+    assert full.runs["low"].values["model.cache_hit_share"] == Decimal("0.9")
+    assert full.runs["high"].values["model.cache_hit_share"] == 0
+    cached = next(line for line in full.result.lines if line.item == "model.input.cached")
     # 1,000 turns x 1,000 tokens x 0.9 cached in the low run; none in the high run
     assert cached.quantity.low == Decimal(900_000)
     assert cached.quantity.high == 0

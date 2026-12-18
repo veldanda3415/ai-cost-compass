@@ -20,12 +20,17 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).with_name("test_snapshot.json")
 TEST_ONLY = "TEST ONLY - not a real price"
 
-# Fake per-model prices per 1M tokens: (input, cached_input, output).
+# Fake per-model prices per 1M tokens: (input, cached_input, output). Cache writes cost
+# input + 1; audio costs 4x text. Models not listed get DEFAULT_MODEL_PRICES.
 MODEL_PRICES = {
     "gemini-2.5-flash-lite": ("1", "0.5", "2"),
     "gemini-2.5-flash": ("2", "1", "5"),
     "gemini-2.5-pro": ("5", "2", "10"),
+    "gemini-3.8-flash": ("3", "1", "6"),
+    "claude-sonnet-5-5": ("4", "1", "20"),
+    "llama-4-maverick": ("1", "0.5", "3"),
 }
+DEFAULT_MODEL_PRICES = ("3", "1", "6")
 TIER_FACTOR = {"standard": Decimal(1), "priority": Decimal(2), "flex_batch": Decimal("0.5")}
 
 # (id regex, fake price, fake unit_size or None, fake free-tier quantity or None)
@@ -57,9 +62,9 @@ FLAT: list[tuple[str, str, int | None, str | None]] = [
     (r"gcp\.looker_studio_pro\.seat", "10", None, None),
     (r"gcp\.agent_engine\..*\.vcpu_hour", "1", None, "50"),
     (r"gcp\.agent_engine\..*\.gib_hour", "1", None, "100"),
-    (r"gcp\.agent_engine\..*\.session_event", "1", None, None),
-    (r"gcp\.agent_engine\..*\.memory_retrieval", "1", None, None),
-    (r"gcp\.agent_engine\..*\.memory_write", "2", None, None),
+    (r"gcp\.agent_engine\..*\.session_event", "1", 1000, None),
+    (r"gcp\.agent_engine\..*\.memory_retrieval", "1", 1000, None),
+    (r"gcp\.agent_engine\..*\.memory_write", "2", 1000, None),
     (r"gcp\.agent_engine\..*\.memory_storage", "1", None, None),
     (r"gcp\.cloud_run\..*\.vcpu_second\.request_based", "1", 3600, "180000"),
     (r"gcp\.cloud_run\..*\.gib_second\.request_based", "1", 3600, "360000"),
@@ -144,12 +149,20 @@ CATALOG = [
 ]
 
 
-def gemini_price(row: dict) -> str:
-    input_p, cached_p, output_p = (Decimal(p) for p in MODEL_PRICES[row["model"]])
+def model_price(row: dict) -> str:
+    prices = MODEL_PRICES.get(row["model"], DEFAULT_MODEL_PRICES)
+    input_p, cached_p, output_p = (Decimal(p) for p in prices)
     if row["dimension"] == "cache_storage":
         return "1"
-    base = {"input": input_p, "cached_input": cached_p, "output": output_p}[row["dimension"]]
-    if row["context_band"] == "gt_200k":
+    base = {
+        "input": input_p,
+        "cached_input": cached_p,
+        "cache_write": input_p + 1,
+        "output": output_p,
+        "input_audio": input_p * 4,
+        "output_audio": output_p * 4,
+    }[row["dimension"]]
+    if row["context_band"].startswith("gt_"):
         base *= 2
     return str(base * TIER_FACTOR[row["tier"]])
 
@@ -162,20 +175,26 @@ def fake(row: dict) -> dict:
     row["verified_on"] = "2026-01-01"
     row["verified_by"] = "test-fixture"
     row["source_url"] = "https://example.invalid/test-only"
+    # Nothing real carries over: no SKU, no tiers, no free tier unless a rule below sets one.
+    row["sku_id"] = None
+    row["tiers"] = None
     if row["family"] == "model_tokens":
-        row["price_usd"] = gemini_price(row)
+        row["price_usd"] = model_price(row)
         return row
     if row["id"].endswith(".egress.internet"):
         row["price_usd"] = None
         row["tiers"] = EGRESS_TIERS
+        row["free_tier"] = None
         return row
     for pattern, price, unit_size, free in FLAT:
         if re.fullmatch(pattern, row["id"]):
             row["price_usd"] = price
             if unit_size is not None:
                 row["unit_size"] = unit_size
-            if row.get("free_tier"):
+            if row.get("free_tier") and free is not None:
                 row["free_tier"] = {**row["free_tier"], "quantity": free, "notes": TEST_ONLY}
+            else:
+                row["free_tier"] = None
             return row
     raise SystemExit(f"no fake price rule for {row['id']}")
 

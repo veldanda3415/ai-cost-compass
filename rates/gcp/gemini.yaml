@@ -1,11 +1,12 @@
-# Curated rates: Gemini model tokens on Vertex AI. Regional rows exist only for the Standard tier;
-# add other tiers if Google offers them regionally (a missing row is an error, never a fallback).
+# Curated rates: Google's Gemini models on Vertex AI, billed per token.
 #
-# Every price_usd is null until a human copies it from source_url and stamps
-# verified_on and verified_by (task H1). Never invent a price.
+# Rows with prefer: catalog are priced by scripts/refresh_rates.py from the Billing Catalog
+# SKU in catalog_match; the others are read from source_url and stamped. Gemini 2.5 has
+# regional rows for the Standard tier only; newer models have regional rows for every tier
+# Google lists. A missing row is an error, never a fallback. Never invent a price.
 
 rates:
-- id: gcp.gemini.gemini-2.5-flash.input.standard.global.le_200k
+- id: gcp.model.gemini-2.5-flash.input.standard.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -35,7 +36,7 @@ rates:
     region: global
     unit: count
   sku_id: FDAB-647C-5A22
-- id: gcp.gemini.gemini-2.5-flash.cached_input.standard.global.le_200k
+- id: gcp.model.gemini-2.5-flash.cached_input.standard.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -65,7 +66,7 @@ rates:
     region: global
     unit: count
   sku_id: A1C1-77CC-6FAE
-- id: gcp.gemini.gemini-2.5-flash.output.standard.global.le_200k
+- id: gcp.model.gemini-2.5-flash.output.standard.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -95,7 +96,7 @@ rates:
     region: global
     unit: count
   sku_id: AF56-1BF9-492A
-- id: gcp.gemini.gemini-2.5-flash.input.standard.global.gt_200k
+- id: gcp.model.gemini-2.5-flash.input.standard.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -125,7 +126,7 @@ rates:
     region: global
     unit: count
   sku_id: 087B-6A77-B4B6
-- id: gcp.gemini.gemini-2.5-flash.cached_input.standard.global.gt_200k
+- id: gcp.model.gemini-2.5-flash.cached_input.standard.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -155,7 +156,7 @@ rates:
     region: global
     unit: count
   sku_id: BB80-660B-3EB2
-- id: gcp.gemini.gemini-2.5-flash.output.standard.global.gt_200k
+- id: gcp.model.gemini-2.5-flash.output.standard.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -185,7 +186,7 @@ rates:
     region: global
     unit: count
   sku_id: B599-63A9-9DD4
-- id: gcp.gemini.gemini-2.5-flash.input.priority.global.le_200k
+- id: gcp.model.gemini-2.5-flash.input.priority.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -218,7 +219,7 @@ rates:
     note: The catalog has only the long-context Priority input SKU; the pricing page lists $0.54 for both
       context bands
   sku_id: 2647-8BAE-E5C4
-- id: gcp.gemini.gemini-2.5-flash.cached_input.priority.global.le_200k
+- id: gcp.model.gemini-2.5-flash.cached_input.priority.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -248,7 +249,7 @@ rates:
     region: global
     unit: count
   sku_id: 6654-E6AC-4F3C
-- id: gcp.gemini.gemini-2.5-flash.output.priority.global.le_200k
+- id: gcp.model.gemini-2.5-flash.output.priority.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -278,7 +279,7 @@ rates:
     region: global
     unit: count
   sku_id: 94EF-30D5-8E3B
-- id: gcp.gemini.gemini-2.5-flash.input.priority.global.gt_200k
+- id: gcp.model.gemini-2.5-flash.input.priority.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -309,7 +310,7 @@ rates:
     region: global
     unit: count
   sku_id: 2647-8BAE-E5C4
-- id: gcp.gemini.gemini-2.5-flash.cached_input.priority.global.gt_200k
+- id: gcp.model.gemini-2.5-flash.cached_input.priority.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -340,7 +341,7 @@ rates:
     region: global
     unit: count
   sku_id: 46E6-0768-B073
-- id: gcp.gemini.gemini-2.5-flash.output.priority.global.gt_200k
+- id: gcp.model.gemini-2.5-flash.output.priority.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -371,7 +372,7 @@ rates:
     region: global
     unit: count
   sku_id: 3C33-EFE1-E72B
-- id: gcp.gemini.gemini-2.5-flash.input.flex_batch.global.le_200k
+- id: gcp.model.gemini-2.5-flash.input.flex_batch.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -401,7 +402,7 @@ rates:
     region: global
     unit: count
   sku_id: 3C04-D938-E481
-- id: gcp.gemini.gemini-2.5-flash.cached_input.flex_batch.global.le_200k
+- id: gcp.model.gemini-2.5-flash.cached_input.flex_batch.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -426,7 +427,7 @@ rates:
     and the Billing Catalog has no batch caching SKU (checked 2026-12-17). Left null so the estimate flags
     it instead of guessing'
   origin: curated
-- id: gcp.gemini.gemini-2.5-flash.output.flex_batch.global.le_200k
+- id: gcp.model.gemini-2.5-flash.output.flex_batch.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -456,7 +457,7 @@ rates:
     region: global
     unit: count
   sku_id: 029D-4CA0-5876
-- id: gcp.gemini.gemini-2.5-flash.input.flex_batch.global.gt_200k
+- id: gcp.model.gemini-2.5-flash.input.flex_batch.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -487,7 +488,7 @@ rates:
     region: global
     unit: count
   sku_id: CFAE-70BC-9922
-- id: gcp.gemini.gemini-2.5-flash.cached_input.flex_batch.global.gt_200k
+- id: gcp.model.gemini-2.5-flash.cached_input.flex_batch.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -512,7 +513,7 @@ rates:
     and the Billing Catalog has no batch caching SKU (checked 2026-12-17). Left null so the estimate flags
     it instead of guessing'
   origin: curated
-- id: gcp.gemini.gemini-2.5-flash.output.flex_batch.global.gt_200k
+- id: gcp.model.gemini-2.5-flash.output.flex_batch.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -543,7 +544,7 @@ rates:
     region: global
     unit: count
   sku_id: 07C3-0FC2-A07D
-- id: gcp.gemini.gemini-2.5-flash.input.standard.us-central1.le_200k
+- id: gcp.model.gemini-2.5-flash.input.standard.us-central1.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -575,7 +576,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: FDAB-647C-5A22
-- id: gcp.gemini.gemini-2.5-flash.cached_input.standard.us-central1.le_200k
+- id: gcp.model.gemini-2.5-flash.cached_input.standard.us-central1.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -607,7 +608,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: A1C1-77CC-6FAE
-- id: gcp.gemini.gemini-2.5-flash.output.standard.us-central1.le_200k
+- id: gcp.model.gemini-2.5-flash.output.standard.us-central1.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -639,7 +640,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: AF56-1BF9-492A
-- id: gcp.gemini.gemini-2.5-flash.input.standard.us-central1.gt_200k
+- id: gcp.model.gemini-2.5-flash.input.standard.us-central1.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -671,7 +672,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: 087B-6A77-B4B6
-- id: gcp.gemini.gemini-2.5-flash.cached_input.standard.us-central1.gt_200k
+- id: gcp.model.gemini-2.5-flash.cached_input.standard.us-central1.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -703,7 +704,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: BB80-660B-3EB2
-- id: gcp.gemini.gemini-2.5-flash.output.standard.us-central1.gt_200k
+- id: gcp.model.gemini-2.5-flash.output.standard.us-central1.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -735,7 +736,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: B599-63A9-9DD4
-- id: gcp.gemini.gemini-2.5-flash.cache_storage.standard.global.none
+- id: gcp.model.gemini-2.5-flash.cache_storage.standard.global.none
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -764,7 +765,7 @@ rates:
     region: global
     unit: hours
   sku_id: 1712-36BA-F206
-- id: gcp.gemini.gemini-2.5-flash.cache_storage.standard.us-central1.none
+- id: gcp.model.gemini-2.5-flash.cache_storage.standard.us-central1.none
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash
@@ -795,7 +796,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: 1712-36BA-F206
-- id: gcp.gemini.gemini-2.5-flash-lite.input.standard.global.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.input.standard.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -825,7 +826,7 @@ rates:
     region: global
     unit: count
   sku_id: F91E-007E-3BA1
-- id: gcp.gemini.gemini-2.5-flash-lite.cached_input.standard.global.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.cached_input.standard.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -855,7 +856,7 @@ rates:
     region: global
     unit: count
   sku_id: 95C5-4D3B-D378
-- id: gcp.gemini.gemini-2.5-flash-lite.output.standard.global.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.output.standard.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -885,7 +886,7 @@ rates:
     region: global
     unit: count
   sku_id: 2D6E-6AC5-B1FD
-- id: gcp.gemini.gemini-2.5-flash-lite.input.standard.global.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.input.standard.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -916,7 +917,7 @@ rates:
     unit: count
     note: Flash-Lite has no long-context SKU in the catalog; same price at any context length
   sku_id: F91E-007E-3BA1
-- id: gcp.gemini.gemini-2.5-flash-lite.cached_input.standard.global.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.cached_input.standard.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -947,7 +948,7 @@ rates:
     unit: count
     note: Flash-Lite has no long-context SKU in the catalog; same price at any context length
   sku_id: 95C5-4D3B-D378
-- id: gcp.gemini.gemini-2.5-flash-lite.output.standard.global.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.output.standard.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -978,7 +979,7 @@ rates:
     unit: count
     note: Flash-Lite has no long-context SKU in the catalog; same price at any context length
   sku_id: 2D6E-6AC5-B1FD
-- id: gcp.gemini.gemini-2.5-flash-lite.input.priority.global.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.input.priority.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1008,7 +1009,7 @@ rates:
     region: global
     unit: count
   sku_id: CA1C-7AD0-E439
-- id: gcp.gemini.gemini-2.5-flash-lite.cached_input.priority.global.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.cached_input.priority.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1038,7 +1039,7 @@ rates:
     region: global
     unit: count
   sku_id: D305-3629-3D2F
-- id: gcp.gemini.gemini-2.5-flash-lite.output.priority.global.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.output.priority.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1069,7 +1070,7 @@ rates:
     region: global
     unit: count
   sku_id: D060-BCE7-90BE
-- id: gcp.gemini.gemini-2.5-flash-lite.input.priority.global.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.input.priority.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1100,7 +1101,7 @@ rates:
     unit: count
     note: Flash-Lite has no long-context SKU in the catalog; same price at any context length
   sku_id: CA1C-7AD0-E439
-- id: gcp.gemini.gemini-2.5-flash-lite.cached_input.priority.global.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.cached_input.priority.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1131,7 +1132,7 @@ rates:
     unit: count
     note: Flash-Lite has no long-context SKU in the catalog; same price at any context length
   sku_id: D305-3629-3D2F
-- id: gcp.gemini.gemini-2.5-flash-lite.output.priority.global.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.output.priority.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1163,7 +1164,7 @@ rates:
     unit: count
     note: Flash-Lite has no long-context SKU in the catalog; same price at any context length
   sku_id: D060-BCE7-90BE
-- id: gcp.gemini.gemini-2.5-flash-lite.input.flex_batch.global.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.input.flex_batch.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1193,7 +1194,7 @@ rates:
     region: global
     unit: count
   sku_id: 3C02-7900-3F96
-- id: gcp.gemini.gemini-2.5-flash-lite.cached_input.flex_batch.global.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.cached_input.flex_batch.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1218,7 +1219,7 @@ rates:
     and the Billing Catalog has no batch caching SKU (checked 2026-12-17). Left null so the estimate flags
     it instead of guessing'
   origin: curated
-- id: gcp.gemini.gemini-2.5-flash-lite.output.flex_batch.global.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.output.flex_batch.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1248,7 +1249,7 @@ rates:
     region: global
     unit: count
   sku_id: 7EA1-B751-FE67
-- id: gcp.gemini.gemini-2.5-flash-lite.input.flex_batch.global.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.input.flex_batch.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1279,7 +1280,7 @@ rates:
     unit: count
     note: Flash-Lite has no long-context SKU in the catalog; same price at any context length
   sku_id: 3C02-7900-3F96
-- id: gcp.gemini.gemini-2.5-flash-lite.cached_input.flex_batch.global.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.cached_input.flex_batch.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1304,7 +1305,7 @@ rates:
     and the Billing Catalog has no batch caching SKU (checked 2026-12-17). Left null so the estimate flags
     it instead of guessing'
   origin: curated
-- id: gcp.gemini.gemini-2.5-flash-lite.output.flex_batch.global.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.output.flex_batch.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1335,7 +1336,7 @@ rates:
     unit: count
     note: Flash-Lite has no long-context SKU in the catalog; same price at any context length
   sku_id: 7EA1-B751-FE67
-- id: gcp.gemini.gemini-2.5-flash-lite.input.standard.us-central1.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.input.standard.us-central1.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1367,7 +1368,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: F91E-007E-3BA1
-- id: gcp.gemini.gemini-2.5-flash-lite.cached_input.standard.us-central1.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.cached_input.standard.us-central1.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1399,7 +1400,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: 95C5-4D3B-D378
-- id: gcp.gemini.gemini-2.5-flash-lite.output.standard.us-central1.le_200k
+- id: gcp.model.gemini-2.5-flash-lite.output.standard.us-central1.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1431,7 +1432,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: 2D6E-6AC5-B1FD
-- id: gcp.gemini.gemini-2.5-flash-lite.input.standard.us-central1.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.input.standard.us-central1.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1463,7 +1464,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: F91E-007E-3BA1
-- id: gcp.gemini.gemini-2.5-flash-lite.cached_input.standard.us-central1.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.cached_input.standard.us-central1.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1495,7 +1496,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: 95C5-4D3B-D378
-- id: gcp.gemini.gemini-2.5-flash-lite.output.standard.us-central1.gt_200k
+- id: gcp.model.gemini-2.5-flash-lite.output.standard.us-central1.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1527,7 +1528,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: 2D6E-6AC5-B1FD
-- id: gcp.gemini.gemini-2.5-flash-lite.cache_storage.standard.global.none
+- id: gcp.model.gemini-2.5-flash-lite.cache_storage.standard.global.none
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1551,7 +1552,7 @@ rates:
     per token-hour = $1 per 1M token-hours. No catalog SKU'
   origin: curated
   prefer: curated
-- id: gcp.gemini.gemini-2.5-flash-lite.cache_storage.standard.us-central1.none
+- id: gcp.model.gemini-2.5-flash-lite.cache_storage.standard.us-central1.none
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Flash-Lite
@@ -1574,7 +1575,7 @@ rates:
   notes: 'Pricing page, ''Context Cache Storage price for Explicit Caching'': Gemini 2.5 Flash Lite $0.000001
     per token-hour = $1 per 1M token-hours. No catalog SKU'
   origin: curated
-- id: gcp.gemini.gemini-2.5-pro.input.standard.global.le_200k
+- id: gcp.model.gemini-2.5-pro.input.standard.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1604,7 +1605,7 @@ rates:
     region: global
     unit: count
   sku_id: A121-E2B5-1418
-- id: gcp.gemini.gemini-2.5-pro.cached_input.standard.global.le_200k
+- id: gcp.model.gemini-2.5-pro.cached_input.standard.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1634,7 +1635,7 @@ rates:
     region: global
     unit: count
   sku_id: E941-1B12-88B9
-- id: gcp.gemini.gemini-2.5-pro.output.standard.global.le_200k
+- id: gcp.model.gemini-2.5-pro.output.standard.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1664,7 +1665,7 @@ rates:
     region: global
     unit: count
   sku_id: 5DA2-3F77-1CA5
-- id: gcp.gemini.gemini-2.5-pro.input.standard.global.gt_200k
+- id: gcp.model.gemini-2.5-pro.input.standard.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1694,7 +1695,7 @@ rates:
     region: global
     unit: count
   sku_id: D4AE-D74C-0DFC
-- id: gcp.gemini.gemini-2.5-pro.cached_input.standard.global.gt_200k
+- id: gcp.model.gemini-2.5-pro.cached_input.standard.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1724,7 +1725,7 @@ rates:
     region: global
     unit: count
   sku_id: A7E4-0EAD-1D2E
-- id: gcp.gemini.gemini-2.5-pro.output.standard.global.gt_200k
+- id: gcp.model.gemini-2.5-pro.output.standard.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1754,7 +1755,7 @@ rates:
     region: global
     unit: count
   sku_id: B78D-D964-CC4C
-- id: gcp.gemini.gemini-2.5-pro.input.priority.global.le_200k
+- id: gcp.model.gemini-2.5-pro.input.priority.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1784,7 +1785,7 @@ rates:
     region: global
     unit: count
   sku_id: DDF9-9A9D-DDCB
-- id: gcp.gemini.gemini-2.5-pro.cached_input.priority.global.le_200k
+- id: gcp.model.gemini-2.5-pro.cached_input.priority.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1814,7 +1815,7 @@ rates:
     region: global
     unit: count
   sku_id: 8CD4-D8F7-4D2E
-- id: gcp.gemini.gemini-2.5-pro.output.priority.global.le_200k
+- id: gcp.model.gemini-2.5-pro.output.priority.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1844,7 +1845,7 @@ rates:
     region: global
     unit: count
   sku_id: E717-55F2-8B90
-- id: gcp.gemini.gemini-2.5-pro.input.priority.global.gt_200k
+- id: gcp.model.gemini-2.5-pro.input.priority.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1874,7 +1875,7 @@ rates:
     region: global
     unit: count
   sku_id: DD9A-1300-ACCD
-- id: gcp.gemini.gemini-2.5-pro.cached_input.priority.global.gt_200k
+- id: gcp.model.gemini-2.5-pro.cached_input.priority.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1904,7 +1905,7 @@ rates:
     region: global
     unit: count
   sku_id: D8AB-D4BB-75BB
-- id: gcp.gemini.gemini-2.5-pro.output.priority.global.gt_200k
+- id: gcp.model.gemini-2.5-pro.output.priority.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1935,7 +1936,7 @@ rates:
     region: global
     unit: count
   sku_id: 0B1E-2E15-2A87
-- id: gcp.gemini.gemini-2.5-pro.input.flex_batch.global.le_200k
+- id: gcp.model.gemini-2.5-pro.input.flex_batch.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1965,7 +1966,7 @@ rates:
     region: global
     unit: count
   sku_id: 62D2-A55D-4497
-- id: gcp.gemini.gemini-2.5-pro.cached_input.flex_batch.global.le_200k
+- id: gcp.model.gemini-2.5-pro.cached_input.flex_batch.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -1990,7 +1991,7 @@ rates:
     and the Billing Catalog has no batch caching SKU (checked 2026-12-17). Left null so the estimate flags
     it instead of guessing'
   origin: curated
-- id: gcp.gemini.gemini-2.5-pro.output.flex_batch.global.le_200k
+- id: gcp.model.gemini-2.5-pro.output.flex_batch.global.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2020,7 +2021,7 @@ rates:
     region: global
     unit: count
   sku_id: A311-2F88-05DA
-- id: gcp.gemini.gemini-2.5-pro.input.flex_batch.global.gt_200k
+- id: gcp.model.gemini-2.5-pro.input.flex_batch.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2050,7 +2051,7 @@ rates:
     region: global
     unit: count
   sku_id: A83F-0F05-99AC
-- id: gcp.gemini.gemini-2.5-pro.cached_input.flex_batch.global.gt_200k
+- id: gcp.model.gemini-2.5-pro.cached_input.flex_batch.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2075,7 +2076,7 @@ rates:
     and the Billing Catalog has no batch caching SKU (checked 2026-12-17). Left null so the estimate flags
     it instead of guessing'
   origin: curated
-- id: gcp.gemini.gemini-2.5-pro.output.flex_batch.global.gt_200k
+- id: gcp.model.gemini-2.5-pro.output.flex_batch.global.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2105,7 +2106,7 @@ rates:
     region: global
     unit: count
   sku_id: 8D54-2FE8-6FBD
-- id: gcp.gemini.gemini-2.5-pro.input.standard.us-central1.le_200k
+- id: gcp.model.gemini-2.5-pro.input.standard.us-central1.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2137,7 +2138,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: A121-E2B5-1418
-- id: gcp.gemini.gemini-2.5-pro.cached_input.standard.us-central1.le_200k
+- id: gcp.model.gemini-2.5-pro.cached_input.standard.us-central1.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2169,7 +2170,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: E941-1B12-88B9
-- id: gcp.gemini.gemini-2.5-pro.output.standard.us-central1.le_200k
+- id: gcp.model.gemini-2.5-pro.output.standard.us-central1.le_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2201,7 +2202,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: 5DA2-3F77-1CA5
-- id: gcp.gemini.gemini-2.5-pro.input.standard.us-central1.gt_200k
+- id: gcp.model.gemini-2.5-pro.input.standard.us-central1.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2233,7 +2234,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: D4AE-D74C-0DFC
-- id: gcp.gemini.gemini-2.5-pro.cached_input.standard.us-central1.gt_200k
+- id: gcp.model.gemini-2.5-pro.cached_input.standard.us-central1.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2265,7 +2266,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: A7E4-0EAD-1D2E
-- id: gcp.gemini.gemini-2.5-pro.output.standard.us-central1.gt_200k
+- id: gcp.model.gemini-2.5-pro.output.standard.us-central1.gt_200k
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2297,7 +2298,7 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: B78D-D964-CC4C
-- id: gcp.gemini.gemini-2.5-pro.cache_storage.standard.global.none
+- id: gcp.model.gemini-2.5-pro.cache_storage.standard.global.none
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2326,7 +2327,7 @@ rates:
     region: global
     unit: hours
   sku_id: 2D35-AFAC-1769
-- id: gcp.gemini.gemini-2.5-pro.cache_storage.standard.us-central1.none
+- id: gcp.model.gemini-2.5-pro.cache_storage.standard.us-central1.none
   provider: gcp
   family: model_tokens
   product: Gemini 2.5 Pro
@@ -2357,3 +2358,3679 @@ rates:
     note: 'Gemini 2.5 has one price for global and regional endpoints: the pricing page lists no regional
       rows and the catalog has only global SKUs'
   sku_id: 2D35-AFAC-1769
+- id: gcp.model.gemini-4-argon.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3BAE-62B7-C9B9 (Gemini 4 Argon Global Text Input - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Global Text Input \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 3BAE-62B7-C9B9
+- id: gcp.model.gemini-4-argon.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3B3E-7322-E883 (Gemini 4 Argon Global Text Input Caching Online)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Global Text Input Caching Online\s*$
+    region: global
+    unit: count
+  sku_id: 3B3E-7322-E883
+- id: gcp.model.gemini-4-argon.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1E84-F91D-8B95 (Gemini 4 Argon Global Text Output - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Global Text Output \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 1E84-F91D-8B95
+- id: gcp.model.gemini-4-argon.input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '7.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU CCEE-2667-22C3 (Gemini 4 Argon Global Text Input - Priority Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Global Text Input \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: CCEE-2667-22C3
+- id: gcp.model.gemini-4-argon.cached_input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: cached_input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.36'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 0142-10EE-D127 (Gemini 4 Argon Global Text Input Caching Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Global Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: 0142-10EE-D127
+- id: gcp.model.gemini-4-argon.output.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: output
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '36'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A079-4D7D-7B12 (Gemini 4 Argon Global Text Output - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Global Text Output \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: A079-4D7D-7B12
+- id: gcp.model.gemini-4-argon.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 125F-9BCB-6E25 (Gemini 4 Argon Global Text Input - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Global Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 125F-9BCB-6E25
+- id: gcp.model.gemini-4-argon.cached_input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 35A1-3683-FDEF (Gemini 4 Argon Global Text Input Caching Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Global Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 35A1-3683-FDEF
+- id: gcp.model.gemini-4-argon.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8C23-E400-C0B7 (Gemini 4 Argon Global Text Output - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Global Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 8C23-E400-C0B7
+- id: gcp.model.gemini-4-argon.input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A891-E7A5-FDA5 (Gemini 4 Argon Regional Text Input - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Regional Text Input \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: A891-E7A5-FDA5
+- id: gcp.model.gemini-4-argon.cached_input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: cached_input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.22'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F61C-57E6-DBE0 (Gemini 4 Argon Regional Text Input Caching Online)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Regional Text Input Caching Online\s*$
+    region: global
+    unit: count
+  sku_id: F61C-57E6-DBE0
+- id: gcp.model.gemini-4-argon.output.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: output
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '22'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU EA0E-13A1-6B07 (Gemini 4 Argon Regional Text Output - Online
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Regional Text Output \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: EA0E-13A1-6B07
+- id: gcp.model.gemini-4-argon.input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '7.92'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A9E4-6185-C813 (Gemini 4 Argon Regional Text Input - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Regional Text Input \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: A9E4-6185-C813
+- id: gcp.model.gemini-4-argon.cached_input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: cached_input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.396'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU BE11-ED56-7825 (Gemini 4 Argon Regional Text Input Caching Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Regional Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: BE11-ED56-7825
+- id: gcp.model.gemini-4-argon.output.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: output
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '39.6'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F0A4-3337-930A (Gemini 4 Argon Regional Text Output - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Regional Text Output \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: F0A4-3337-930A
+- id: gcp.model.gemini-4-argon.input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FE53-F128-6B7C (Gemini 4 Argon Regional Text Input - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Regional Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: FE53-F128-6B7C
+- id: gcp.model.gemini-4-argon.cached_input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.11'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU AF09-3F41-5660 (Gemini 4 Argon Regional Text Input Caching Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Regional Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: AF09-3F41-5660
+- id: gcp.model.gemini-4-argon.output.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Argon
+  model: gemini-4-argon
+  dimension: output
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '11'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D6F9-3511-6CC9 (Gemini 4 Argon Regional Text Output - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Argon Regional Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: D6F9-3511-6CC9
+- id: gcp.model.gemini-4-carbon.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C47F-BE66-1A4E (Gemini 4 Carbon Global Text Input - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Global Text Input \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: C47F-BE66-1A4E
+- id: gcp.model.gemini-4-carbon.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C3FF-AD89-C218 (Gemini 4 Carbon Global Text Input Caching Online)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Global Text Input Caching Online\s*$
+    region: global
+    unit: count
+  sku_id: C3FF-AD89-C218
+- id: gcp.model.gemini-4-carbon.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1B77-85A0-B300 (Gemini 4 Carbon Global Text Output - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Global Text Output \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 1B77-85A0-B300
+- id: gcp.model.gemini-4-carbon.input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '7.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3585-7A67-6416 (Gemini 4 Carbon Global Text Input - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Global Text Input \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 3585-7A67-6416
+- id: gcp.model.gemini-4-carbon.cached_input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: cached_input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.36'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D4AA-05FC-DE68 (Gemini 4 Carbon Global Text Input Caching Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Global Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: D4AA-05FC-DE68
+- id: gcp.model.gemini-4-carbon.output.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: output
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '36'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 82E3-5965-A1F1 (Gemini 4 Carbon Global Text Output - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Global Text Output \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 82E3-5965-A1F1
+- id: gcp.model.gemini-4-carbon.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F299-78A8-3AAC (Gemini 4 Carbon Global Text Input - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Global Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: F299-78A8-3AAC
+- id: gcp.model.gemini-4-carbon.cached_input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8810-546C-F14A (Gemini 4 Carbon Global Text Input Caching Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Global Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 8810-546C-F14A
+- id: gcp.model.gemini-4-carbon.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 207E-A6B8-EB06 (Gemini 4 Carbon Global Text Output - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Global Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 207E-A6B8-EB06
+- id: gcp.model.gemini-4-carbon.input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8D45-E075-0DB4 (Gemini 4 Carbon Regional Text Input - Online
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Regional Text Input \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 8D45-E075-0DB4
+- id: gcp.model.gemini-4-carbon.cached_input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: cached_input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.22'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 5283-5CF1-F519 (Gemini 4 Carbon Regional Text Input Caching Online)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Regional Text Input Caching Online\s*$
+    region: global
+    unit: count
+  sku_id: 5283-5CF1-F519
+- id: gcp.model.gemini-4-carbon.output.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: output
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '22'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A92E-E3BA-5A52 (Gemini 4 Carbon Regional Text Output - Online
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Regional Text Output \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: A92E-E3BA-5A52
+- id: gcp.model.gemini-4-carbon.input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '7.92'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 9395-97E6-252D (Gemini 4 Carbon Regional Text Input - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Regional Text Input \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 9395-97E6-252D
+- id: gcp.model.gemini-4-carbon.cached_input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: cached_input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.396'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 38F5-06F5-15DB (Gemini 4 Carbon Regional Text Input Caching Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Regional Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: 38F5-06F5-15DB
+- id: gcp.model.gemini-4-carbon.output.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: output
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '39.6'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8942-EE25-51A1 (Gemini 4 Carbon Regional Text Output - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Regional Text Output \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 8942-EE25-51A1
+- id: gcp.model.gemini-4-carbon.input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 5EE5-0734-D5AB (Gemini 4 Carbon Regional Text Input - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Regional Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 5EE5-0734-D5AB
+- id: gcp.model.gemini-4-carbon.cached_input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.11'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 9DE0-8AC8-323A (Gemini 4 Carbon Regional Text Input Caching Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Regional Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 9DE0-8AC8-323A
+- id: gcp.model.gemini-4-carbon.output.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Carbon
+  model: gemini-4-carbon
+  dimension: output
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '11'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 5BBF-2E91-35F6 (Gemini 4 Carbon Regional Text Output - Batch
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Carbon Regional Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 5BBF-2E91-35F6
+- id: gcp.model.gemini-4-neon.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '3'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU BD37-A5DA-7EB1 (Gemini 4 Neon Global Text Input - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Global Text Input \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: BD37-A5DA-7EB1
+- id: gcp.model.gemini-4-neon.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.15'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FEAF-9EAF-DE2D (Gemini 4 Neon Global Text Input Caching Read
+    Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Global Text Input Caching Read Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: FEAF-9EAF-DE2D
+- id: gcp.model.gemini-4-neon.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '15'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 6C09-0CBD-7C87 (Gemini 4 Neon Global Text Output - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Global Text Output \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 6C09-0CBD-7C87
+- id: gcp.model.gemini-4-neon.input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5.4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2FFF-A004-2A28 (Gemini 4 Neon Global Text Input - Priority Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Global Text Input \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 2FFF-A004-2A28
+- id: gcp.model.gemini-4-neon.cached_input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: cached_input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.27'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 6F32-63E8-A794 (Gemini 4 Neon Global Text Input Caching Read
+    Priority Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Global Text Input Caching Read Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 6F32-63E8-A794
+- id: gcp.model.gemini-4-neon.output.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: output
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '27'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B753-DCE8-FFED (Gemini 4 Neon Global Text Output - Priority Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Global Text Output \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: B753-DCE8-FFED
+- id: gcp.model.gemini-4-neon.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU EAA1-57CD-EFD3 (Gemini 4 Neon Global Text Input - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Global Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: EAA1-57CD-EFD3
+- id: gcp.model.gemini-4-neon.cached_input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.075'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU AE6A-6F16-01C5 (Gemini 4 Neon Global Text Input Caching Read
+    Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Global Text Input Caching Read Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: AE6A-6F16-01C5
+- id: gcp.model.gemini-4-neon.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '7.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 7407-6679-7389 (Gemini 4 Neon Global Text Output - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Global Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 7407-6679-7389
+- id: gcp.model.gemini-4-neon.input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '3.3'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 0157-5929-0921 (Gemini 4 Neon Regional Text Input - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Regional Text Input \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 0157-5929-0921
+- id: gcp.model.gemini-4-neon.cached_input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: cached_input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.165'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C42E-42D0-5846 (Gemini 4 Neon Regional Text Input Caching Read
+    Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Regional Text Input Caching Read Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: C42E-42D0-5846
+- id: gcp.model.gemini-4-neon.output.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: output
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '16.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4B67-DECD-6D02 (Gemini 4 Neon Regional Text Output - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Regional Text Output \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 4B67-DECD-6D02
+- id: gcp.model.gemini-4-neon.input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5.94'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B232-8A12-59BD (Gemini 4 Neon Regional Text Input - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Regional Text Input \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: B232-8A12-59BD
+- id: gcp.model.gemini-4-neon.cached_input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: cached_input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.297'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3987-BFA6-9D55 (Gemini 4 Neon Regional Text Input Caching Read
+    Priority Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Regional Text Input Caching Read Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 3987-BFA6-9D55
+- id: gcp.model.gemini-4-neon.output.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: output
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '29.7'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A041-FDBF-3A1F (Gemini 4 Neon Regional Text Output - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Regional Text Output \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: A041-FDBF-3A1F
+- id: gcp.model.gemini-4-neon.input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.65'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E639-3B1A-A9D2 (Gemini 4 Neon Regional Text Input - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Regional Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: E639-3B1A-A9D2
+- id: gcp.model.gemini-4-neon.cached_input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.082'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F633-8B2A-B85B (Gemini 4 Neon Regional Text Input Caching Read
+    Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Regional Text Input Caching Read Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: F633-8B2A-B85B
+- id: gcp.model.gemini-4-neon.output.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: output
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '8.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2A13-53A4-A623 (Gemini 4 Neon Regional Text Output - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Neon Regional Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 2A13-53A4-A623
+- id: gcp.model.gemini-4-neon.cache_write.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '3.75'
+  tiers: null
+  free_tier: null
+  effective_from: '2027-01-12'
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Gemini 4'', Standard: Gemini 4 Neon input, Global, cache write $3.75 per 1M
+    tokens, ''Pricing for cache write effective January 12, 2027'''
+  origin: curated
+- id: gcp.model.gemini-4-neon.cache_write.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Neon
+  model: gemini-4-neon
+  dimension: cache_write
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.125'
+  tiers: null
+  free_tier: null
+  effective_from: '2027-01-12'
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Gemini 4'', Standard: Gemini 4 Neon input, Non-global, cache write $4.125 per
+    1M tokens, ''Pricing for cache write effective January 12, 2027'''
+  origin: curated
+- id: gcp.model.gemini-4-hydrogen.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F4D7-3BA1-107D (Gemini 4 Hydrogen Global Text Input - Online
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Global Text Input \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: F4D7-3BA1-107D
+- id: gcp.model.gemini-4-hydrogen.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.075'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 5B21-AB3A-5B24 (Gemini 4 Hydrogen Global Text Input Caching Online)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Global Text Input Caching Online\s*$
+    region: global
+    unit: count
+  sku_id: 5B21-AB3A-5B24
+- id: gcp.model.gemini-4-hydrogen.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '7.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E576-C50D-41EF (Gemini 4 Hydrogen Global Text Output - Online
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Global Text Output \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: E576-C50D-41EF
+- id: gcp.model.gemini-4-hydrogen.input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.7'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 79CF-CA18-6156 (Gemini 4 Hydrogen Global Text Input - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Global Text Input \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 79CF-CA18-6156
+- id: gcp.model.gemini-4-hydrogen.cached_input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: cached_input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.135'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU BA00-3379-1AE8 (Gemini 4 Hydrogen Global Text Input Caching Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Global Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: BA00-3379-1AE8
+- id: gcp.model.gemini-4-hydrogen.output.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: output
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '13.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F9F6-3B97-7E1D (Gemini 4 Hydrogen Global Text Output - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Global Text Output \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: F9F6-3B97-7E1D
+- id: gcp.model.gemini-4-hydrogen.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.75'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D542-66C7-2FAA (Gemini 4 Hydrogen Global Text Input - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Global Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: D542-66C7-2FAA
+- id: gcp.model.gemini-4-hydrogen.cached_input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.037'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU AD04-EEB3-9E8F (Gemini 4 Hydrogen Global Text Input Caching Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Global Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: AD04-EEB3-9E8F
+- id: gcp.model.gemini-4-hydrogen.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '3.75'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B376-45C6-4322 (Gemini 4 Hydrogen Global Text Output - Batch
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Global Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: B376-45C6-4322
+- id: gcp.model.gemini-4-hydrogen.input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.65'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 38A3-5149-7411 (Gemini 4 Hydrogen Regional Text Input - Online
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Regional Text Input \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 38A3-5149-7411
+- id: gcp.model.gemini-4-hydrogen.cached_input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: cached_input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.082'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 55DF-3B05-AEE4 (Gemini 4 Hydrogen Regional Text Input Caching
+    Online)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Regional Text Input Caching Online\s*$
+    region: global
+    unit: count
+  sku_id: 55DF-3B05-AEE4
+- id: gcp.model.gemini-4-hydrogen.output.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: output
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '8.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8C8B-ACEE-5B6F (Gemini 4 Hydrogen Regional Text Output - Online
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Regional Text Output \- Online Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 8C8B-ACEE-5B6F
+- id: gcp.model.gemini-4-hydrogen.input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.97'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 482E-5B2C-478D (Gemini 4 Hydrogen Regional Text Input - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Regional Text Input \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 482E-5B2C-478D
+- id: gcp.model.gemini-4-hydrogen.cached_input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: cached_input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.148'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4BAE-E136-E3E3 (Gemini 4 Hydrogen Regional Text Input Caching
+    Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Regional Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: 4BAE-E136-E3E3
+- id: gcp.model.gemini-4-hydrogen.output.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: output
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '14.85'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B684-BE9F-A32F (Gemini 4 Hydrogen Regional Text Output - Priority
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Regional Text Output \- Priority Predictions\s*$
+    region: global
+    unit: count
+  sku_id: B684-BE9F-A32F
+- id: gcp.model.gemini-4-hydrogen.input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.825'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8927-4FDD-DDA3 (Gemini 4 Hydrogen Regional Text Input - Batch
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Regional Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 8927-4FDD-DDA3
+- id: gcp.model.gemini-4-hydrogen.cached_input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.041'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4DB6-81BC-6E24 (Gemini 4 Hydrogen Regional Text Input Caching
+    Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Regional Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 4DB6-81BC-6E24
+- id: gcp.model.gemini-4-hydrogen.output.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: output
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.125'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B3F6-F607-C51A (Gemini 4 Hydrogen Regional Text Output - Batch
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 4 Hydrogen Regional Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: B3F6-F607-C51A
+- id: gcp.model.gemini-4-hydrogen.cache_write.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.875'
+  tiers: null
+  free_tier: null
+  effective_from: '2027-01-12'
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Gemini 4'', Standard: Gemini 4 Hydrogen input, Global, cache write $1.875 per
+    1M tokens, ''Pricing for cache write effective January 12, 2027'''
+  origin: curated
+- id: gcp.model.gemini-4-hydrogen.cache_write.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 4 Hydrogen
+  model: gemini-4-hydrogen
+  dimension: cache_write
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.0625'
+  tiers: null
+  free_tier: null
+  effective_from: '2027-01-12'
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Gemini 4'', Standard: Gemini 4 Hydrogen input, Non-global, cache write $2.0625
+    per 1M tokens, ''Pricing for cache write effective January 12, 2027'''
+  origin: curated
+- id: gcp.model.gemini-3.8-flash.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2A35-AC68-14D6 (Gemini 3.8 Flash Global Text Input - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Global Text Input \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 2A35-AC68-14D6
+- id: gcp.model.gemini-3.8-flash.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.15'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8658-6939-8BEC (Gemini 3.8 Flash Global Text Input Caching)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Global Text Input Caching\s*$
+    region: global
+    unit: count
+  sku_id: 8658-6939-8BEC
+- id: gcp.model.gemini-3.8-flash.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '7.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 90FD-DC5F-DC55 (Gemini 3.8 Flash Global Text Output - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Global Text Output \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 90FD-DC5F-DC55
+- id: gcp.model.gemini-3.8-flash.input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.7'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8C96-DE14-D3C8 (Gemini 3.8 Flash Global Text Input Priority -
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Global Text Input Priority \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 8C96-DE14-D3C8
+- id: gcp.model.gemini-3.8-flash.cached_input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: cached_input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.27'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 895C-D13B-D9EB (Gemini 3.8 Flash Global Text Input Caching Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Global Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: 895C-D13B-D9EB
+- id: gcp.model.gemini-3.8-flash.output.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: output
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '13.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3EF2-D8C5-4752 (Gemini 3.8 Flash Global Text Output Priority
+    - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Global Text Output Priority \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 3EF2-D8C5-4752
+- id: gcp.model.gemini-3.8-flash.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.75'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 040C-CF2F-2F36 (Gemini 3.8 Flash Global Text Input - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Global Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 040C-CF2F-2F36
+- id: gcp.model.gemini-3.8-flash.cached_input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.075'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C5D0-D80B-6D73 (Gemini 3.8 Flash Global Text Input Caching Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Global Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: C5D0-D80B-6D73
+- id: gcp.model.gemini-3.8-flash.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '3.75'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 0751-33AC-0D5E (Gemini 3.8 Flash Global Text Output - Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Global Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 0751-33AC-0D5E
+- id: gcp.model.gemini-3.8-flash.cache_storage.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: cache_storage
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: token_hours
+  unit_size: 1000000
+  price_usd: '1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: &id025 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1173-9AA0-B77D (Gemini 3.8 Flash Text Input Caching Storage)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Text Input Caching Storage\s*$
+    region: global
+    unit: hours
+  sku_id: 1173-9AA0-B77D
+- id: gcp.model.gemini-3.8-flash.input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.65'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1C52-4B3A-E3E7 (Gemini 3.8 Flash Regional Text Input - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Regional Text Input \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 1C52-4B3A-E3E7
+- id: gcp.model.gemini-3.8-flash.cached_input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: cached_input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.165'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 59CA-8986-F33C (Gemini 3.8 Flash Regional Text Input Caching)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Regional Text Input Caching\s*$
+    region: global
+    unit: count
+  sku_id: 59CA-8986-F33C
+- id: gcp.model.gemini-3.8-flash.output.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: output
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '8.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8C46-0EC8-54F9 (Gemini 3.8 Flash Regional Text Output - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Regional Text Output \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 8C46-0EC8-54F9
+- id: gcp.model.gemini-3.8-flash.input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.97'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8695-3BAB-3E62 (Gemini 3.8 Flash Regional Text Input Priority
+    - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Regional Text Input Priority \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 8695-3BAB-3E62
+- id: gcp.model.gemini-3.8-flash.cached_input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: cached_input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.297'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU EB7B-5386-C642 (Gemini 3.8 Flash Regional Text Input Caching
+    Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Regional Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: EB7B-5386-C642
+- id: gcp.model.gemini-3.8-flash.output.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: output
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '14.85'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1799-5A4B-E073 (Gemini 3.8 Flash Regional Text Output Priority
+    - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Regional Text Output Priority \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 1799-5A4B-E073
+- id: gcp.model.gemini-3.8-flash.input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.825'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 26F4-48A2-64CF (Gemini 3.8 Flash Regional Text Input - Batch
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Regional Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 26F4-48A2-64CF
+- id: gcp.model.gemini-3.8-flash.cached_input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.082'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2E18-17C5-1FEF (Gemini 3.8 Flash Regional Text Input Caching
+    Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Regional Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 2E18-17C5-1FEF
+- id: gcp.model.gemini-3.8-flash.output.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: output
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.125'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU ED69-EC6D-F0C8 (Gemini 3.8 Flash Regional Text Output - Batch
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Regional Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: ED69-EC6D-F0C8
+- id: gcp.model.gemini-3.8-flash.cache_storage.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Flash
+  model: gemini-3.8-flash
+  dimension: cache_storage
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: token_hours
+  unit_size: 1000000
+  price_usd: '1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: *id025
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1173-9AA0-B77D (Gemini 3.8 Flash Text Input Caching Storage)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Flash Text Input Caching Storage\s*$
+    region: global
+    unit: hours
+    note: One storage SKU covers global and regional endpoints
+  sku_id: 1173-9AA0-B77D
+- id: gcp.model.gemini-3.5-flash-lite.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.3'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 255D-4FF7-8DB3 (Gemini 3.5 Flash Lite Global Text Input - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Global Text Input \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 255D-4FF7-8DB3
+- id: gcp.model.gemini-3.5-flash-lite.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.03'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D1E7-04AD-E5B2 (Gemini 3.5 Flash Lite Global Text Input Caching)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Global Text Input Caching\s*$
+    region: global
+    unit: count
+  sku_id: D1E7-04AD-E5B2
+- id: gcp.model.gemini-3.5-flash-lite.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU EF3E-6ED9-3CD1 (Gemini 3.5 Flash Lite Global Text Output - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Global Text Output \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: EF3E-6ED9-3CD1
+- id: gcp.model.gemini-3.5-flash-lite.input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.54'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8AFE-F2A6-5966 (Gemini 3.5 Flash Lite Global Text Input Priority
+    - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Global Text Input Priority \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 8AFE-F2A6-5966
+- id: gcp.model.gemini-3.5-flash-lite.cached_input.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: cached_input
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.054'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A909-DA58-491D (Gemini 3.5 Flash Lite Global Text Input Caching
+    Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Global Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: A909-DA58-491D
+- id: gcp.model.gemini-3.5-flash-lite.output.priority.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: output
+  tier: priority
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 9331-9BC3-A888 (Gemini 3.5 Flash Lite Global Text Output Priority
+    - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Global Text Output Priority \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 9331-9BC3-A888
+- id: gcp.model.gemini-3.5-flash-lite.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.15'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E919-BB16-FAD5 (Gemini 3.5 Flash Lite Global Text Input - Batch
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Global Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: E919-BB16-FAD5
+- id: gcp.model.gemini-3.5-flash-lite.cached_input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.015'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU DC5F-8DBB-58F2 (Gemini 3.5 Flash Lite Global Text Input Caching
+    Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Global Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: DC5F-8DBB-58F2
+- id: gcp.model.gemini-3.5-flash-lite.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU DD7F-093C-4532 (Gemini 3.5 Flash Lite Global Text Output - Batch
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Global Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: DD7F-093C-4532
+- id: gcp.model.gemini-3.5-flash-lite.cache_storage.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: cache_storage
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: token_hours
+  unit_size: 1000000
+  price_usd: '1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: &id026 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2DFC-146E-234C (Gemini 3.5 Flash Lite Text Input Caching Storage)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Text Input Caching Storage\s*$
+    region: global
+    unit: hours
+  sku_id: 2DFC-146E-234C
+- id: gcp.model.gemini-3.5-flash-lite.input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.33'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A078-09CB-E461 (Gemini 3.5 Flash Lite Regional Text Input - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Regional Text Input \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: A078-09CB-E461
+- id: gcp.model.gemini-3.5-flash-lite.cached_input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: cached_input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.033'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 61D9-8ED5-A8CB (Gemini 3.5 Flash Lite Regional Text Input Caching)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Regional Text Input Caching\s*$
+    region: global
+    unit: count
+  sku_id: 61D9-8ED5-A8CB
+- id: gcp.model.gemini-3.5-flash-lite.output.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: output
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.75'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A841-F27B-EE62 (Gemini 3.5 Flash Lite Regional Text Output -
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Regional Text Output \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: A841-F27B-EE62
+- id: gcp.model.gemini-3.5-flash-lite.input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.594'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 908E-A711-5D2E (Gemini 3.5 Flash Lite Regional Text Input Priority
+    - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Regional Text Input Priority \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 908E-A711-5D2E
+- id: gcp.model.gemini-3.5-flash-lite.cached_input.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: cached_input
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.059'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1497-0574-AD0F (Gemini 3.5 Flash Lite Regional Text Input Caching
+    Priority)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Regional Text Input Caching Priority\s*$
+    region: global
+    unit: count
+  sku_id: 1497-0574-AD0F
+- id: gcp.model.gemini-3.5-flash-lite.output.priority.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: output
+  tier: priority
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.95'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 32C6-05E1-A3A2 (Gemini 3.5 Flash Lite Regional Text Output Priority
+    - Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Regional Text Output Priority \- Predictions\s*$
+    region: global
+    unit: count
+  sku_id: 32C6-05E1-A3A2
+- id: gcp.model.gemini-3.5-flash-lite.input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.165'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 5E3E-A302-6901 (Gemini 3.5 Flash Lite Regional Text Input - Batch
+    Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Regional Text Input \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 5E3E-A302-6901
+- id: gcp.model.gemini-3.5-flash-lite.cached_input.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.016'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3055-A9DF-78FB (Gemini 3.5 Flash Lite Regional Text Input Caching
+    Batch)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Regional Text Input Caching Batch\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: 3055-A9DF-78FB
+- id: gcp.model.gemini-3.5-flash-lite.output.flex_batch.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: output
+  tier: flex_batch
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.375'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU BFB8-ED7B-23F8 (Gemini 3.5 Flash Lite Regional Text Output -
+    Batch Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Regional Text Output \- Batch Predictions\s*$
+    region: global
+    unit: count
+    note: Flex / batch tier priced from the Batch Predictions SKU (Flex has the same price)
+  sku_id: BFB8-ED7B-23F8
+- id: gcp.model.gemini-3.5-flash-lite.cache_storage.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.5 Flash-Lite
+  model: gemini-3.5-flash-lite
+  dimension: cache_storage
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: token_hours
+  unit_size: 1000000
+  price_usd: '1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: *id026
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2DFC-146E-234C (Gemini 3.5 Flash Lite Text Input Caching Storage)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.5 Flash Lite Text Input Caching Storage\s*$
+    region: global
+    unit: hours
+    note: One storage SKU covers global and regional endpoints
+  sku_id: 2DFC-146E-234C
+- id: gcp.model.gemini-3.8-live.input.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Live API
+  model: gemini-3.8-live
+  dimension: input
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.75'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 5844-4C37-E093 (Gemini 3.8 Live Text Input - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Live Text Input \- Online Predictions\s*$
+    region: global
+    unit: count
+    note: The pricing page lists the Live API for non-global endpoints only; the SKU name has no region,
+      so this row is the request region's price
+  sku_id: 5844-4C37-E093
+- id: gcp.model.gemini-3.8-live.output.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Live API
+  model: gemini-3.8-live
+  dimension: output
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1374-58E5-498B (Gemini 3.8 Live Text Output - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Live Text Output \- Online Predictions\s*$
+    region: global
+    unit: count
+    note: The pricing page lists the Live API for non-global endpoints only; the SKU name has no region,
+      so this row is the request region's price
+  sku_id: 1374-58E5-498B
+- id: gcp.model.gemini-3.8-live.input_audio.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Live API
+  model: gemini-3.8-live
+  dimension: input_audio
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '3'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU BEAE-85BF-1F6D (Gemini 3.8 Live Audio Input - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Live Audio Input \- Online Predictions\s*$
+    region: global
+    unit: count
+    note: The pricing page lists the Live API for non-global endpoints only; the SKU name has no region,
+      so this row is the request region's price
+  sku_id: BEAE-85BF-1F6D
+- id: gcp.model.gemini-3.8-live.output_audio.standard.us-central1.none
+  provider: gcp
+  family: model_tokens
+  product: Gemini 3.8 Live API
+  model: gemini-3.8-live
+  dimension: output_audio
+  tier: standard
+  endpoint: regional
+  region: us-central1
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '12'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/vertex-ai/generative-ai/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 00E2-05FA-A9DB (Gemini 3.8 Live Audio Output - Online Predictions)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Gemini 3\.8 Live Audio Output \- Online Predictions\s*$
+    region: global
+    unit: count
+    note: The pricing page lists the Live API for non-global endpoints only; the SKU name has no region,
+      so this row is the request region's price
+  sku_id: 00E2-05FA-A9DB
