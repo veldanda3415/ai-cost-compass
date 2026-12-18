@@ -8,14 +8,14 @@ One row per price, in `rates/gcp/*.yaml` (curated) or pulled from the Billing Ca
 
 | Field | Meaning |
 |---|---|
-| `id` | Stable key, for example `gcp.gemini.<model>.input.standard.global.le_200k` |
+| `id` | Stable key, for example `gcp.model.<model>.input.standard.global.le_200k` |
 | `provider` | `gcp` |
 | `family` | `model_tokens`, `grounding`, `knowledge`, `data`, `compute`, `network`, `operations`, `extra` |
 | `product`, `model` | Human names, for example Gemini Flash |
-| `dimension` | `input`, `cached_input`, `output`, `cache_storage`, `grounding_query`, `vcpu_hour`, `gib_hour`, `gib_month`, `tib_scanned`, `slot_hour`, `request`, `gb_processed`, `tunnel_hour`, ... |
+| `dimension` | `input`, `cached_input`, `cache_write`, `output`, `cache_storage`, `grounding_query`, `vcpu_hour`, `gib_hour`, `gib_month`, `tib_scanned`, `slot_hour`, `request`, `gb_processed`, `tunnel_hour`, ... |
 | `tier` | `standard`, `priority`, `flex_batch`, or `none` |
 | `endpoint` | `global`, `regional`, or `none`; `region` when regional |
-| `context_band` | `le_200k`, `gt_200k`, or `none` (threshold read from the row, not hard-coded) |
+| `context_band` | `none`, or a short/long pair at the model's threshold: `le_100k`/`gt_100k`, `le_200k`/`gt_200k`, `le_272k`/`gt_272k` (threshold also in `context_threshold_tokens`) |
 | `unit`, `unit_size` | For example `tokens`, `1000000` |
 | `price_usd` | Decimal or `null` until verified |
 | `tiers` | Optional list of `{from, to, price_usd}` for tiered pricing |
@@ -44,20 +44,49 @@ Units are normalised before pricing: tokens, GiB vs GB (1 GiB = 1.073741824 GB),
 
 ### 3.1 AI models
 
+Any model with per-token rates in the snapshot can be priced: Gemini, partner models such as Claude, GPT and Grok, and open models Vertex AI serves per token (Llama, gpt-oss, DeepSeek, Qwen and others). Rows live in `rates/gcp/gemini.yaml` and `rates/gcp/partner_models.yaml` with ids `gcp.model.<model>.<dimension>.<tier>.<endpoint>.<band>`.
+
 For each model role r (router, main, reasoning; default is a single main role at share 1.0):
 
 ```
 turns_r            = turns_per_month x share_r
 batch_turns_r      = turns_r x batch_share          (priced at flex_batch tier)
 online_turns_r     = turns_r - batch_turns_r        (priced at the chosen tier)
-long_turns         = turns x long_context_share     (all tokens of these turns at gt_200k rates)
-uncached_input     = turns x input_tokens x (1 - cache_hit_share)
+long_turns         = turns x long_context_share     (all tokens of these turns at the gt_ band,
+                                                     for models whose price has bands)
+write_share        = min(cache_write_share, 1 - cache_hit_share)
+uncached_input     = turns x input_tokens x (1 - cache_hit_share - write_share)
 cached_input       = turns x input_tokens x cache_hit_share
+cache_write        = turns x input_tokens x write_share
 output             = turns x (output_tokens + thinking_tokens)   (thinking bills as output)
 cache_storage      = cache_storage_token_hours                  (if > 0)
+input_audio        = turns x audio_input_seconds x audio_tokens_per_second    (if > 0)
+output_audio       = turns x audio_output_seconds x audio_tokens_per_second   (if > 0)
 ```
 
+Audio. Models that bill speech as tokens (the Gemini Live API) have `input_audio` and `output_audio` rows. `audio_tokens_per_second` is a constant in `options.yaml` (25, from the Live API pricing page). The `voice_agent` template uses it: text output is 0 because the answer is spoken. Live API prices are published for regional endpoints only, so that template sets `model.endpoint: regional`.
+
 Each combination of role, tier, context band and dimension becomes one billable line. `cache_hit_share` has `cost_direction: down`. Emit a `long_context` warning when `long_context_share > 0`.
+
+Context bands: a model's band pair is read from its input rows (`RateStore.model_bands`). A model priced the same at any prompt length has one `none` band, and `long_context_share` does not change its cost.
+
+Missing rates. The engine never prices a model at another model's rate:
+
+- No `flex_batch` row: batch turns are priced at the same model's `standard` rows.
+- No `cached_input` row at the tier: cached tokens are priced at the model's `input` rate.
+- No `cache_write` row at the tier: written tokens are priced at the model's `input` rate.
+
+Each case adds a `rate_fallback` warning when the request actually uses batch, caching or cache writes. Any other missing rate (a priority tier, a regional endpoint the model does not offer) raises `RateNotFound`.
+
+#### Model names and tiers
+
+The `model` dropdown (and each role's `model` attribute) accepts a model id, an alias from `options.yaml`, or `<family>:<tier>` such as `anthropic:medium`. Tiers are worked out from the `models` list in `options.yaml` (family, product line, version) and the snapshot's prices, never typed in:
+
+1. In each family, only the newest version of each line counts (Gemini 3.8 Flash replaces 2.5 Flash).
+2. Those models are ranked by the list price of 1M input plus 1M output tokens at the standard tier, short context, global endpoint (regional for a model offered only on regional endpoints). Ties go to the newer version, then the id.
+3. The most expensive is `high`, the cheapest `low`, and `medium` the middle one (the cheaper of the two middle ones when the count is even). A family with two models has `high` and `low`; with one, `medium`.
+
+The tiers rank cost only, never quality. `scripts/refresh_rates.py` lists catalog models that no rate row prices (patterns in `rates/gcp/catalog_services.yaml`); pricing one and adding it to the `models` list is a human step (H8).
 
 ### 3.2 Knowledge and RAG
 
@@ -128,6 +157,8 @@ For each quantity whose low and high differ: set only it to its costlier end and
 ## 7. Compare
 
 Each variant is a partial request deep-merged over the base request (dicts merge, lists replace). Price base and every variant. Rank by likely monthly total ascending. For each variant report the delta against the base for low, likely and high, and the lines whose likely cost changed, with before and after.
+
+`compare_models` is the same engine path with one variant per model (it sets `blocks.ai_models.preset.model`). With no model list it prices the request's own main model first, then every `<family>:<tier>` of the families with `compare_by_default: true` in `options.yaml`, each resolved model once. `google-live` is left out by default: its models need audio inputs and a regional endpoint, so they cannot price a text workload. Deltas are against the first model in the list. A model that cannot be priced for the request (a missing rate, an unknown name) is listed in `skipped` with the reason; the call fails only when no model prices.
 
 ## 8. Precision
 

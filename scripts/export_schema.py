@@ -9,8 +9,8 @@ import json
 import sys
 from pathlib import Path
 
-from ai_cost_compass.request import CompareRequest, EstimateRequest
-from ai_cost_compass.result import CompareResult, EstimateResult
+from ai_cost_compass.request import CompareModelsRequest, CompareRequest, EstimateRequest
+from ai_cost_compass.result import CompareModelsResult, CompareResult, EstimateResult
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,6 +19,8 @@ SCHEMAS = {
     "estimate-result.schema.json": (EstimateResult, "serialization"),
     "compare-request.schema.json": (CompareRequest, "validation"),
     "compare-result.schema.json": (CompareResult, "serialization"),
+    "compare-models-request.schema.json": (CompareModelsRequest, "validation"),
+    "compare-models-result.schema.json": (CompareModelsResult, "serialization"),
 }
 
 

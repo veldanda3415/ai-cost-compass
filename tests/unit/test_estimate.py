@@ -42,19 +42,19 @@ def test_cache_share_high_lands_in_low_run(store) -> None:
     blocks = {
         "ai_models": {
             "advanced": [
-                {"item": "gemini.input_tokens_per_turn", "quantity": 1000},
-                {"item": "gemini.output_tokens_per_turn", "quantity": 0},
+                {"item": "model.input_tokens_per_turn", "quantity": 1000},
+                {"item": "model.output_tokens_per_turn", "quantity": 0},
                 {
-                    "item": "gemini.cache_hit_share",
+                    "item": "model.cache_hit_share",
                     "quantity": {"low": 0, "likely": 0.5, "high": 0.9},
                 },
             ]
         }
     }
     full = estimate_full(request({"workload": SMALL, "blocks": blocks}), store=store)
-    assert full.runs["low"].values["gemini.cache_hit_share"] == Decimal("0.9")
-    assert full.runs["high"].values["gemini.cache_hit_share"] == 0
-    cached = next(line for line in full.result.lines if line.item == "gemini.input.cached")
+    assert full.runs["low"].values["model.cache_hit_share"] == Decimal("0.9")
+    assert full.runs["high"].values["model.cache_hit_share"] == 0
+    cached = next(line for line in full.result.lines if line.item == "model.input.cached")
     # 1,000 turns x 1,000 tokens x 0.9 cached in the low run; none in the high run
     assert cached.quantity.low == Decimal(900_000)
     assert cached.quantity.high == 0
@@ -102,11 +102,24 @@ def test_summary_and_blocks(store) -> None:
     assert [line.item for line in one_time] == ["knowledge.embedding.initial"]
 
 
-def test_unpriced_bundled_snapshot_warns_instead_of_failing() -> None:
+def test_bundled_snapshot_prices_the_example() -> None:
     example = (ROOT / "examples" / "support_chatbot.json").read_text()
     result = estimate(EstimateRequest.model_validate_json(example))
+    assert result.summary.unpriced_lines == 0
+    assert result.summary.monthly.likely > 0
+    assert "unpriced_rates" not in {w.code.value for w in result.warnings}
+    jsonschema.validate(json.loads(result.model_dump_json()), RESULT_SCHEMA)
+
+
+def test_unpriced_bundled_rate_warns_instead_of_failing() -> None:
+    # text-embedding-005 is priced per character, so its per-token row stays null.
+    data = json.loads((ROOT / "examples" / "support_chatbot.json").read_text())
+    data["blocks"]["knowledge"].setdefault("advanced", []).append(
+        {"item": "knowledge.embedding_model", "attributes": {"value": "text-embedding-005"}}
+    )
+    result = estimate(EstimateRequest.model_validate(data))
     assert result.summary.unpriced_lines > 0
-    assert result.summary.monthly.likely == 0
+    assert result.summary.monthly.likely > 0
     codes = {w.code.value for w in result.warnings}
     assert "unpriced_rates" in codes
     jsonschema.validate(json.loads(result.model_dump_json()), RESULT_SCHEMA)
@@ -140,7 +153,9 @@ def test_pricing_sources() -> None:
     assert fixture.catalog_sku_count == 5
     assert fixture.counts_by_origin["catalog"] == 5
     bundled = pricing_sources()
-    assert bundled.unpriced_count == bundled.rate_count
+    # A few rows stay null because Google publishes no price for them (rates/gcp notes say why).
+    assert 0 < bundled.unpriced_count < 10
     assert bundled.gaps
+    assert bundled.catalog_sku_count > 1000
     assert "https://cloud.google.com/bigquery/pricing" in bundled.source_pages
     assert bundled.counts_by_family["model_tokens"] > 0

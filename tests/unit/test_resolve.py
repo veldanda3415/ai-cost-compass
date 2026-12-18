@@ -34,11 +34,11 @@ def test_example_resolves() -> None:
     # 2000 conversations x 6 turns x 30 days
     assert resolved.workload.turns_per_month.likely == Decimal(360000)
     assert resolved.workload.hours_per_month.likely == Decimal(720)
-    thinking = resolved.line("gemini.thinking_tokens_per_turn")
+    thinking = resolved.line("model.thinking_tokens_per_turn")
     assert (thinking.low, thinking.likely, thinking.high) == (0, 500, 1500)
     assert resolved.line("network.vpn.tunnels").likely == 2
     assert resolved.extras[0].catalog_service == "Pub/Sub"
-    assert resolved.choices["gemini.endpoint"] == "global"
+    assert resolved.choices["model.endpoint"] == "global"
 
 
 def test_every_line_has_a_source() -> None:
@@ -46,8 +46,8 @@ def test_every_line_has_a_source() -> None:
     assert resolved.lines
     for line in resolved.lines:
         assert line.source in ("template", "preset", "user")
-    assert resolved.line("gemini.thinking_tokens_per_turn").source == "user"
-    assert resolved.line("gemini.input_tokens_per_turn").source == "preset"
+    assert resolved.line("model.thinking_tokens_per_turn").source == "user"
+    assert resolved.line("model.input_tokens_per_turn").source == "preset"
     assert resolved.line("knowledge.query_tokens_per_retrieval").source == "template"
 
 
@@ -56,20 +56,20 @@ def test_advanced_beats_preset() -> None:
         req(
             ai_models={
                 "preset": {"prompt_size": "large"},
-                "advanced": [{"item": "gemini.input_tokens_per_turn", "quantity": 777}],
+                "advanced": [{"item": "model.input_tokens_per_turn", "quantity": 777}],
             }
         ),
         today=TODAY,
     )
-    line = resolved.line("gemini.input_tokens_per_turn")
+    line = resolved.line("model.input_tokens_per_turn")
     assert (line.low, line.likely, line.high, line.source) == (777, 777, 777, "user")
 
 
 def test_request_preset_beats_template() -> None:
-    # research_analyst's template picks gemini-pro and vector_search
+    # research_analyst's template picks the high-tier Google model and vector_search
     base = EstimateRequest.model_validate({"workload": {"template": "research_analyst"}})
     resolved = resolve(base, today=TODAY)
-    assert resolved.presets["ai_models"]["model"] == "gemini-pro"
+    assert resolved.presets["ai_models"]["model"] == "google:high"
     assert resolved.presets["knowledge"]["retrieval"] == "vector_search"
 
     override = EstimateRequest.model_validate(
@@ -80,7 +80,7 @@ def test_request_preset_beats_template() -> None:
     )
     resolved = resolve(override, today=TODAY)
     assert resolved.presets["knowledge"]["retrieval"] == "none"
-    assert resolved.presets["ai_models"]["model"] == "gemini-pro"
+    assert resolved.presets["ai_models"]["model"] == "google:high"
     assert resolved.line("knowledge.retrievals_per_turn").likely == 0
 
 
@@ -118,9 +118,9 @@ def test_unknown_dropdown_lists_allowed_dropdowns() -> None:
 
 
 def test_unknown_item_suggests_close_match() -> None:
-    with pytest.raises(UnknownItem, match="did you mean gemini.cache_hit_share"):
+    with pytest.raises(UnknownItem, match="did you mean model.cache_hit_share"):
         resolve(
-            req(ai_models={"advanced": [{"item": "gemini.cache_hit_shar", "quantity": 0.5}]}),
+            req(ai_models={"advanced": [{"item": "model.cache_hit_shar", "quantity": 0.5}]}),
             today=TODAY,
         )
 
@@ -134,23 +134,23 @@ def test_item_in_wrong_block_is_named() -> None:
 
 
 def endpoint(value: str) -> dict:
-    return {"advanced": [{"item": "gemini.endpoint", "attributes": {"value": value}}]}
+    return {"advanced": [{"item": "model.endpoint", "attributes": {"value": value}}]}
 
 
 def test_choice_item_validates_value() -> None:
     resolved = resolve(
         req(
             ai_models={
-                "advanced": [{"item": "gemini.endpoint", "attributes": {"value": "regional"}}]
+                "advanced": [{"item": "model.endpoint", "attributes": {"value": "regional"}}]
             }
         ),
         today=TODAY,
     )
-    assert resolved.choices["gemini.endpoint"] == "regional"
+    assert resolved.choices["model.endpoint"] == "regional"
     with pytest.raises(UnknownOption, match="allowed values: global, regional"):
         resolve(
             req(
-                ai_models={"advanced": [{"item": "gemini.endpoint", "attributes": {"value": "eu"}}]}
+                ai_models={"advanced": [{"item": "model.endpoint", "attributes": {"value": "eu"}}]}
             ),
             today=TODAY,
         )
@@ -190,19 +190,19 @@ def test_unit_conversion_on_advanced_item() -> None:
 
 def test_out_of_bounds_is_a_pending_warning() -> None:
     resolved = resolve(
-        req(ai_models={"advanced": [{"item": "gemini.cache_hit_share", "quantity": 1.5}]}),
+        req(ai_models={"advanced": [{"item": "model.cache_hit_share", "quantity": 1.5}]}),
         today=TODAY,
     )
     codes = [(w.code, w.items) for w in resolved.pending_warnings]
-    assert ("quantity_out_of_bounds", ["gemini.cache_hit_share"]) in codes
+    assert ("quantity_out_of_bounds", ["model.cache_hit_share"]) in codes
 
 
 def test_cost_direction_picks_run_values() -> None:
     resolved = resolve(example(), today=TODAY)
-    cache = resolved.line("gemini.cache_hit_share")
+    cache = resolved.line("model.cache_hit_share")
     assert cache.cost_direction == "down"
-    assert resolved.values("low")["gemini.cache_hit_share"] == cache.high
-    assert resolved.values("high")["gemini.cache_hit_share"] == cache.low
+    assert resolved.values("low")["model.cache_hit_share"] == cache.high
+    assert resolved.values("high")["model.cache_hit_share"] == cache.low
 
 
 def test_resolving_twice_is_identical() -> None:

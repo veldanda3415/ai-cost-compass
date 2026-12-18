@@ -45,7 +45,7 @@ Pydantic v2 models for the request, the options file and the result. The JSON Sc
 ### 2. Provider data (`src/ai_cost_compass/providers/gcp/`)
 
 - `options.yaml`: the workload row, the five blocks, their dropdowns, allowed values, defaults, the quantities each dropdown value sets (low, likely, high, unit, cost direction), and each block's advanced items.
-- `templates/*.yaml`: workload templates (support chatbot, workflow operator, research analyst, multi-agent orchestrator, batch extraction).
+- `templates/*.yaml`: workload templates (support chatbot, workflow operator, research analyst, multi-agent orchestrator, batch extraction, document Q&A, coding assistant, text to SQL, voice agent, content generation).
 - `rate_map.yaml`: which rate ids price each billable item.
 
 ### 3. Rates and snapshot (`rates/gcp/`, `src/ai_cost_compass/pricing/`, `scripts/`)

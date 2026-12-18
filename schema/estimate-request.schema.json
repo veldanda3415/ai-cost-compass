@@ -2,7 +2,7 @@
   "$defs": {
     "AdvancedItem": {
       "additionalProperties": false,
-      "description": "An advanced item from a block's list in the options file.\n\n``quantity`` is required for quantity items. Choice items (such as ``gemini.endpoint``)\ntake their value from ``attributes[\"value\"]`` and may omit ``quantity``.",
+      "description": "An advanced item from a block's list in the options file.\n\n``quantity`` is required for quantity items. Choice items (such as ``model.endpoint``)\ntake their value from ``attributes[\"value\"]`` and may omit ``quantity``.",
       "properties": {
         "attributes": {
           "anyOf": [
@@ -276,6 +276,11 @@
             "research_analyst",
             "multi_agent_orchestrator",
             "batch_extraction",
+            "document_qa",
+            "coding_assistant",
+            "text_to_sql",
+            "voice_agent",
+            "content_generation",
             "custom"
           ],
           "title": "Template",

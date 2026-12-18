@@ -102,3 +102,19 @@ def test_real_curated_files_build_with_allow_unpriced() -> None:
     assert snapshot.gaps
     with pytest.raises(StrictBuildError):
         build_snapshot(ROOT / "rates" / "gcp", snapshot_date=DAY)
+
+
+def test_offline_build_carries_the_catalog_over(tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    out = tmp_path / "snapshot.json"
+    bundled = ROOT / "src" / "ai_cost_compass" / "data" / "snapshot.json"
+    out.write_bytes(bundled.read_bytes())
+    cmd = [sys.executable, str(ROOT / "scripts" / "build_snapshot.py"), "--offline"]
+    cmd += ["--allow-unpriced", "--out", str(out), "--date", "2026-12-17"]
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    assert "carried over" in proc.stdout
+    from ai_cost_compass.pricing.store import read_snapshot
+
+    assert len(read_snapshot(out).catalog) == len(read_snapshot(bundled).catalog) > 0

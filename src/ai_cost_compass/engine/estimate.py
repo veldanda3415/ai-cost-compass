@@ -6,6 +6,7 @@ import importlib
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 from ai_cost_compass.engine import extras as extras_engine
 from ai_cost_compass.engine.price import BillableLine, PricedLine, price_run
@@ -74,16 +75,30 @@ def key_of(line: BillableLine) -> LineKey:
     return (line.block, line.item, line.rate_id, line.recurrence)
 
 
-def price_values(
+def _build(
     resolved: ResolvedRequest, values: dict[str, Decimal], store: RateStore
-) -> RunResult:
-    """Run every block calculator and the extras for one set of values, then price them."""
+) -> tuple[list[BillableLine], list[PendingWarning], dict[str, Any]]:
     provider = get_provider(resolved.provider)
     lines: list[BillableLine] = []
     for block in BLOCK_IDS:
         lines.extend(provider.block_builder(block)(resolved, values, store))
     extra_lines, warnings, overrides = extras_engine.build_lines(resolved, values, store)
     lines.extend(extra_lines)
+    return lines, warnings, overrides
+
+
+def build_billable(
+    resolved: ResolvedRequest, values: dict[str, Decimal], store: RateStore
+) -> list[BillableLine]:
+    """The billable lines of one run, before pricing."""
+    return _build(resolved, values, store)[0]
+
+
+def price_values(
+    resolved: ResolvedRequest, values: dict[str, Decimal], store: RateStore
+) -> RunResult:
+    """Run every block calculator and the extras for one set of values, then price them."""
+    lines, warnings, overrides = _build(resolved, values, store)
     priced = price_run(lines, store, resolved.as_of, overrides)
     return RunResult(priced=priced, values=values, warnings=warnings)
 
@@ -93,14 +108,14 @@ def price_runs(resolved: ResolvedRequest, store: RateStore) -> dict[Run, RunResu
     return {run: price_values(resolved, resolved.values(run), store) for run in RUNS}
 
 
-def block_warnings(resolved: ResolvedRequest) -> list[PendingWarning]:
+def block_warnings(resolved: ResolvedRequest, store: RateStore) -> list[PendingWarning]:
     provider = get_provider(resolved.provider)
     out: list[PendingWarning] = []
     for block in BLOCK_IDS:
         module = importlib.import_module(provider.block_modules[block])
         hook = getattr(module, "pending_warnings", None)
         if hook is not None:
-            out.extend(hook(resolved))
+            out.extend(hook(resolved, store))
     return out
 
 
@@ -182,7 +197,7 @@ def collect_warnings(
     lines: list[CostLine],
     store: RateStore,
 ) -> list[Warning]:
-    pending = list(resolved.pending_warnings) + block_warnings(resolved)
+    pending = list(resolved.pending_warnings) + block_warnings(resolved, store)
     for run in ("likely", "low", "high"):
         pending.extend(runs[run].warnings)
     warnings: list[Warning] = []
@@ -293,10 +308,13 @@ def estimate_full(
     if wide is not None:
         warnings.append(wide)
 
+    from ai_cost_compass.engine.assumptions import build_assumptions
+
     result = EstimateResult(
         summary=summary,
         blocks=block_totals(resolved, runs),
         lines=lines,
+        assumptions=build_assumptions(resolved, store),
         drivers=drivers,
         biggest_line=biggest,
         warnings=warnings,

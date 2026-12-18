@@ -21,7 +21,7 @@ Full example: `examples/support_chatbot.json`.
 
 | Field | Type | Default |
 |---|---|---|
-| `template` | enum: `support_chatbot`, `workflow_operator`, `research_analyst`, `multi_agent_orchestrator`, `batch_extraction`, `custom` | `support_chatbot` |
+| `template` | enum: `support_chatbot`, `workflow_operator`, `research_analyst`, `multi_agent_orchestrator`, `batch_extraction`, `document_qa`, `coding_assistant`, `text_to_sql`, `voice_agent`, `content_generation`, `custom` | `support_chatbot` |
 | `conversations_per_day` | Quantity | template default (1,000 for support chatbot) |
 | `turns_per_conversation` | Quantity | template default (6) |
 | `days_per_month` | number | 30 |
@@ -61,7 +61,7 @@ version: 1
 provider: gcp
 workload:
   template:
-    values: [support_chatbot, workflow_operator, research_analyst, multi_agent_orchestrator, batch_extraction, custom]
+    values: [support_chatbot, workflow_operator, research_analyst, multi_agent_orchestrator, batch_extraction, document_qa, coding_assistant, text_to_sql, voice_agent, content_generation, custom]
     default: support_chatbot
   conversations_per_day:
     values: [100, 1000, 10000, 100000]
@@ -81,11 +81,11 @@ blocks:
           medium:
             label: Medium
             sets:
-              gemini.input_tokens_per_turn: {low: 1500, likely: 3000, high: 6000, unit: tokens, cost_direction: up}  # TODO tune
+              model.input_tokens_per_turn: {low: 1500, likely: 3000, high: 6000, unit: tokens, cost_direction: up}
           small: { ... }
           large: { ... }
     advanced:
-      - id: gemini.thinking_tokens_per_turn
+      - id: model.thinking_tokens_per_turn
         unit: tokens
         cost_direction: up
         description: Thinking (reasoning) tokens per turn, billed as output
@@ -94,14 +94,15 @@ blocks:
 Rules:
 
 - Every preset value lists the quantities it sets, each with `low`, `likely`, `high`, `unit` and `cost_direction` (`up` means more of it costs more; `down` means more of it costs less, such as cache hit share).
-- Every number carries a `# TODO tune` comment until a human tunes it.
-- The `model` dropdown under `ai_models` has no fixed list: its values come from the Gemini models present in the snapshot, so it never goes stale. The options file holds only its default (`gemini-flash`) and the aliases (`gemini-flash`, `gemini-flash-lite`, `gemini-pro`) mapped to model ids in the snapshot.
+- The basis for the preset numbers is written at the top of the options file; change them when real traffic is known.
+- The `model` dropdown under `ai_models` has no fixed list: its values are the models priced in the snapshot, so it never goes stale. It also accepts the aliases in the options file (`gemini-flash`, `claude-sonnet`, `llama`, ...) and a tier written `<family>:<tier>` (`google:medium`, `anthropic:high`, `llama:low`); the default is `google:medium`. The tiers are worked out from the options file's `models` list and the snapshot's prices (docs/COST_MODEL.md section 3.1) and are listed by `list_options` under `model_families`.
+- `item_aliases` maps old advanced item ids to current ones: requests that still use `gemini.*` ids (renamed to `model.*` in T37) resolve unchanged.
 
 ### Dropdowns per block (default first)
 
 | Block | Dropdown | Values |
 |---|---|---|
-| ai_models | `model` | gemini-flash, gemini-flash-lite, gemini-pro (from snapshot) |
+| ai_models | `model` | google:medium (default), any `<family>:<tier>`, an alias, or a model id in the snapshot |
 | ai_models | `prompt_size` | medium, small, large |
 | ai_models | `answer_length` | short, medium, long |
 | ai_models | `caching` | some, none, heavy |
@@ -129,7 +130,7 @@ Note: the example request uses `private_link: ha_vpn` deliberately to exercise t
 
 Item ids are dotted, stable and provider-scoped. Minimum set:
 
-- **ai_models**: `gemini.role.router.share`, `gemini.role.main.share`, `gemini.role.reasoning.share` (each with a `model` attribute), `gemini.input_tokens_per_turn`, `gemini.output_tokens_per_turn`, `gemini.thinking_tokens_per_turn`, `gemini.cache_hit_share`, `gemini.long_context_share`, `gemini.endpoint` (global or regional), `gemini.batch_share`, `gemini.cache_storage_token_hours`.
+- **ai_models**: `model.role.router.share`, `model.role.main.share`, `model.role.reasoning.share` (each with a `model` attribute), `model.input_tokens_per_turn`, `model.output_tokens_per_turn`, `model.thinking_tokens_per_turn`, `model.cache_hit_share`, `model.cache_write_share`, `model.long_context_share`, `model.endpoint` (global or regional), `model.batch_share`, `model.cache_storage_token_hours`.
 - **knowledge**: `knowledge.embedding_model`, `knowledge.embedding_tokens_per_gb`, `knowledge.corpus_gb`, `knowledge.chunks_stored`, `knowledge.index_gb`, `knowledge.retrievals_per_turn`, `knowledge.query_tokens_per_retrieval`, `knowledge.reembed_share_per_refresh`, `knowledge.refreshes_per_month`, `grounding.google_search_queries_per_month`, `grounding.enterprise_web_queries_per_month`, `grounding.own_data_prompts_per_month`, `grounding.share_of_turns`.
 - **data**: `bigquery.scanned_tb_per_month`, `bigquery.slots.baseline`, `bigquery.slots.autoscale_max`, `bigquery.slots.hours_per_month`, `bigquery.storage.active_gb`, `bigquery.storage.long_term_gb`, `bigquery.storage.billing_model` (logical or physical), `bigquery.streaming_gb`, `gcs.standard_gb`, `gcs.nearline_gb`, `gcs.coldline_gb`, `gcs.archive_gb`, `looker_studio_pro.seats`.
 - **compute**: `compute.vcpu_per_instance`, `compute.gib_per_instance`, `compute.min_instances`, `compute.max_instances`, `compute.seconds_per_turn`, `compute.cpu_always_allocated`, `gke.vcpu_requested`, `gke.gib_requested`, `sessions.events_per_turn`, `memory_bank.reads_per_turn`, `memory_bank.writes_per_turn`, `memory_bank.stored_gb`, `compute.tool_services` (list of extra Cloud Run services, each with vcpu, gib, seconds_per_turn).
@@ -156,11 +157,11 @@ Item ids are dotted, stable and provider-scoped. Minimum set:
   "lines": [
     {
       "block": "ai_models",
-      "item": "gemini.input.uncached",
+      "item": "model.input.uncached",
       "label": "Gemini Flash input tokens (uncached)",
       "quantity": {"low": 0, "likely": 0, "high": 0},
       "unit": "tokens",
-      "rate_id": "gcp.gemini.<model>.input.standard.global.le_200k",
+      "rate_id": "gcp.model.<model>.input.standard.global.le_200k",
       "rate": "0.00",
       "rate_unit": "per 1,000,000 tokens",
       "free_tier_used": {"low": 0, "likely": 0, "high": 0},
@@ -173,8 +174,11 @@ Item ids are dotted, stable and provider-scoped. Minimum set:
       "priced": true
     }
   ],
+  "assumptions": [
+    {"item": "model.cache_hit_share", "block": "ai_models", "label": "Share of input tokens served from the context cache", "value": {"low": 0.1, "likely": 0.3, "high": 0.5}, "unit": "share", "source": "preset", "preset": "caching = some", "sentence": "Share of input tokens served from the context cache: 30% (10% to 50%; preset caching = some)."}
+  ],
   "drivers": [
-    {"item": "gemini.input_tokens_per_turn", "block": "ai_models", "monthly_swing": "...", "note": "Moving only this input from low to high changes the monthly total by this much"}
+    {"item": "model.input_tokens_per_turn", "block": "ai_models", "monthly_swing": "...", "note": "Moving only this input from low to high changes the monthly total by this much"}
   ],
   "biggest_line": {"item": "...", "likely": "..."},
   "warnings": [
@@ -188,6 +192,7 @@ Item ids are dotted, stable and provider-scoped. Minimum set:
 - `recurrence` is `monthly` or `one_time`. One-time lines (initial corpus embedding) are summed into `summary.one_time_setup`, not the monthly total.
 - `priced` is false when the rate is still `null` in the snapshot. Unpriced lines cost zero, are counted in `summary.unpriced_lines`, and raise an `unpriced_rates` warning.
 - `origin` is `curated`, `catalog` or `derived`.
+- `assumptions` says what the estimate rests on, in order: the workload (template, conversations per day, turns per conversation, days per month, region), the model for each role in use, the service tier and the endpoint, then block by block the product dropdowns and the inputs that changed a priced line, then the added services. An input is listed when moving it changes a billable line of the likely run; inputs that are 0 in every run are listed only when the request set them. `value` holds a quantity's low, likely and high (the same numbers the lines use), `text` a chosen name such as a model or region, `source` is `template`, `preset`, `user` or `derived` (as `CostLine.quantity_source`) and `preset` names the dropdown value that set it. `sentence` is generated from the input's description and value, never written by a model. `compare` returns the base's assumptions once and, for each variant, only the ones it changes; `compare_models` returns the assumptions every row shares once and, for each row, only its own (usually the model).
 
 ### Warning codes
 
@@ -200,6 +205,13 @@ Item ids are dotted, stable and provider-scoped. Minimum set:
 | `unpriced_rates` | One or more rates are still null |
 | `estimated_network_overhead` | Networking was left at defaults and the overhead line was added |
 | `wide_range` | High is more than 3x low; names the top driver |
+| `rate_fallback` | A model has no batch, cached-input or cache-write price, so those tokens use the same model's normal rate |
+
+### Comparing models (`CompareModelsRequest`, `CompareModelsResult`)
+
+`{request, models}` prices one workload on several models. Each name in `models` is a model id, an alias or a `<family>:<tier>`; with no list, the request's own main model comes first, then every high, medium and low tier of the families compared by default (all but `google-live`, whose Live API models price speech and need a regional endpoint), each model once. The six-variant limit of `compare` does not apply. Each model becomes a `compare` variant that sets `blocks.ai_models.preset.model`, so it is priced exactly as `compare` would price it; only the main role's model changes, router and reasoning roles keep their own.
+
+Each row has `model` (as asked), `model_id`, `label`, `family`, `tiers` (every `<family>:<tier>` it fills), `rank`, `monthly`, `per_turn` (rounded to 1/100 of a cent), `per_conversation`, `delta` (against the first model in the list), `unpriced_lines` and `warnings` (codes). `skipped` lists models that cannot be priced for this request, with the reason (for example a regional endpoint a partner model does not offer). The result always carries `quality_assessed: false` and a note: it ranks cost only, and quality needs the user's own evaluation set.
 
 ## 4. MCP tools
 
@@ -209,7 +221,8 @@ Tools are listed in this fixed order. Each tool's description says that figures 
 |---|---|---|
 | `estimate` | `request: EstimateRequest` | `EstimateResult` (structured) plus a short text summary |
 | `compare` | `request: EstimateRequest`, `variants: [{name, overrides: partial EstimateRequest}]` (1 to 6) | Ranked variants by likely monthly total, each with low/likely/high, delta vs base, and the lines that changed |
-| `list_options` | none | Workload row, five blocks, dropdowns, values, defaults, advanced items, templates, model list from the snapshot |
+| `compare_models` | `request: EstimateRequest`, `models: [str]` (optional, up to 60) | `CompareModelsResult`: one row per model ranked by likely monthly total, each with low/likely/high, cost per turn and per conversation, the change against the first model, the tiers it fills and its warning codes; `skipped` lists models that cannot be priced for this request; `quality_assessed: false` |
+| `list_options` | none | Workload row, five blocks, dropdowns, values, defaults, advanced items, templates, model list from the snapshot, model details and the high/medium/low tier of each family |
 | `search_catalog` | `text: str`, `limit: int = 10` | Matching catalog SKUs: sku_id, service, description, unit, rate, source |
 | `pricing_sources` | none | Snapshot date, rate counts by family and origin, unpriced count, source pages, known gaps |
 
@@ -219,6 +232,7 @@ Tools are listed in this fixed order. Each tool's description says that figures 
 |---|---|---|
 | `POST /estimate` | `EstimateRequest` | `EstimateResult` |
 | `POST /compare` | `{request, variants}` | compare result |
+| `POST /compare-models` | `{request, models?}` (`CompareModelsRequest`) | `CompareModelsResult` |
 | `GET /options` | none | same as `list_options` |
 | `GET /catalog?q=pub/sub&limit=10` | query | same as `search_catalog` |
 | `GET /healthz` | none | `{"status": "ok", "snapshot_date": "..."}` |

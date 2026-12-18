@@ -41,7 +41,7 @@ def test_deep_merge() -> None:
 def test_flash_vs_pro(store) -> None:
     pro = one(store, variant("pro", "ai_models", model="gemini-pro"))
     assert pro.delta.likely > 0
-    assert any(c.rate_id.startswith("gcp.gemini.gemini-2.5-pro") for c in pro.changed_lines)
+    assert any(c.rate_id.startswith("gcp.model.gemini-2.5-pro") for c in pro.changed_lines)
 
 
 def test_caching_none_vs_heavy(store) -> None:

@@ -17,6 +17,23 @@ UNPRICED_RULE = (
     "filled in, so the totals leave those lines out and are lower than the real cost."
 )
 
+# One line per template, so the agent can pick one without a tool call. A test checks this
+# matches the provider's templates.
+TEMPLATES = {
+    "support_chatbot": "customer support answers from documents with RAG, short chats",
+    "workflow_operator": "an agent that runs business workflows through tools and APIs",
+    "research_analyst": "long research answers over a large corpus, search grounding, BigQuery",
+    "multi_agent_orchestrator": "a router, a main model and a reasoning model working together",
+    "batch_extraction": "offline extraction, one call per document, mostly batch",
+    "document_qa": "questions answered with citations from a knowledge base (RAG)",
+    "coding_assistant": "long cached code prompts, long answers, some thinking",
+    "text_to_sql": "questions turned into BigQuery SQL, run and explained",
+    "voice_agent": "speech in and out on the Gemini Live API, billed as audio tokens",
+    "content_generation": "bulk long texts, mostly batch, stored in Cloud Storage",
+}
+
+TEMPLATE_LINES = "\n".join(f"   - {name}: {text}" for name, text in TEMPLATES.items())
+
 INSTRUCTION = f"""\
 You are Cost Architect. You help people estimate what an AI agent and the data platform
 around it will cost per month on Google Cloud, before they build it. You work only through
@@ -26,7 +43,8 @@ How to work:
 1. Call list_options first. It gives the workload fields, the five blocks (ai_models,
    knowledge, data, compute, network_ops) with their dropdowns, allowed values and defaults,
    the templates and the models in the snapshot.
-2. Pick the closest template for what the user describes.
+2. Pick the closest template for what the user describes:
+{TEMPLATE_LINES}
 3. Build an EstimateRequest: fill the workload from what the user said, set the five blocks'
    dropdowns from what the user said, and leave everything else at its defaults.
 4. Ask at most two questions, and only when the traffic (conversations per day, turns per
@@ -37,11 +55,15 @@ How to work:
    - more context caching,
    - Cloud Run instead of Agent Engine,
    - BigQuery editions instead of on-demand.
-7. Reply with:
+7. If the user asks which model to use, or the model is open, call compare_models with the
+   same request (no model list prices every family's high, medium and low tier). Say that it
+   ranks cost only and that quality must be checked on the user's own evaluation set.
+8. Reply with:
    - the monthly low, likely and high totals,
    - the biggest block,
    - the top savings from compare, with their amounts,
-   - the assumptions you made (template, traffic, dropdowns you set or left at defaults).
+   - the assumptions the estimate made, taken from the result's assumptions list (template,
+     traffic, model, and the dropdowns and quantities set or left at defaults).
 
 Rules:
 - {NO_ARITHMETIC_RULE}

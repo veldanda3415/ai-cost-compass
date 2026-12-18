@@ -48,6 +48,16 @@ class Range(_Model):
         return cls(low=to_cents(low), likely=to_cents(likely), high=to_cents(high))
 
     @classmethod
+    def places(cls, low: Decimal, likely: Decimal, high: Decimal, places: int) -> Range:
+        """Rounded half-even to ``places`` decimals, for per-unit figures smaller than a cent."""
+        step = Decimal(1).scaleb(-places)
+        return cls(
+            low=low.quantize(step, rounding=ROUND_HALF_EVEN),
+            likely=likely.quantize(step, rounding=ROUND_HALF_EVEN),
+            high=high.quantize(step, rounding=ROUND_HALF_EVEN),
+        )
+
+    @classmethod
     def zero(cls) -> Range:
         return cls.cents(Decimal(0), Decimal(0), Decimal(0))
 
@@ -129,6 +139,7 @@ class WarningCode(StrEnum):
     unpriced_rates = "unpriced_rates"
     estimated_network_overhead = "estimated_network_overhead"
     wide_range = "wide_range"
+    rate_fallback = "rate_fallback"
 
 
 class Warning(_Model):  # noqa: A001 - the contract names this model "Warning"
@@ -138,10 +149,26 @@ class Warning(_Model):  # noqa: A001 - the contract names this model "Warning"
     items: list[str] = Field(default_factory=list)
 
 
+class Assumption(_Model):
+    """One thing the estimate rests on, with a sentence a reader can check. ``value`` holds a
+    quantity's low, likely and high; ``text`` holds a chosen name (a model, a region)."""
+
+    item: str
+    block: str
+    label: str
+    value: RunValues | None = None
+    text: str | None = None
+    unit: str | None = None
+    source: QuantitySource
+    preset: str | None = None  # the dropdown and value that set it, when source is preset
+    sentence: str
+
+
 class EstimateResult(_Model):
     summary: Summary
     blocks: list[BlockTotal]
     lines: list[CostLine]
+    assumptions: list[Assumption] = Field(default_factory=list)
     drivers: list[Driver] = Field(default_factory=list)
     biggest_line: BiggestLine | None = None
     warnings: list[Warning] = Field(default_factory=list)
@@ -164,11 +191,57 @@ class VariantResult(_Model):
     delta: Range
     unpriced_lines: int
     changed_lines: list[ChangedLine] = Field(default_factory=list)
+    #: for a variant, only the assumptions that differ from the base's
+    assumptions: list[Assumption] = Field(default_factory=list)
 
 
 class CompareResult(_Model):
     base: VariantResult
     variants: list[VariantResult]
+    #: the base's assumptions; each variant lists only the ones it changes
+    assumptions: list[Assumption] = Field(default_factory=list)
+    currency: str = "USD"
+    snapshot_date: date
+    as_of: date
+    disclaimer: str = DISCLAIMER
+
+
+QUALITY_NOTE = (
+    "This ranks cost only. It does not judge answer quality: check each model on your own "
+    "evaluation set before choosing one."
+)
+
+
+class ModelRow(_Model):
+    model: str  # as asked for: a model id, an alias or a <family>:<tier>
+    model_id: str
+    label: str
+    family: str | None
+    tiers: list[str] = Field(default_factory=list)  # every <family>:<tier> this model is
+    rank: int
+    monthly: Range
+    per_turn: Range  # rounded to 1/100 of a cent
+    per_conversation: Range
+    delta: Range  # against the first model in the list
+    unpriced_lines: int
+    warnings: list[WarningCode] = Field(default_factory=list)
+    #: only the assumptions that are not shared by every row
+    assumptions: list[Assumption] = Field(default_factory=list)
+
+
+class SkippedModel(_Model):
+    model: str
+    reason: str
+
+
+class CompareModelsResult(_Model):
+    rows: list[ModelRow]
+    skipped: list[SkippedModel] = Field(default_factory=list)
+    first_model: str
+    #: assumptions every row shares; each row lists only its own
+    assumptions: list[Assumption] = Field(default_factory=list)
+    quality_assessed: Literal[False] = False
+    quality_note: str = QUALITY_NOTE
     currency: str = "USD"
     snapshot_date: date
     as_of: date

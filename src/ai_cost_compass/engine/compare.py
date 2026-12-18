@@ -7,7 +7,8 @@ from datetime import date
 from decimal import Decimal
 from typing import Any
 
-from ai_cost_compass.engine.estimate import estimate_full
+from ai_cost_compass.engine.assumptions import aligned, differing
+from ai_cost_compass.engine.estimate import Estimation, estimate_full
 from ai_cost_compass.pricing.store import RateStore, load_snapshot
 from ai_cost_compass.request import CompareRequest, EstimateRequest, Variant
 from ai_cost_compass.result import (
@@ -37,6 +38,16 @@ def apply_variant(request: EstimateRequest, variant: Variant) -> EstimateRequest
     return EstimateRequest.model_validate(deep_merge(base, variant.overrides))
 
 
+def estimate_variant(
+    request: EstimateRequest, variant: Variant, store: RateStore, today: date | None = None
+) -> Estimation:
+    """Price one variant: the base request with the variant's overrides merged in. ``compare``
+    and ``compare_models`` both price their variants here."""
+    return estimate_full(
+        apply_variant(request, variant), store=store, today=today, with_drivers=False
+    )
+
+
 def _likely_by_line(result: EstimateResult) -> dict[tuple[str, str, str, str], Decimal]:
     return {
         (line.block, line.item, line.rate_id, line.recurrence): line.cost.likely
@@ -59,7 +70,9 @@ def _variant_result(
     name: str, rank: int, result: EstimateResult, base: EstimateResult
 ) -> VariantResult:
     m, bm = result.summary.monthly, base.summary.monthly
+    own = [] if result is base else differing(result.assumptions, base.assumptions)
     return VariantResult(
+        assumptions=own,
         name=name,
         rank=rank,
         monthly=m,
@@ -81,8 +94,10 @@ def compare(
     base = estimate_full(checked.request, store=store, today=today, with_drivers=False)
     priced = []
     for index, variant in enumerate(checked.variants):
-        merged = apply_variant(checked.request, variant)
-        result = estimate_full(merged, store=store, today=today, with_drivers=False).result
+        estimation = estimate_variant(checked.request, variant, store, today)
+        # A variant that turns an input off still lists it, so its change shows.
+        [own] = aligned([estimation], store, reference=base.result.assumptions)
+        result = estimation.result.model_copy(update={"assumptions": own})
         priced.append((result.summary.exact_monthly.likely, index, variant.name, result))
     priced.sort(key=lambda entry: (entry[0], entry[1]))  # stable: ties keep input order
     return CompareResult(
@@ -91,6 +106,7 @@ def compare(
             _variant_result(name, rank, result, base.result)
             for rank, (_, _, name, result) in enumerate(priced, start=1)
         ],
+        assumptions=base.result.assumptions,
         snapshot_date=store.snapshot_date,
         as_of=base.resolved.as_of,
     )

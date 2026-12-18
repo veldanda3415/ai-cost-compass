@@ -1,15 +1,40 @@
 import re
 from importlib.resources import files
+from typing import get_args
 
 import pytest
 
+from ai_cost_compass.model_tiers import TIERS
 from ai_cost_compass.options import load_options, load_template, template_names
 from ai_cost_compass.providers import UnknownProvider, get_provider
+from ai_cost_compass.request import TemplateName
 
 # docs/CONTRACT.md section 2, "Dropdowns per block (default first)"
 CONTRACT_DROPDOWNS = {
     "ai_models": {
-        "model": ["gemini-flash", "gemini-flash-lite", "gemini-pro"],
+        "model": [
+            "gemini-flash",
+            "gemini-flash-lite",
+            "gemini-pro",
+            "claude-fable",
+            "claude-opus",
+            "claude-sonnet",
+            "claude-haiku",
+            "gpt",
+            "grok",
+            "muse",
+            "llama",
+            "llama-scout",
+            "gpt-oss",
+            "deepseek",
+            "qwen",
+            "glm",
+            "kimi",
+            "minimax",
+            "gemma",
+            "mistral",
+            "codestral",
+        ],
         "prompt_size": ["medium", "small", "large"],
         "answer_length": ["short", "medium", "long"],
         "caching": ["some", "none", "heavy"],
@@ -43,10 +68,10 @@ CONTRACT_DROPDOWNS = {
 
 # docs/CONTRACT.md section 2, "Advanced items per block" (minimum set)
 CONTRACT_ITEMS = {
-    "ai_models": """gemini.role.router.share gemini.role.main.share gemini.role.reasoning.share
-        gemini.input_tokens_per_turn gemini.output_tokens_per_turn gemini.thinking_tokens_per_turn
-        gemini.cache_hit_share gemini.long_context_share gemini.endpoint gemini.batch_share
-        gemini.cache_storage_token_hours""",
+    "ai_models": """model.role.router.share model.role.main.share model.role.reasoning.share
+        model.input_tokens_per_turn model.output_tokens_per_turn model.thinking_tokens_per_turn
+        model.cache_hit_share model.long_context_share model.endpoint model.batch_share
+        model.cache_storage_token_hours""",
     "knowledge": """knowledge.embedding_model knowledge.embedding_tokens_per_gb knowledge.corpus_gb
         knowledge.chunks_stored knowledge.index_gb knowledge.retrievals_per_turn
         knowledge.query_tokens_per_retrieval knowledge.reembed_share_per_refresh
@@ -97,7 +122,10 @@ def test_block_dropdowns_match_contract(block_id: str) -> None:
     for dropdown_id, expected in CONTRACT_DROPDOWNS[block_id].items():
         dropdown = block.dropdowns[dropdown_id]
         assert dropdown.allowed_values() == expected, dropdown_id
-        assert dropdown.default == expected[0], dropdown_id
+        if dropdown.values_from == "snapshot":
+            assert dropdown.default == "google:medium"  # a tier, worked out from the snapshot
+        else:
+            assert dropdown.default == expected[0], dropdown_id
 
 
 @pytest.mark.parametrize("block_id", sorted(CONTRACT_ITEMS))
@@ -129,12 +157,12 @@ def test_preset_settings_are_advanced_items_and_not_shared_between_dropdowns() -
                     assert owner.setdefault(item, dropdown_id) == dropdown_id, item
 
 
-def test_every_preset_setting_has_todo_tune_comment() -> None:
+def test_presets_are_tuned_and_their_basis_is_documented() -> None:
     setting_line = re.compile(r"^\s+[\w.]+: \{low: ")
     lines = [line for line in OPTIONS_TEXT.splitlines() if setting_line.match(line)]
     assert len(lines) > 50
-    for line in lines:
-        assert "# TODO tune" in line, line
+    assert "TODO" not in OPTIONS_TEXT
+    assert "# Basis for the presets" in OPTIONS_TEXT
 
 
 def test_every_template_loads_and_names_existing_values() -> None:
@@ -147,8 +175,15 @@ def test_every_template_loads_and_names_existing_values() -> None:
             "research_analyst",
             "multi_agent_orchestrator",
             "batch_extraction",
+            "document_qa",
+            "coding_assistant",
+            "text_to_sql",
+            "voice_agent",
+            "content_generation",
         ]
     )
+    # The request contract names the same templates, plus "custom" (no template).
+    assert names == sorted(set(get_args(TemplateName)) - {"custom"})
     for name in names:
         template = load_template("gcp", name)
         assert template.name == name
@@ -158,6 +193,10 @@ def test_every_template_loads_and_names_existing_values() -> None:
             block = options.block(block_id)
             assert set(block_input.preset) == set(block.dropdowns), (name, block_id)
             for dropdown_id, value in block_input.preset.items():
+                family, _, tier = value.partition(":")
+                if tier:  # a model tier, such as google:medium
+                    assert family in options.model_families and tier in TIERS, (name, value)
+                    continue
                 assert value in block.dropdowns[dropdown_id].allowed_values(), (name, value)
             for item in block_input.advanced:
                 assert block.item(item.item) is not None, (name, item.item)
@@ -167,5 +206,5 @@ def test_batch_extraction_is_batch_heavy_with_one_turn() -> None:
     template = load_template("gcp", "batch_extraction")
     assert template.workload.turns_per_conversation.likely == 1
     ai = template.blocks["ai_models"]
-    batch = next(item for item in ai.advanced if item.item == "gemini.batch_share")
+    batch = next(item for item in ai.advanced if item.item == "model.batch_share")
     assert batch.quantity is not None and batch.quantity.likely >= 0.8

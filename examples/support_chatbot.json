@@ -14,7 +14,7 @@
     "ai_models": {
       "preset": {"model": "gemini-flash", "prompt_size": "medium", "answer_length": "short", "caching": "some", "tier": "standard"},
       "advanced": [
-        {"item": "gemini.thinking_tokens_per_turn", "quantity": {"low": 0, "likely": 500, "high": 1500}}
+        {"item": "model.thinking_tokens_per_turn", "quantity": {"low": 0, "likely": 500, "high": 1500}}
       ]
     },
     "knowledge": {
@@ -39,6 +39,6 @@
     }
   },
   "extras": [
-    {"catalog_service": "Pub/Sub", "sku_id": "picked-from-search", "quantity": 200, "unit": "GiB"}
+    {"catalog_service": "Pub/Sub", "sku_id": "027D-B6C7-CCA2", "quantity": 200, "unit": "GiB"}
   ]
 }

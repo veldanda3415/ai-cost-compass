@@ -39,8 +39,8 @@ def test_stdio_tools(mode: str) -> None:
             result = await client.call_tool("estimate", {"request": EXAMPLE})
             assert not result.is_error
             parsed = EstimateResult.model_validate(result.structured_content)
-            assert parsed.summary.unpriced_lines > 0
-            assert "Unpriced lines" in result.content[0].text
+            assert parsed.summary.monthly.likely > 0
+            assert "Unpriced lines: 0" in result.content[0].text
 
             variants = [
                 {

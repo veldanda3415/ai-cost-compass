@@ -1,0 +1,32 @@
+# Basis: a phone or app voice assistant on the Gemini Live API, which bills speech as tokens
+# (25 tokens per second of audio, in and out). 1,000 calls a day, 10 turns each. The caller
+# speaks about 8 seconds a turn and the agent answers with about 10 seconds of speech; text
+# output is set to none because the answer is spoken. The Live API bills the whole session
+# context on every turn, which the medium prompt (3k tokens likely) stands in for. Live API
+# prices are for non-global endpoints, so the endpoint is regional. One warm Cloud Run instance
+# keeps the stream open.
+name: voice_agent
+label: Voice agent
+description: >-
+  A voice assistant on the Gemini Live API: speech in and speech out, billed as audio tokens,
+  with a small RAG corpus. Regional endpoint; one warm Cloud Run instance.
+workload:
+  conversations_per_day: 1000
+  turns_per_conversation: 10
+  region: us-central1
+blocks:
+  ai_models:
+    preset: {model: "google-live:medium", prompt_size: medium, answer_length: short, caching: none, tier: standard}
+    advanced:
+      - {item: model.endpoint, attributes: {value: regional}}
+      - {item: model.audio_input_seconds_per_turn, quantity: {low: 4, likely: 8, high: 15}}
+      - {item: model.audio_output_seconds_per_turn, quantity: {low: 5, likely: 10, high: 20}}
+      - {item: model.output_tokens_per_turn, quantity: 0}
+  knowledge:
+    preset: {retrieval: rag_engine, corpus_size: 1gb, refresh: monthly, web_grounding: "off"}
+  data:
+    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, dashboards: none}
+  compute:
+    preset: {runs_on: cloud_run, size: medium, always_on: one_warm, seconds_per_turn: "15"}
+  network_ops:
+    preset: {exposure: public_lb, private_link: none, egress: low, observability: basic}

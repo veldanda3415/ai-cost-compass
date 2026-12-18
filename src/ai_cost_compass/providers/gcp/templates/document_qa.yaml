@@ -1,0 +1,24 @@
+# Basis: an internal help desk over a document library. 500 questions a day, 4 turns each.
+# Prompts are large (12k tokens likely) because each turn carries several retrieved passages;
+# answers are medium (600 tokens) and cite sources. Vertex AI Search holds a 100 GB library
+# refreshed weekly. Runs on Cloud Run behind a public load balancer. Change the traffic first.
+name: document_qa
+label: Document Q&A
+description: >-
+  Questions answered from a knowledge base with retrieval (RAG): each turn retrieves passages
+  from Vertex AI Search and answers with citations. Runs on Cloud Run.
+workload:
+  conversations_per_day: 500
+  turns_per_conversation: 4
+  region: us-central1
+blocks:
+  ai_models:
+    preset: {model: "google:medium", prompt_size: large, answer_length: medium, caching: some, tier: standard}
+  knowledge:
+    preset: {retrieval: agent_search, corpus_size: 100gb, refresh: weekly, web_grounding: "off"}
+  data:
+    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, dashboards: none}
+  compute:
+    preset: {runs_on: cloud_run, size: medium, always_on: scale_to_zero, seconds_per_turn: "5"}
+  network_ops:
+    preset: {exposure: public_lb, private_link: none, egress: low, observability: basic}

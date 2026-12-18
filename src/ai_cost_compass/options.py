@@ -49,8 +49,10 @@ class Dropdown(_Model):
     @model_validator(mode="after")
     def _default_exists(self) -> Dropdown:
         if self.values_from == "snapshot":
-            if self.default not in self.aliases:
-                raise ValueError(f"default {self.default!r} must be one of the aliases")
+            if self.default not in self.aliases and ":" not in self.default:
+                raise ValueError(
+                    f"default {self.default!r} must be one of the aliases or a <family>:<tier>"
+                )
         elif self.default not in self.values:
             raise ValueError(f"default {self.default!r} is not one of the values")
         return self
@@ -119,6 +121,26 @@ class WorkloadOptions(_Model):
     days_per_month: WorkloadField
 
 
+class ModelFamily(_Model):
+    label: str
+    #: False for families that only fit some workloads (speech): compare_models lists them
+    #: only when asked for by name.
+    compare_by_default: bool = True
+
+
+class ModelInfo(_Model):
+    """What the tier rule needs to know about a model: who makes it, which product line it
+    belongs to and its version within that line (newer versions replace older ones)."""
+
+    family: str
+    line: str
+    version: str
+    label: str
+
+    def version_key(self) -> tuple[int, ...]:
+        return tuple(int(part) for part in self.version.split("."))
+
+
 class Options(_Model):
     version: int
     provider: str
@@ -126,6 +148,17 @@ class Options(_Model):
     constants: dict[str, QuantityNumber] = Field(default_factory=dict)
     workload: WorkloadOptions
     blocks: dict[str, BlockOptions]
+    #: old advanced item id -> current id, so saved requests keep resolving
+    item_aliases: dict[str, str] = Field(default_factory=dict)
+    model_families: dict[str, ModelFamily] = Field(default_factory=dict)
+    models: dict[str, ModelInfo] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _known_families(self) -> Options:
+        for model_id, info in self.models.items():
+            if info.family not in self.model_families:
+                raise ValueError(f"model {model_id} names unknown family {info.family!r}")
+        return self
 
     def block(self, block_id: str) -> BlockOptions:
         return self.blocks[block_id]

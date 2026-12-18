@@ -83,11 +83,11 @@ def test_model_from_env() -> None:
     assert agent.model == "gemini-3.5-pro"
 
 
-def test_tool_filter_names_the_five_tools() -> None:
+def test_tool_filter_names_the_six_tools() -> None:
+    from ai_cost_compass.server import TOOL_ORDER
+
     toolset = toolset_of(agent_module.build_agent({}))
-    assert sorted(toolset.tool_filter) == sorted(
-        ["estimate", "compare", "list_options", "search_catalog", "pricing_sources"]
-    )
+    assert sorted(toolset.tool_filter) == sorted(TOOL_ORDER)
 
 
 def test_instruction_rules() -> None:
@@ -131,3 +131,17 @@ def test_toolset_lists_the_server_tools_over_stdio() -> None:
 
     names = asyncio.run(scenario())
     assert sorted(names) == sorted(agent_module.TOOLS)
+
+
+def test_root_env_example_has_names_only() -> None:
+    lines = (ROOT / ".env.example").read_text().splitlines()
+    settings = [line for line in lines if line and not line.startswith("#")]
+    assert [line.partition("=") for line in settings] == [("GCP_PRICING_API_KEY", "=", "")]
+
+
+def test_prompt_lists_every_template() -> None:
+    from ai_cost_compass.options import template_names
+
+    assert sorted(prompts.TEMPLATES) == template_names("gcp")
+    for name in prompts.TEMPLATES:
+        assert f"- {name}: " in prompts.INSTRUCTION

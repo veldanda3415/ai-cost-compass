@@ -15,20 +15,20 @@ rates:
   context_band: none
   unit: vcpu_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.085'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '0'
     unit: vcpu_hours
     scope: billing_account
     period: month
     notes: 'TODO: fill the free monthly allowance from the pricing page'
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  source_url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  verified_on: &id001 2026-12-17
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Agents'': Agent Compute $0.085 per vCPU-hour. The page lists no free tier'
   origin: curated
 - id: gcp.agent_engine.us-central1.gib_hour
   provider: gcp
@@ -41,20 +41,20 @@ rates:
   context_band: none
   unit: gib_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.009'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '0'
     unit: gib_hours
     scope: billing_account
     period: month
     notes: 'TODO: fill the free monthly allowance from the pricing page'
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  source_url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  verified_on: *id001
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Agents'': Agent Memory (RAM) $0.009 per GiB-hour. The page lists no free tier'
   origin: curated
 - id: gcp.agent_engine.us-central1.session_event
   provider: gcp
@@ -66,16 +66,17 @@ rates:
   region: us-central1
   context_band: none
   unit: events
-  unit_size: 1000
-  price_usd: null
+  unit_size: '1000000'
+  price_usd: '0.085'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  source_url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  verified_on: *id001
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Sessions'' (billing from 2026-09-01): write API requests cost 1 Agent Compute
+    vCPU-hour ($0.085) per 1 million write operations; one appended event is one write'
   origin: curated
 - id: gcp.agent_engine.us-central1.memory_retrieval
   provider: gcp
@@ -87,16 +88,17 @@ rates:
   region: us-central1
   context_band: none
   unit: operations
-  unit_size: 1000
-  price_usd: null
+  unit_size: '3000000'
+  price_usd: '0.085'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  source_url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  verified_on: *id001
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Memory Bank'' (billing from 2026-09-01): read API requests cost 1 Agent Compute
+    vCPU-hour ($0.085) per 3 million read operations'
   origin: curated
 - id: gcp.agent_engine.us-central1.memory_write
   provider: gcp
@@ -108,16 +110,17 @@ rates:
   region: us-central1
   context_band: none
   unit: operations
-  unit_size: 1000
-  price_usd: null
+  unit_size: '1000000'
+  price_usd: '0.085'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  source_url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  verified_on: *id001
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Memory Bank'' (billing from 2026-09-01): write API requests cost 1 Agent Compute
+    vCPU-hour ($0.085) per 1 million write operations. Model tokens for memory generation are billed separately'
   origin: curated
 - id: gcp.agent_engine.us-central1.memory_storage
   provider: gcp
@@ -130,15 +133,15 @@ rates:
   context_band: none
   unit: GiB_month
   unit_size: 1
-  price_usd: null
+  price_usd: '0.30'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
-  source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine and verify'
+  source_url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  verified_on: *id001
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Memory Bank'': storage billed as Agent Storage, $0.30 per GiB-month'
   origin: curated
 - id: gcp.cloud_run.us-central1.vcpu_second.request_based
   provider: gcp
@@ -151,27 +154,28 @@ rates:
   context_band: none
   unit: vcpu_seconds
   unit_size: 1
-  price_usd: null
+  price_usd: '0.000024'
   tiers: null
   free_tier:
-    quantity: null
     unit: vcpu_seconds
     scope: billing_account
     period: month
-    notes: 'TODO: fill the free monthly allowance from the pricing page'
+    notes: 'Pricing page: first 180,000 vCPU-seconds free per month, aggregated per billing account'
+    quantity: '180000'
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/run/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify. catalog_match is a best guess:
-    confirm the SKU description in the catalog'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4856-B847-F1EB (Services CPU (Request-based billing))
   origin: curated
   prefer: catalog
   catalog_match:
     service: Cloud Run
-    description: ^Services CPU \(Request-based billing\) in us-central1$
+    description: ^Services CPU \(Request-based billing\)$
     region: us-central1
+    unit: seconds
+  sku_id: 4856-B847-F1EB
 - id: gcp.cloud_run.us-central1.gib_second.request_based
   provider: gcp
   family: compute
@@ -183,27 +187,27 @@ rates:
   context_band: none
   unit: gib_seconds
   unit_size: 1
-  price_usd: null
+  price_usd: '0.0000025'
   tiers: null
   free_tier:
-    quantity: null
     unit: gib_seconds
     scope: billing_account
     period: month
-    notes: 'TODO: fill the free monthly allowance from the pricing page'
+    notes: 'Pricing page: first 360,000 GiB-seconds free per month, aggregated per billing account'
+    quantity: '360000'
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/run/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify. catalog_match is a best guess:
-    confirm the SKU description in the catalog'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 02A2-9231-36A6 (Services Memory (Request-based billing))
   origin: curated
   prefer: catalog
   catalog_match:
     service: Cloud Run
-    description: ^Services Memory \(Request-based billing\) in us-central1$
+    description: ^Services Memory \(Request-based billing\)$
     region: us-central1
+  sku_id: 02A2-9231-36A6
 - id: gcp.cloud_run.us-central1.vcpu_second.instance_based
   provider: gcp
   family: compute
@@ -215,22 +219,23 @@ rates:
   context_band: none
   unit: vcpu_seconds
   unit_size: 1
-  price_usd: null
+  price_usd: '0.000018'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/run/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify. catalog_match is a best guess:
-    confirm the SKU description in the catalog'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 011E-3072-CBDB (Services CPU (Instance-based billing) in us-central1)
   origin: curated
   prefer: catalog
   catalog_match:
     service: Cloud Run
     description: ^Services CPU \(Instance-based billing\) in us-central1$
     region: us-central1
+    unit: seconds
+  sku_id: 011E-3072-CBDB
 - id: gcp.cloud_run.us-central1.gib_second.instance_based
   provider: gcp
   family: compute
@@ -242,22 +247,22 @@ rates:
   context_band: none
   unit: gib_seconds
   unit_size: 1
-  price_usd: null
+  price_usd: '0.000002'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/run/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify. catalog_match is a best guess:
-    confirm the SKU description in the catalog'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F6D2-B591-E54F (Services Memory (Instance-based billing) in us-central1)
   origin: curated
   prefer: catalog
   catalog_match:
     service: Cloud Run
     description: ^Services Memory \(Instance-based billing\) in us-central1$
     region: us-central1
+  sku_id: F6D2-B591-E54F
 - id: gcp.cloud_run.us-central1.requests
   provider: gcp
   family: compute
@@ -269,10 +274,10 @@ rates:
   context_band: none
   unit: requests
   unit_size: 1000000
-  price_usd: null
+  price_usd: '0.4'
   tiers: null
   free_tier:
-    quantity: null
+    quantity: '2000000'
     unit: requests
     scope: billing_account
     period: month
@@ -280,10 +285,17 @@ rates:
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/run/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/run/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2DA5-55D3-E679 (Requests)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Cloud Run
+    description: ^Requests$
+    region: global
+    unit: count
+  sku_id: 2DA5-55D3-E679
 - id: gcp.gke_autopilot.us-central1.vcpu_hour
   provider: gcp
   family: compute
@@ -295,16 +307,24 @@ rates:
   context_band: none
   unit: vcpu_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.0445'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/kubernetes-engine/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/kubernetes-engine/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3194-8714-B3AD (Autopilot Pod mCPU Requests (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Kubernetes Engine
+    description: ^Autopilot Pod mCPU Requests \(us-central1\)$
+    region: us-central1
+    unit: hours
+    per_unit: '1000'
+  sku_id: 3194-8714-B3AD
 - id: gcp.gke_autopilot.us-central1.gib_hour
   provider: gcp
   family: compute
@@ -316,16 +336,22 @@ rates:
   context_band: none
   unit: gib_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.0049225'
   tiers: null
   free_tier: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/kubernetes-engine/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/kubernetes-engine/pricing and verify'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C097-3083-F510 (Autopilot Pod Memory Requests (us-central1))
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Kubernetes Engine
+    description: ^Autopilot Pod Memory Requests \(us-central1\)$
+    region: us-central1
+  sku_id: C097-3083-F510
 - id: gcp.gke.cluster_management_hour
   provider: gcp
   family: compute
@@ -337,19 +363,27 @@ rates:
   context_band: none
   unit: cluster_hours
   unit_size: 1
-  price_usd: null
+  price_usd: '0.1'
   tiers: null
   free_tier:
-    quantity: null
     unit: cluster_hours
     scope: billing_account
     period: month
-    notes: 'TODO: fill the free monthly allowance from the pricing page'
+    notes: 'Pricing page: $74.40 monthly credit per billing account = 744 cluster-hours at $0.10; zonal
+      and Autopilot clusters only, not regional'
+    quantity: '744'
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/kubernetes-engine/pricing
-  verified_on: null
-  verified_by: null
-  notes: 'TODO: fill from https://cloud.google.com/kubernetes-engine/pricing and verify. The free tier
-    is a monthly credit; enter it as cluster-hours'
+  verified_on: 2026-12-17
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F52D-A61F-C7D1 (Autopilot Kubernetes Clusters)
   origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Kubernetes Engine
+    description: ^Autopilot Kubernetes Clusters$
+    region: global
+    unit: hours
+    note: Zonal, regional and Autopilot clusters carry the same management fee in the catalog
+  sku_id: F52D-A61F-C7D1

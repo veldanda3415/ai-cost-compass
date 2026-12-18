@@ -30,6 +30,11 @@ TemplateName = Literal[
     "research_analyst",
     "multi_agent_orchestrator",
     "batch_extraction",
+    "document_qa",
+    "coding_assistant",
+    "text_to_sql",
+    "voice_agent",
+    "content_generation",
     "custom",
 ]
 BLOCK_IDS: tuple[str, ...] = ("ai_models", "knowledge", "data", "compute", "network_ops")
@@ -131,7 +136,7 @@ class StrictModel(BaseModel):
 class AdvancedItem(StrictModel):
     """An advanced item from a block's list in the options file.
 
-    ``quantity`` is required for quantity items. Choice items (such as ``gemini.endpoint``)
+    ``quantity`` is required for quantity items. Choice items (such as ``model.endpoint``)
     take their value from ``attributes["value"]`` and may omit ``quantity``.
     """
 
@@ -233,3 +238,24 @@ class CompareRequest(StrictModel):
                 f"variant names must be unique and not 'base' (repeated: {', '.join(duplicates)})"
             )
         return variants
+
+
+MAX_MODELS = 60
+
+
+class CompareModelsRequest(StrictModel):
+    """One workload priced on several models. Each model name is a model id, an alias or a
+    ``<family>:<tier>``. With no list, every family's high, medium and low tier is used."""
+
+    request: EstimateRequest
+    models: list[str] | None = Field(default=None, min_length=1, max_length=MAX_MODELS)
+
+    @field_validator("models")
+    @classmethod
+    def _unique_models(cls, models: list[str] | None) -> list[str] | None:
+        if models is None:
+            return None
+        duplicates = sorted({m for m in models if models.count(m) > 1})
+        if duplicates:
+            raise ValueError(f"model names must be unique (repeated: {', '.join(duplicates)})")
+        return models

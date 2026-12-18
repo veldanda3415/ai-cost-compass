@@ -1,0 +1,16 @@
+# Google's GKE pricing page, section "Cluster management fee", table row "account_1":
+#   744 Autopilot cluster-hours, $74.40 credit used, total $0
+# The page: "A flat cluster management fee of $0.10 per cluster per hour ... applies to all GKE
+# clusters" and the free tier is "$74.40 in monthly credits per billing account".
+# One Autopilot cluster for a 31-day month is 744 cluster-hours.
+name: GKE cluster management fee fully covered by the monthly credit (account_1)
+source_url: https://cloud.google.com/kubernetes-engine/pricing
+verified_on: 2026-12-17
+request:
+  workload: {template: custom, conversations_per_day: 100, turns_per_conversation: 1, days_per_month: 31}
+  blocks:
+    compute:
+      preset: {runs_on: gke_autopilot, size: small, always_on: scale_to_zero}
+expected_lines:
+  - rate_id: gcp.gke.cluster_management_hour
+    likely: "0"

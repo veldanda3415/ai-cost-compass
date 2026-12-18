@@ -4,12 +4,12 @@ description: >-
   A customer support assistant that answers questions from a document corpus with RAG,
   keeps short multi-turn conversations, and runs on Agent Engine behind a public endpoint.
 workload:
-  conversations_per_day: 1000  # TODO tune
-  turns_per_conversation: 6  # TODO tune
+  conversations_per_day: 1000
+  turns_per_conversation: 6
   region: us-central1
 blocks:
   ai_models:
-    preset: {model: gemini-flash, prompt_size: medium, answer_length: short, caching: some, tier: standard}
+    preset: {model: "google:medium", prompt_size: medium, answer_length: short, caching: some, tier: standard}
   knowledge:
     preset: {retrieval: rag_engine, corpus_size: 10gb, refresh: monthly, web_grounding: "off"}
   data:

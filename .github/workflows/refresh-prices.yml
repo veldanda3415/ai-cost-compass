@@ -31,6 +31,13 @@ jobs:
         id: today
         run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
 
+      - name: Write current catalog prices into rates/gcp
+        env:
+          GCP_PRICING_API_KEY: ${{ secrets.GCP_PRICING_API_KEY }}
+        run: |
+          uv run python scripts/refresh_rates.py --save-catalog "$RUNNER_TEMP/catalog.json" \
+            | tee "$RUNNER_TEMP/refresh.txt"
+
       - name: Build snapshot
         env:
           GCP_PRICING_API_KEY: ${{ secrets.GCP_PRICING_API_KEY }}
@@ -59,6 +66,12 @@ jobs:
           {
             cat "$RUNNER_TEMP/diff.md"
             echo
+            echo "## Rate rows repriced from the catalog"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/refresh.txt"
+            echo '```'
+            echo
             echo "## Curated vs catalog"
             echo
             cat "$RUNNER_TEMP/verify.md"
@@ -74,5 +87,6 @@ jobs:
           body-path: ${{ runner.temp }}/body.md
           add-paths: |
             src/ai_cost_compass/data/snapshot.json
+            rates/gcp/*.yaml
             rates/PRICE_CHANGELOG.md
           delete-branch: true

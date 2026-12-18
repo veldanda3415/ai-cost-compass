@@ -54,7 +54,7 @@ class PriceTier(_Model):
 
 
 class FreeTier(_Model):
-    """A monthly free allowance. ``quantity`` stays null until a human fills it in."""
+    """A monthly free allowance. ``quantity`` is null until the catalog or the page gives it."""
 
     quantity: OptionalAmount = None
     unit: str
@@ -64,11 +64,20 @@ class FreeTier(_Model):
 
 
 class CatalogMatch(_Model):
-    """How the snapshot builder finds the Billing Catalog SKU for a curated row."""
+    """How the snapshot builder finds the Billing Catalog SKU for a curated row.
+
+    ``unit`` is the SKU's unit as the catalog client names it (``count``, ``hours``, ``MiB``
+    ...) when it differs from the row's unit. ``per_unit`` is how many of those SKU units make
+    one row unit: 1,024 for a SKU priced per MiB on a row priced per GiB, 1,000 for a SKU priced
+    per mCPU-hour on a row priced per vCPU-hour.
+    """
 
     service: str
     description: str  # regular expression matched against the SKU description
     region: str | None = None
+    unit: str | None = None
+    per_unit: Amount = Decimal(1)
+    note: str | None = None  # why this SKU was chosen, for the reviewer
 
 
 class RateRecord(_Model):
@@ -81,7 +90,11 @@ class RateRecord(_Model):
     tier: Literal["standard", "priority", "flex_batch", "none"] = "none"
     endpoint: Literal["global", "regional", "none"] = "none"
     region: str | None = None
-    context_band: Literal["le_200k", "gt_200k", "none"] = "none"
+    # Models whose price changes with prompt length have a short (le_*) and a long (gt_*) row;
+    # the threshold is in context_threshold_tokens.
+    context_band: Literal[
+        "le_100k", "gt_100k", "le_200k", "gt_200k", "le_272k", "gt_272k", "none"
+    ] = "none"
     context_threshold_tokens: int | None = None
     unit: str
     unit_size: Amount = Decimal(1)

@@ -45,13 +45,28 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T28 | README and contributor docs | Docs | T22 to T27 | claude-code | done | README quick start (uv, uvx --from ., pip) checked locally; CLIENTS.md; CONTRIBUTING.md |
 | T29 | Packaging and release workflow | Release | T28 | claude-code | done | uv build OK; wheel installed in fresh venv, sources works; wheel has snapshot, YAML, changelog |
 | T30 | Fresh-clone check and build report | Release | all above | claude-code | done | fresh clone: all listed commands pass; docs/BUILD_REPORT.md written |
-| H1 | Fill and verify every curated rate | Human | T07 | ravi | todo | |
-| H2 | Paste Google's worked pricing examples into golden tests | Human | T21 | ravi | todo | |
-| H3 | Tune preset numbers in options.yaml | Human | T04 | ravi | todo | |
-| H4 | Create Billing Catalog API key and repo secret | Human | T10 | ravi | todo | |
-| H5 | Confirm licence, then make the repo public and publish to PyPI | Human | T29 | ravi | todo | |
-| H6 | Deploy to Cloud Run and Agent Engine | Human | T24, T27 | ravi | todo | |
-| H7 | Try it in Claude Code and Gemini CLI | Human | T22 | ravi | todo | |
+| T31 | Price sources rule, .env and .env.example | Local release | T30 | claude-code | done | CLAUDE.md rules 1, 3, 4, 10 updated; .env loaded by the build scripts |
+| T32 | Catalog matching with unit conversion; refresh writes rate files | Local release | T31 | claude-code | done | refresh_rates.py; offline builds keep the catalog; verify compares converted prices |
+| T33 | Fill rates from the Billing Catalog and pricing pages | Local release | T32 | claude-code | done | 119 catalog + 15 page rows; 7 null with reasons; verify: 119 same, 0 differ |
+| T34 | Golden cases from Google's worked examples | Local release | T33 | claude-code | done | 2 cases pass; pages without usable examples listed in tests/golden/README.md |
+| T35 | Preset basis | Local release | T33 | claude-code | done | values kept; TODO tune markers replaced by a documented basis |
+| T36 | Run locally: localhost server, sample client, MIT, docs | Local release | T31 | claude-code | done | make serve + examples/mcp_http_client.py checked in two processes |
+| T37 | Partner and open models billed per token (Model Garden MaaS) | Models (now) | T33 | claude-code | done | 41 models in 14 families; tiers worked out from price and version (decided 2026-12-18) |
+| T38 | Compare one workload across models | Models (now) | T37 | claude-code | done | compare_models tool, POST /compare-models, CLI compare-models |
+| T39 | Self-hosted open models: GPU/TPU serving and break-even | Models (later) | T37 | claude-code | todo | later, decided 2026-12-17 |
+| T40 | Quantization and memory sizing | Models (later) | T39 | claude-code | todo | later, with T39 |
+| T41 | Lifecycle block: evaluation, tuning, pipelines | Lifecycle (next) | T33 | claude-code | todo | |
+| T42 | Savings levers and cost per conversation | Results (next) | T38 | claude-code | todo | |
+| T43 | Plain-language assumptions in every result | Results (now) | T37 | claude-code | done | assumptions in estimate, compare and compare_models; CLI prints them |
+| T44 | More use-case templates | Use cases (now) | T37, T38 | claude-code | done | 10 templates, all on tier models; every one prices fully and runs through compare_models |
+| H1 | Review the fetched prices | Human | T33 | ravi | todo | prices filled by T33; review the rates/ diff and the 7 null rows |
+| H2 | Review the golden cases | Human | T34 | ravi | todo | check the two cases against their pages |
+| H3 | Review the preset basis | Human | T35 | ravi | todo | change numbers once real traffic is known |
+| H4 | Create Billing Catalog API key and repo secret | Human | T10 | ravi | in progress | key created in your project and working from .env; repo secret for the weekly workflow still to add |
+| H5 | Confirm licence, then make the repo public and publish to PyPI | Human | T29 | ravi | todo | licence decided: MIT (T36); going public and PyPI remain |
+| H6 | Deploy to Cloud Run and Agent Engine | Human | T24, T27 | ravi | done | dropped: the project runs locally; deploy guides kept as optional |
+| H7 | Try it locally: server in one terminal, client in another | Human | T36 | ravi | todo | make serve, then examples/mcp_http_client.py or claude mcp add --transport http |
+| H8 | Review the new model, GPU and TPU prices and the throughput sources | Human | T37, T39 | ravi | todo | |
 
 ---
 
@@ -520,27 +535,264 @@ All engine code is pure: input objects in, result objects out, no I/O except rea
 
 ---
 
+## Phase 8: Local release
+
+Decided on 2026-12-17: prices are fetched rather than typed in, the project runs locally (nothing hosted), the licence is MIT, and MCP is tried with a server in one terminal and a client in another.
+
+### T31 · Price sources rule, .env and .env.example
+
+**Goal.** Let prices come from the Billing Catalog API or the pricing page, and keep the API key in a local file.
+
+**Files.** `CLAUDE.md`, `CONTRIBUTING.md`, `.env.example`, `agent/cost_architect/.env.example`, `src/ai_cost_compass/envfile.py`.
+
+**Details.**
+- Rule 1: a price comes from the catalog (`prefer: catalog`, `verified_by: cloud-billing-catalog`) or the pricing page (that page as `source_url`, date and reader stamped); a price neither publishes stays `null` with a note saying why; a human reviews every price change.
+- `.env.example` lists `GCP_PRICING_API_KEY` with no value; `envfile.load_env_file` sets keys not already in the environment.
+
+**Done when.** `test_root_env_example_has_names_only` and `test_env_file_sets_only_missing_keys` pass; `.env` is git-ignored.
+
+### T32 · Catalog matching with unit conversion; refresh writes rate files
+
+**Goal.** Price curated rows from SKUs whose unit differs from the row's, and keep the price in the rate file.
+
+**Files.** `pricing/models.py`, `pricing/build.py`, `pricing/refresh.py`, `scripts/refresh_rates.py`, `scripts/build_snapshot.py`, `scripts/verify_rates.py`, `.github/workflows/refresh-prices.yml`, `Makefile`.
+
+**Details.**
+- `catalog_match` takes the SKU's `unit` and `per_unit` (SKU units per row unit); a zero-priced first tier becomes the row's free tier.
+- `refresh_rates.py` rewrites price, tiers, free tier, `sku_id` and stamp of rows whose SKU changed; unchanged rows keep their stamp.
+- An offline `build_snapshot.py` carries the existing catalog section over and does not reprice.
+- `make refresh` and `make serve`.
+
+**Done when.** `tests/unit/test_refresh.py` and `test_offline_build_carries_the_catalog_over` pass; the workflow YAML parses.
+
+### T33 · Fill rates from the Billing Catalog and pricing pages
+
+**Goal.** Real list prices for every curated row Google publishes.
+
+**Files.** `rates/gcp/*.yaml`, `rates/PRICE_CHANGELOG.md`, `src/ai_cost_compass/data/snapshot.json`.
+
+**Done when.** `verify_rates.py` reports 0 differences; the only gaps are rows whose notes say Google publishes no price; the example estimate has no unpriced lines.
+
+### T34 · Golden cases from Google's worked examples
+
+**Goal.** Check the engine against Google's own arithmetic where the pages have usable examples.
+
+**Files.** `tests/golden/`.
+
+**Done when.** Every case passes to the cent and `tests/golden/README.md` lists each page checked and why its examples were used or not.
+
+### T35 · Preset basis
+
+**Goal.** Replace the `# TODO tune` markers with a stated basis for the usage numbers.
+
+**Files.** `providers/gcp/options.yaml`, `providers/gcp/templates/*.yaml`, `docs/CONTRACT.md`, `tests/unit/test_options.py`.
+
+**Done when.** No `TODO` remains in the options or templates and every template estimates with no unpriced lines.
+
+### T36 · Run locally: localhost server, sample client, MIT, docs
+
+**Goal.** Make the two-terminal setup the documented way to try MCP.
+
+**Files.** `src/ai_cost_compass/http_app.py`, `Dockerfile`, `examples/mcp_http_client.py`, `README.md`, `docs/CLIENTS.md`, `agent/README.md`, `deploy/*/README.md`, `LICENSE`, `pyproject.toml`.
+
+**Details.** The HTTP server binds to `127.0.0.1` unless `HOST` is set (the image sets `0.0.0.0`); deploy guides are marked optional; licence MIT.
+
+**Done when.** With `make serve` in one process, `examples/mcp_http_client.py` in another lists the five tools and returns an estimate; the wheel metadata says MIT.
+
+## Phase 9: More models and the model lifecycle
+
+Decided on 2026-12-17: price more than Gemini. Model Garden bills models in three ways, and each needs different work:
+1. Google's own models per token (Gemini, embeddings): done.
+2. Partner and open models that Google serves per token (MaaS): same shape as Gemini, so mostly new rate rows (T37).
+3. Open-weight models you deploy yourself: billed per machine-hour whatever the token count, so the engine needs new logic (T39, T40).
+
+**This round ("now")**: T37, T38, T43 and T44. **Next**: T41 and T42. **Later**: T39 and T40 (self-hosting).
+
+**Model tiers.** Every estimate considers the latest high, medium and low model from each provider (for example Gemini Pro / Flash / Flash-Lite, Claude Opus / Sonnet / Haiku, and the largest, middle and smallest current model of each open-model family Google serves). The tier map lives in `options.yaml`; a human decides which model is "latest" when the refresh reports a new one.
+
+Rule 1 applies to every new row. Throughput figures (tokens per second per replica) and benchmark scores are not prices, but they get the same care: a source URL and date, or a value the user supplies. The engine never judges model quality: a comparison says it ranks cost only and that quality needs the user's own eval.
+
+### T37 · Partner and open models billed per token (Model Garden MaaS)
+
+**Goal.** Let the `ai_models` block price the per-token models Vertex AI serves besides Gemini: Anthropic Claude, Meta Llama, Mistral, DeepSeek, Qwen and other MaaS models on the pricing page.
+
+**Files.** `rates/gcp/partner_models.yaml` (new), `src/ai_cost_compass/pricing/catalog.py` allow-list, `src/ai_cost_compass/providers/gcp/options.yaml`, `src/ai_cost_compass/providers/gcp/blocks/ai_models.py`, `docs/COST_MODEL.md`, `src/ai_cost_compass/data/snapshot.json`, `rates/PRICE_CHANGELOG.md`, tests.
+
+**Details.**
+- Gemini too: today only the 2.5 family is priced. Add the newest Gemini models in the catalog so the Google tiers are current.
+- One row for each model × dimension (`input`, `output`, `cached_input`, `cache_write` where the model has it) × tier (`standard`, `flex_batch` where offered) × endpoint (`global` or region, as the page lists). `context_band: none` unless the model's price changes with context length.
+- Prefer `catalog_match`; use the pricing page only for models the Billing Catalog lacks. Models priced by a Marketplace subscription and not per token are listed in the notes and left out.
+- Rename the block's `gemini.*` input ids to model-generic ids (`model.*`), keeping the old ids as aliases so saved requests still resolve (rule 7).
+- A model without a cache or batch price: if the request asks for caching or batch on it, the engine prices those turns at the normal rate and adds a warning. It never borrows another model's rate.
+- Add `cache_write` (Claude bills writing to the cache) as a new dimension with a share input defaulting to 0.
+- Aliases: `claude-sonnet`, `claude-haiku`, `llama`, and so on, each pointing to a model id in the snapshot.
+- A `model_tiers` map in `options.yaml`: provider → `high` / `medium` / `low` → model id, for the latest models of each provider. A request may name a model as `<provider>:<tier>` (for example `anthropic:medium`).
+- `refresh_rates.py` lists catalog model SKUs whose model is not in any rate row, so a newer model is noticed; updating the tier map stays a human step (H8).
+
+**Done when.**
+- `make refresh` then `verify_rates.py` report 0 differences for the new rows.
+- Every provider in `model_tiers` has a priced model for each tier it offers, and `anthropic:medium` resolves.
+- `uv run ai-cost-compass estimate` succeeds with `model` set to at least one Claude, one Llama and one other MaaS model.
+- A unit test on TEST ONLY fixture rates covers a cache-write share, and a missing batch rate producing a warning rather than another model's rate.
+- `make check` passes.
+
+### T38 · Compare one workload across models
+
+**Goal.** Answer "what would this agent cost on model A, B or C?" in one call.
+
+**Files.** `request.py`, `result.py`, `engine/compare.py`, `mcp_server.py`, `http_app.py`, CLI, `schema/`, `docs/CONTRACT.md`, `examples/compare_models.json`.
+
+**Details.**
+- `CompareModelsRequest`: one estimate request plus a model list. With no list, it uses the `model_tiers` map: high, medium and low of each provider (the 6-variant limit does not apply to this default set). Build one variant per model from the existing `compare` code; do not write a second engine path.
+- Each result row: monthly low/likely/high, cost per turn and per conversation, and the change against the first model.
+- The result carries `quality_assessed: false` and a note to check quality with the user's own eval set.
+- An MCP tool `compare_models` and an HTTP route `POST /compare-models` that both use these models (rule 9).
+
+**Done when.** The example with no model list returns a ranked row for every provider and tier in `model_tiers`; the schema drift check is clean; the MCP tool list includes `compare_models`; `make check` passes.
+
+### T39 · Self-hosted open models: GPU/TPU serving and break-even
+
+**Goal.** Price an open-weight model the user deploys themselves (for example Gemma, Llama, Qwen) on a Vertex AI endpoint, on GKE, or on Cloud Run with GPUs, and show the monthly volume at which this costs less than a per-token model.
+
+**Files.** `rates/gcp/accelerators.yaml` (new), `src/ai_cost_compass/providers/gcp/blocks/self_hosted.py` (new), `options.yaml`, `request.py`, `docs/COST_MODEL.md`, tests.
+
+**Details.**
+- Rates: machine and accelerator hours for L4, A100 80GB, H100 and TPU v5e or v6e, for Vertex AI prediction nodes, Compute Engine/GKE (on-demand and spot), and Cloud Run GPU seconds. All prices from the catalog or the page.
+- Inputs:
+  - serving platform
+  - machine shape
+  - tokens per second per replica (low/likely/high; the user supplies it, or a sourced default labelled as an assumption)
+  - peak-to-average ratio
+  - minimum replicas, and whether it scales to zero
+  - hours up per month
+- Arithmetic: `replicas = max(min_replicas, ceil(peak tokens/s ÷ throughput per replica))`; monthly cost = replica-hours × hourly rate.
+- Break-even: the monthly token volume at which the self-hosted cost equals a chosen per-token model, reported as a number plus the points a client needs to draw the two cost lines.
+
+**Done when.**
+- Unit tests on TEST ONLY rates check replica count, scale-to-zero and break-even to the cent.
+- An example request for Gemma on L4 estimates with no unpriced lines.
+- `make check` passes.
+
+### T40 · Quantization and memory sizing
+
+**Goal.** Show how precision (FP16, FP8/INT8, INT4) changes the hardware a self-hosted model needs, and so its cost.
+
+**Files.** `src/ai_cost_compass/providers/gcp/blocks/self_hosted.py`, `src/ai_cost_compass/providers/gcp/options.yaml` (accelerator memory per machine shape, citing Google's machine-type pages), `docs/COST_MODEL.md`, tests.
+
+**Details.**
+- Memory needed = parameters × bytes per parameter (FP16 2, FP8/INT8 1, INT4 0.5) + KV cache (layers × KV heads × head size × 2 × bytes × context × concurrent sequences) + an overhead share. Model shape (parameter count, layers, KV heads) comes from the model card and is cited.
+- Pick the smallest listed machine shape whose accelerator memory fits; the user can pin a shape instead.
+- The result states that quantization trades some quality (more at INT4, and on reasoning or long-context tasks) and that the user must check quality with their own eval set. The engine does not score quality.
+
+**Done when.** Tests show a 70B model needing more accelerators at FP16 than at INT4, with the arithmetic in the line notes; `make check` passes.
+
+### T41 · Lifecycle block: evaluation, tuning, pipelines
+
+**Goal.** Add the monthly cost of keeping the agent good, not only of serving it.
+
+**Files.** `request.py` (`BLOCK_IDS` gains `lifecycle`), `src/ai_cost_compass/providers/gcp/blocks/lifecycle.py` (new), `options.yaml`, `rates/gcp/lifecycle.yaml` (new), `docs/COST_MODEL.md`, tests.
+
+**Details.**
+- Offline eval: cases × runs per month × (tokens of the model under test + tokens of the judge model), priced at the chosen models' rates.
+- Online eval: share of traffic sampled × turns × judge tokens.
+- Human review: hours × hourly rate the user enters. Shown as a user input, not a Google price.
+- Tuning: Gemini supervised tuning per training token × epochs, or GPU hours for open models (T39 rates), each run as often as the user says.
+- Vertex AI Pipelines per-run fee plus the compute each run uses; GCS for datasets, checkpoints and eval results; Cloud Build minutes.
+- Logging and tracing stay in `network_ops`.
+
+**Done when.**
+- Every lifecycle line is priced, or null with a reason.
+- A template "agent with weekly eval and monthly tuning" estimates with no unpriced lines.
+- `make check` passes.
+
+### T42 · Savings levers and cost per conversation
+
+**Goal.** Make the result say what to change and how much it saves.
+
+**Files.** `result.py`, `engine/estimate.py`, `engine/drivers.py`, `docs/CONTRACT.md`, `schema/`.
+
+**Details.**
+- Per-unit figures: cost per turn, per conversation and per active user.
+- Levers, each re-run through the engine (never estimated by hand):
+  - more context caching
+  - batch for work that is not interactive
+  - routing a share of turns to a cheaper model
+  - a cheaper or quantized self-hosted shape
+  - committed-use discounts where the catalog prices them
+  - scale-to-zero
+- Each lever reports the monthly saving (low/likely/high) and any trade-off in words.
+
+**Done when.**
+- The example estimate lists at least three levers, each with a saving the engine computed.
+- Golden tests still pass.
+- `make check` passes.
+
+### T43 · Plain-language assumptions in every result
+
+**Goal.** Let a reader see what the estimate rests on without reading the request JSON: for example "assumed 3,000 input tokens per turn (preset: medium prompt), 30% of input served from cache, 2,000 conversations a day".
+
+**Files.** `result.py`, `engine/estimate.py`, `docs/CONTRACT.md`, `schema/`, CLI output, tests.
+
+**Details.**
+- `EstimateResult.assumptions`: a list of `{item, label, value (low/likely/high), unit, source, sentence}`, where `source` is `template`, `preset`, `user` or `derived` (the same values as `CostLine.quantity_source`) and `sentence` is generated from the item's description and value, never written by a model.
+- One entry for each input that changed a priced line. Inputs left at a zero default that price nothing are left out.
+- The workload (conversations, turns, days, region), the model for each role and the tier come first; then the inputs block by block.
+- `compare` and `compare_models` give the shared assumptions once and, for each variant, only the ones that differ.
+- The CLI prints the assumptions under the totals; the MCP tools and HTTP routes return them in the result.
+
+**Done when.**
+- The example estimate lists its assumptions, and every assumption's value matches the quantity on the lines that use it.
+- The schema drift check is clean.
+- `make check` passes.
+
+### T44 · More use-case templates
+
+**Goal.** Cover the common agent use cases, so a user can start from one that is close to theirs.
+
+**Files.** `src/ai_cost_compass/providers/gcp/templates/*.yaml`, `options.yaml` (template list), `docs/CONTRACT.md`, `tests/unit/test_options.py`, `agent/` (so the ADK agent can pick the new templates).
+
+**Details.**
+- New templates:
+  - `document_qa`: Q&A over a knowledge base with RAG
+  - `coding_assistant`: long prompts and heavy context caching
+  - `text_to_sql`: an analyst agent that queries BigQuery
+  - `voice_agent`: speech in and out, if Google prices the speech models per minute or per token; otherwise left out, with the reason in the docs
+  - `content_generation`: long answers, mostly batch
+- Each template has a description and a header comment giving the basis for its numbers, like the T35 presets.
+- Each template's default model is named as a tier (`google:medium` and so on, from T37), so it stays current when the tier map changes.
+- The ADK agent's instructions list every template with a one-line description, so it can map a plain-English use case to the nearest template.
+
+**Done when.**
+- Every template, old and new, estimates with no unpriced lines.
+- Every template runs through `compare_models` without error.
+- `make check` passes.
+
+---
+
 ## Human steps
 
 These are for Ravi (or whoever he assigns). The code editor must not do them.
 
-### H1 · Fill and verify every curated rate
-For each row in `rates/gcp/*.yaml`: open its `source_url`, copy the list price, set `price_usd`, `verified_on`, `verified_by`. Run `uv run python scripts/build_snapshot.py --offline` (strict) until it passes, then `uv run python scripts/verify_rates.py`. Commit the new `snapshot.json`. Re-check rates on release day; Gemini prices change on fixed dates.
+### H1 · Review the fetched prices
+T33 filled 134 of 141 rows. Read the diff of `rates/gcp/*.yaml` (each catalog row names its SKU; each page row names its page), and decide on the 7 null rows: Gemini 2.5 batch cached input (Google publishes no price) and text-embedding-005 (priced per character). Calls worth a second look are listed in `docs/BUILD_REPORT.md`. After that, `make refresh` keeps catalog rows current; page rows need a re-check when Google changes those pages.
 
-### H2 · Paste Google's worked pricing examples into golden tests
-Copy each worked example from Google's Gemini and Agent Platform pricing pages into `tests/golden/cases/` with its source link and date, and remove the `TODO_` prefix. Every case must match to the cent.
+### H2 · Review the golden cases
+Check the two cases in `tests/golden/cases/` against the pages they quote. Add a case whenever a Google page gains a worked example the engine can express.
 
-### H3 · Tune preset numbers in `options.yaml`
-Replace each `# TODO tune` value with a number you are comfortable defending (tokens per turn, seconds per turn, corpus sizing, egress per answer).
+### H3 · Review the preset basis
+Read the "Basis for the presets" header in `providers/gcp/options.yaml` and change any number your real traffic contradicts.
 
 ### H4 · Create the Billing Catalog API key and repository secret
-Create an API key restricted to the Cloud Billing API in your own project and add it as the `GCP_PRICING_API_KEY` repository secret. Then run the refresh workflow once by hand.
+Done locally: the key is in `.env`. For the weekly `Refresh prices` workflow, also add it as the `GCP_PRICING_API_KEY` repository secret and run the workflow once by hand.
 
-### H5 · Confirm the licence, then go public
-Confirm Apache-2.0 (or change `LICENSE` and `pyproject.toml`). Making the repository public, setting up PyPI trusted publishing and tagging `v0.1.0` are your steps.
+### H5 · Go public
+The licence is MIT. Making the repository public, setting up PyPI trusted publishing and tagging `v0.1.0` are your steps.
 
-### H6 · Deploy to Cloud Run and Agent Engine
-Run `deploy/cloud_run/deploy.sh`, then `deploy/agent_engine/deploy.py` with the Cloud Run URL. Both cost money while they run; the READMEs explain how to remove them.
+### H6 · Deploy (dropped)
+Not needed: the project runs locally. `deploy/cloud_run/` and `deploy/agent_engine/` stay as optional guides for anyone hosting their own copy.
 
-### H7 · Try it in Claude Code and Gemini CLI
-Add the MCP server to both clients using `docs/CLIENTS.md`, ask for the example workload in plain English, and check both return the same numbers as `ai-cost-compass estimate examples/support_chatbot.json`.
+### H7 · Try it locally
+Terminal 1: `make serve`. Terminal 2: `uv run python examples/mcp_http_client.py`, or `claude mcp add --transport http ai-cost-compass http://127.0.0.1:8080/mcp` and ask Claude Code for the example workload in plain English. Both should match `uv run ai-cost-compass estimate examples/support_chatbot.json`.
+
+### H8 · Review the new model and hardware prices
+Read the diff of `rates/gcp/partner_models.yaml` and `rates/gcp/accelerators.yaml`, and check each throughput or model-shape figure against the source it cites.

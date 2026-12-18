@@ -1,0 +1,5080 @@
+# Curated rates: partner and open models that Vertex AI serves per token (Model Garden MaaS).
+#
+# Rows with prefer: catalog are priced by scripts/refresh_rates.py from the Billing Catalog
+# SKU in catalog_match. Models the catalog lacks (Claude Haiku 5.5, GPT 6, Grok, Muse,
+# Mistral) are read from the partner-models pricing page and stamped. Only the global
+# endpoint is priced. Models billed by a Marketplace subscription rather than per token,
+# and OCR or embedding models, are left out. Never invent a price.
+
+rates:
+- id: gcp.model.claude-fable-5-2.input.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '8'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C6B0-BF54-667F (Claude Fable 5 2 — Input Tokens — global — Context
+    Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Input Tokens — global — Context Window Size from 0 to 200000
+      Tokens\s*$
+    region: global
+    unit: count
+  sku_id: C6B0-BF54-667F
+- id: gcp.model.claude-fable-5-2.cached_input.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 0C54-7334-550B (Claude Fable 5 2 — Input Cache Read Tokens —
+    global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Input Cache Read Tokens — global — Context Window Size from
+      0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 0C54-7334-550B
+- id: gcp.model.claude-fable-5-2.cache_write.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3219-5DBB-4A7D (Claude Fable 5 2 — Input Cache Write Tokens (TTL
+    300 seconds) — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Input Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more
+  sku_id: 3219-5DBB-4A7D
+- id: gcp.model.claude-fable-5-2.output.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '40'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3690-4BD5-9AA7 (Claude Fable 5 2 — Output Tokens — global — Context
+    Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Output Tokens — global — Context Window Size from 0 to 200000
+      Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 3690-4BD5-9AA7
+- id: gcp.model.claude-fable-5-2.input.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '8'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D5AE-3743-5DEF (Claude Fable 5 2 — Input Tokens — global — Context
+    Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Input Tokens — global — Context Window Size from 200001 to
+      1000000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: D5AE-3743-5DEF
+- id: gcp.model.claude-fable-5-2.cached_input.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 13F3-753B-0E4E (Claude Fable 5 2 — Input Cache Read Tokens —
+    global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Input Cache Read Tokens — global — Context Window Size from
+      200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 13F3-753B-0E4E
+- id: gcp.model.claude-fable-5-2.cache_write.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 95D5-FF7F-4ACC (Claude Fable 5 2 — Input Cache Write Tokens (TTL
+    300 seconds) — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Input Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more
+  sku_id: 95D5-FF7F-4ACC
+- id: gcp.model.claude-fable-5-2.output.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '40'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 04A3-4DA0-992E (Claude Fable 5 2 — Output Tokens — global — Context
+    Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Output Tokens — global — Context Window Size from 200001 to
+      1000000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 04A3-4DA0-992E
+- id: gcp.model.claude-fable-5-2.input.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4BF7-036F-7CC8 (Claude Fable 5 2 — Offline Batch Input Tokens
+    — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Offline Batch Input Tokens — global — Context Window Size
+      from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 4BF7-036F-7CC8
+- id: gcp.model.claude-fable-5-2.cached_input.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C747-2B64-2D93 (Claude Fable 5 2 — Batch Cache Read Tokens —
+    global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Batch Cache Read Tokens — global — Context Window Size from
+      0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: C747-2B64-2D93
+- id: gcp.model.claude-fable-5-2.cache_write.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: cache_write
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 6AB3-0877-6B32 (Claude Fable 5 2 — Batch Cache Write Tokens (TTL
+    300 seconds) — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Batch Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more; Batch is the offline
+      batch API
+  sku_id: 6AB3-0877-6B32
+- id: gcp.model.claude-fable-5-2.output.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 83AC-E539-7C27 (Claude Fable 5 2 — Offline Batch Output Tokens
+    — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Offline Batch Output Tokens — global — Context Window Size
+      from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 83AC-E539-7C27
+- id: gcp.model.claude-fable-5-2.input.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 9467-54F1-3814 (Claude Fable 5 2 — Offline Batch Input Tokens
+    — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Offline Batch Input Tokens — global — Context Window Size
+      from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 9467-54F1-3814
+- id: gcp.model.claude-fable-5-2.cached_input.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3CF9-4385-9AA2 (Claude Fable 5 2 — Batch Cache Read Tokens —
+    global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Batch Cache Read Tokens — global — Context Window Size from
+      200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 3CF9-4385-9AA2
+- id: gcp.model.claude-fable-5-2.cache_write.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: cache_write
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3EB5-7E84-2005 (Claude Fable 5 2 — Batch Cache Write Tokens (TTL
+    300 seconds) — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Batch Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more; Batch is the offline
+      batch API
+  sku_id: 3EB5-7E84-2005
+- id: gcp.model.claude-fable-5-2.output.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Fable 5.2
+  model: claude-fable-5-2
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 49E2-906F-D07E (Claude Fable 5 2 — Offline Batch Output Tokens
+    — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Fable 5 2 — Offline Batch Output Tokens — global — Context Window Size
+      from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 49E2-906F-D07E
+- id: gcp.model.claude-opus-5-5.input.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4689-5241-F0FD (Claude Opus 5 5 — Input Tokens — global — Context
+    Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Input Tokens — global — Context Window Size from 0 to 200000
+      Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 4689-5241-F0FD
+- id: gcp.model.claude-opus-5-5.cached_input.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 6380-3613-B4B6 (Claude Opus 5 5 — Input Cache Read Tokens — global
+    — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Input Cache Read Tokens — global — Context Window Size from
+      0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 6380-3613-B4B6
+- id: gcp.model.claude-opus-5-5.cache_write.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2F56-04E5-B4C9 (Claude Opus 5 5 — Input Cache Write Tokens (TTL
+    300 seconds) — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Input Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more
+  sku_id: 2F56-04E5-B4C9
+- id: gcp.model.claude-opus-5-5.output.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2288-A3C9-A151 (Claude Opus 5 5 — Output Tokens — global — Context
+    Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Output Tokens — global — Context Window Size from 0 to 200000
+      Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 2288-A3C9-A151
+- id: gcp.model.claude-opus-5-5.input.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 47A2-FD43-7E3F (Claude Opus 5 5 — Input Tokens — global — Context
+    Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Input Tokens — global — Context Window Size from 200001 to
+      1000000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 47A2-FD43-7E3F
+- id: gcp.model.claude-opus-5-5.cached_input.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 0464-FB1C-BB3C (Claude Opus 5 5 — Input Cache Read Tokens — global
+    — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Input Cache Read Tokens — global — Context Window Size from
+      200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 0464-FB1C-BB3C
+- id: gcp.model.claude-opus-5-5.cache_write.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 67D1-0401-A84B (Claude Opus 5 5 — Input Cache Write Tokens (TTL
+    300 seconds) — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Input Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more
+  sku_id: 67D1-0401-A84B
+- id: gcp.model.claude-opus-5-5.output.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU CD0C-40BD-378E (Claude Opus 5 5 — Output Tokens — global — Context
+    Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Output Tokens — global — Context Window Size from 200001 to
+      1000000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: CD0C-40BD-378E
+- id: gcp.model.claude-opus-5-5.input.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU ABED-2B9B-CFEF (Claude Opus 5 5 — Offline Batch Input Tokens
+    — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Offline Batch Input Tokens — global — Context Window Size from
+      0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: ABED-2B9B-CFEF
+- id: gcp.model.claude-opus-5-5.cached_input.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 9B72-739D-C11B (Claude Opus 5 5 — Batch Cache Read Tokens — global
+    — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Batch Cache Read Tokens — global — Context Window Size from
+      0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 9B72-739D-C11B
+- id: gcp.model.claude-opus-5-5.cache_write.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: cache_write
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C11B-460E-67CD (Claude Opus 5 5 — Batch Cache Write Tokens (TTL
+    300 seconds) — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Batch Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more; Batch is the offline
+      batch API
+  sku_id: C11B-460E-67CD
+- id: gcp.model.claude-opus-5-5.output.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B05D-8F7C-7D52 (Claude Opus 5 5 — Offline Batch Output Tokens
+    — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Offline Batch Output Tokens — global — Context Window Size
+      from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: B05D-8F7C-7D52
+- id: gcp.model.claude-opus-5-5.input.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 864F-122D-644C (Claude Opus 5 5 — Offline Batch Input Tokens
+    — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Offline Batch Input Tokens — global — Context Window Size from
+      200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 864F-122D-644C
+- id: gcp.model.claude-opus-5-5.cached_input.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 80CC-9732-B63E (Claude Opus 5 5 — Batch Cache Read Tokens — global
+    — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Batch Cache Read Tokens — global — Context Window Size from
+      200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 80CC-9732-B63E
+- id: gcp.model.claude-opus-5-5.cache_write.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: cache_write
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E8B4-41B8-F371 (Claude Opus 5 5 — Batch Cache Write Tokens (TTL
+    300 seconds) — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Batch Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more; Batch is the offline
+      batch API
+  sku_id: E8B4-41B8-F371
+- id: gcp.model.claude-opus-5-5.output.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Opus 5.5
+  model: claude-opus-5-5
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU EF9F-A59D-495F (Claude Opus 5 5 — Offline Batch Output Tokens
+    — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Opus 5 5 — Offline Batch Output Tokens — global — Context Window Size
+      from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: EF9F-A59D-495F
+- id: gcp.model.claude-sonnet-5-5.input.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 6712-0BCD-E7FB (Claude Sonnet 5 5 — Input Tokens — global — Context
+    Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Input Tokens — global — Context Window Size from 0 to 200000
+      Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 6712-0BCD-E7FB
+- id: gcp.model.claude-sonnet-5-5.cached_input.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 24CA-67C2-4CCD (Claude Sonnet 5 5 — Input Cache Read Tokens —
+    global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Input Cache Read Tokens — global — Context Window Size from
+      0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 24CA-67C2-4CCD
+- id: gcp.model.claude-sonnet-5-5.cache_write.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 934D-58AD-F15F (Claude Sonnet 5 5 — Input Cache Write Tokens
+    (TTL 300 seconds) — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Input Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more
+  sku_id: 934D-58AD-F15F
+- id: gcp.model.claude-sonnet-5-5.output.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FBD8-39ED-71E0 (Claude Sonnet 5 5 — Output Tokens — global —
+    Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Output Tokens — global — Context Window Size from 0 to 200000
+      Tokens\s*$
+    region: global
+    unit: count
+  sku_id: FBD8-39ED-71E0
+- id: gcp.model.claude-sonnet-5-5.input.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D1BB-380D-5DD8 (Claude Sonnet 5 5 — Input Tokens — global — Context
+    Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Input Tokens — global — Context Window Size from 200001 to
+      1000000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: D1BB-380D-5DD8
+- id: gcp.model.claude-sonnet-5-5.cached_input.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 90B1-B749-51CA (Claude Sonnet 5 5 — Input Cache Read Tokens —
+    global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Input Cache Read Tokens — global — Context Window Size from
+      200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 90B1-B749-51CA
+- id: gcp.model.claude-sonnet-5-5.cache_write.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU BD0D-25C3-58CF (Claude Sonnet 5 5 — Input Cache Write Tokens
+    (TTL 300 seconds) — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Input Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more
+  sku_id: BD0D-25C3-58CF
+- id: gcp.model.claude-sonnet-5-5.output.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU A8FE-6C6F-4400 (Claude Sonnet 5 5 — Output Tokens — global —
+    Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Output Tokens — global — Context Window Size from 200001
+      to 1000000 Tokens\s*$
+    region: global
+    unit: count
+  sku_id: A8FE-6C6F-4400
+- id: gcp.model.claude-sonnet-5-5.input.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 127A-5FBE-2961 (Claude Sonnet 5 5 — Offline Batch Input Tokens
+    — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Offline Batch Input Tokens — global — Context Window Size
+      from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 127A-5FBE-2961
+- id: gcp.model.claude-sonnet-5-5.cached_input.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.05'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 12D1-2046-DDC3 (Claude Sonnet 5 5 — Batch Cache Read Tokens —
+    global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Batch Cache Read Tokens — global — Context Window Size from
+      0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 12D1-2046-DDC3
+- id: gcp.model.claude-sonnet-5-5.cache_write.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: cache_write
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 779D-A507-78D7 (Claude Sonnet 5 5 — Batch Cache Write Tokens
+    (TTL 300 seconds) — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Batch Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more; Batch is the offline
+      batch API
+  sku_id: 779D-A507-78D7
+- id: gcp.model.claude-sonnet-5-5.output.flex_batch.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D2A0-540D-89AB (Claude Sonnet 5 5 — Offline Batch Output Tokens
+    — global — Context Window Size from 0 to 200000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Offline Batch Output Tokens — global — Context Window Size
+      from 0 to 200000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: D2A0-540D-89AB
+- id: gcp.model.claude-sonnet-5-5.input.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8437-C118-B1AB (Claude Sonnet 5 5 — Offline Batch Input Tokens
+    — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Offline Batch Input Tokens — global — Context Window Size
+      from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 8437-C118-B1AB
+- id: gcp.model.claude-sonnet-5-5.cached_input.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.05'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FE7E-56AA-201D (Claude Sonnet 5 5 — Batch Cache Read Tokens —
+    global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Batch Cache Read Tokens — global — Context Window Size from
+      200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: FE7E-56AA-201D
+- id: gcp.model.claude-sonnet-5-5.cache_write.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: cache_write
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 9B91-697A-6A11 (Claude Sonnet 5 5 — Batch Cache Write Tokens
+    (TTL 300 seconds) — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Batch Cache Write Tokens \(TTL 300 seconds\) — global — Context
+      Window Size from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: 5-minute cache (TTL 300 seconds), the default; 1-hour writes cost more; Batch is the offline
+      batch API
+  sku_id: 9B91-697A-6A11
+- id: gcp.model.claude-sonnet-5-5.output.flex_batch.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Claude Sonnet 5.5
+  model: claude-sonnet-5-5
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 7A93-9271-7D26 (Claude Sonnet 5 5 — Offline Batch Output Tokens
+    — global — Context Window Size from 200001 to 1000000 Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Claude Sonnet 5 5 — Offline Batch Output Tokens — global — Context Window Size
+      from 200001 to 1000000 Tokens\s*$
+    region: global
+    unit: count
+    note: Batch is the offline batch API
+  sku_id: 7A93-9271-7D26
+- id: gcp.model.claude-haiku-5-5.input.standard.global.le_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 Input $0.10 per 1M tokens
+    (=< 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.input.standard.global.gt_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.50'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 Input $0.50 per 1M tokens
+    (> 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.output.standard.global.le_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.50'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 Output $0.50 per 1M tokens
+    (=< 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.output.standard.global.gt_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.50'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 Output $2.50 per 1M tokens
+    (> 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.cache_write.standard.global.le_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.125'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 5m Cache Write $0.125
+    per 1M tokens (=< 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.cache_write.standard.global.gt_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.625'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 5m Cache Write $0.625
+    per 1M tokens (> 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.cached_input.standard.global.le_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.01'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 Cache Hit $0.01 per 1M
+    tokens (=< 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.cached_input.standard.global.gt_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.05'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 Cache Hit $0.05 per 1M
+    tokens (> 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.input.flex_batch.global.le_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.05'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 Batch Input $0.05 per
+    1M tokens (=< 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.output.flex_batch.global.le_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 Batch Output $0.25 per
+    1M tokens (=< 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.cache_write.flex_batch.global.le_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: cache_write
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.0625'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 5m Batch Cache Write
+    $0.0625 per 1M tokens (=< 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.claude-haiku-5-5.cached_input.flex_batch.global.le_100k
+  provider: gcp
+  family: model_tokens
+  product: Claude Haiku 5.5
+  model: claude-haiku-5-5
+  dimension: cached_input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: le_100k
+  context_threshold_tokens: 100000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.005'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Anthropic''s Claude models'', Global: Claude Haiku 5.5 Batch Cache Hit $0.005
+    per 1M tokens (=< 100K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.3-astra.input.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.3 Astra
+  model: gpt-6.3-astra
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '8.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.3 Astra Input $8.00 per 1M tokens (<= 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.3-astra.input.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.3 Astra
+  model: gpt-6.3-astra
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '16.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.3 Astra Input $16.00 per 1M tokens (> 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.3-astra.cached_input.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.3 Astra
+  model: gpt-6.3-astra
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.40'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.3 Astra Cache hit / cached input $0.40 per
+    1M tokens (<= 272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.3-astra.cached_input.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.3 Astra
+  model: gpt-6.3-astra
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.80'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.3 Astra Cache hit / cached input $0.80 per
+    1M tokens (> 272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.3-astra.cache_write.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.3 Astra
+  model: gpt-6.3-astra
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.3 Astra Cache write $10.00 per 1M tokens (<=
+    272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.3-astra.cache_write.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.3 Astra
+  model: gpt-6.3-astra
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '20.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.3 Astra Cache write $20.00 per 1M tokens (>
+    272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.3-astra.output.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.3 Astra
+  model: gpt-6.3-astra
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '40.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.3 Astra Output $40.00 per 1M tokens (<= 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.3-astra.output.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.3 Astra
+  model: gpt-6.3-astra
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '60.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.3 Astra Output $60.00 per 1M tokens (> 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.2-sol.input.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.2 Sol
+  model: gpt-6.2-sol
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.2 Sol Input $2.00 per 1M tokens (<= 272K input
+    tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.2-sol.input.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.2 Sol
+  model: gpt-6.2-sol
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.2 Sol Input $4.00 per 1M tokens (> 272K input
+    tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.2-sol.cached_input.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.2 Sol
+  model: gpt-6.2-sol
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.2 Sol Cache hit / cached input $0.10 per 1M
+    tokens (<= 272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.2-sol.cached_input.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.2 Sol
+  model: gpt-6.2-sol
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.2 Sol Cache hit / cached input $0.20 per 1M
+    tokens (> 272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.2-sol.cache_write.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.2 Sol
+  model: gpt-6.2-sol
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.50'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.2 Sol Cache write $2.50 per 1M tokens (<=
+    272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.2-sol.cache_write.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.2 Sol
+  model: gpt-6.2-sol
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.2 Sol Cache write $5.00 per 1M tokens (> 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.2-sol.output.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.2 Sol
+  model: gpt-6.2-sol
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '10.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.2 Sol Output $10.00 per 1M tokens (<= 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.2-sol.output.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.2 Sol
+  model: gpt-6.2-sol
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '15.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.2 Sol Output $15.00 per 1M tokens (> 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.1-terra.input.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.1 Terra
+  model: gpt-6.1-terra
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.1 Terra Input $1.00 per 1M tokens (<= 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.1-terra.input.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.1 Terra
+  model: gpt-6.1-terra
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.1 Terra Input $2.00 per 1M tokens (> 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.1-terra.cached_input.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.1 Terra
+  model: gpt-6.1-terra
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.05'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.1 Terra Cache hit / cached input $0.05 per
+    1M tokens (<= 272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.1-terra.cached_input.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.1 Terra
+  model: gpt-6.1-terra
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.1 Terra Cache hit / cached input $0.10 per
+    1M tokens (> 272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.1-terra.cache_write.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.1 Terra
+  model: gpt-6.1-terra
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.1 Terra Cache write $1.25 per 1M tokens (<=
+    272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.1-terra.cache_write.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.1 Terra
+  model: gpt-6.1-terra
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.50'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.1 Terra Cache write $2.50 per 1M tokens (>
+    272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.1-terra.output.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.1 Terra
+  model: gpt-6.1-terra
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.1 Terra Output $5.00 per 1M tokens (<= 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.1-terra.output.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.1 Terra
+  model: gpt-6.1-terra
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '7.50'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.1 Terra Output $7.50 per 1M tokens (> 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.0-luna.input.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.0 Luna
+  model: gpt-6.0-luna
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.0 Luna Input $0.10 per 1M tokens (<= 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.0-luna.input.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.0 Luna
+  model: gpt-6.0-luna
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.0 Luna Input $0.20 per 1M tokens (> 272K input
+    tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.0-luna.cached_input.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.0 Luna
+  model: gpt-6.0-luna
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.01'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.0 Luna Cache hit / cached input $0.01 per
+    1M tokens (<= 272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.0-luna.cached_input.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.0 Luna
+  model: gpt-6.0-luna
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.02'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.0 Luna Cache hit / cached input $0.02 per
+    1M tokens (> 272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.0-luna.cache_write.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.0 Luna
+  model: gpt-6.0-luna
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.125'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.0 Luna Cache write $0.125 per 1M tokens (<=
+    272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.0-luna.cache_write.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.0 Luna
+  model: gpt-6.0-luna
+  dimension: cache_write
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.0 Luna Cache write $0.25 per 1M tokens (>
+    272K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.0-luna.output.standard.global.le_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.0 Luna
+  model: gpt-6.0-luna
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.50'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.0 Luna Output $0.50 per 1M tokens (<= 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.gpt-6.0-luna.output.standard.global.gt_272k
+  provider: gcp
+  family: model_tokens
+  product: GPT 6.0 Luna
+  model: gpt-6.0-luna
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_272k
+  context_threshold_tokens: 272000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.75'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''OpenAI''s models'', Global: GPT 6.0 Luna Output $0.75 per 1M tokens (> 272K
+    input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.grok-4.7.input.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Grok 4.7
+  model: grok-4.7
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''xAI''s Grok models'', Global: Grok 4.7 Input $2.00 per 1M tokens (<= 200K input
+    tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.grok-4.7.input.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Grok 4.7
+  model: grok-4.7
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''xAI''s Grok models'', Global: Grok 4.7 Input $4.00 per 1M tokens (> 200K input
+    tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.grok-4.7.output.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Grok 4.7
+  model: grok-4.7
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '6.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''xAI''s Grok models'', Global: Grok 4.7 Output $6.00 per 1M tokens (<= 200K input
+    tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.grok-4.7.output.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Grok 4.7
+  model: grok-4.7
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '12.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''xAI''s Grok models'', Global: Grok 4.7 Output $12.00 per 1M tokens (> 200K input
+    tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.grok-4.7.cached_input.standard.global.le_200k
+  provider: gcp
+  family: model_tokens
+  product: Grok 4.7
+  model: grok-4.7
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: le_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.50'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''xAI''s Grok models'', Global: Grok 4.7 Cache hit / cached input $0.50 per 1M
+    tokens (<= 200K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.grok-4.7.cached_input.standard.global.gt_200k
+  provider: gcp
+  family: model_tokens
+  product: Grok 4.7
+  model: grok-4.7
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: gt_200k
+  context_threshold_tokens: 200000
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''xAI''s Grok models'', Global: Grok 4.7 Cache hit / cached input $1.00 per 1M
+    tokens (> 200K input tokens). Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.grok-4.1-fast-reasoning.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Grok 4.1 Fast Reasoning
+  model: grok-4.1-fast-reasoning
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''xAI''s Grok models'', Global: Grok 4.1 Fast Reasoning Input $0.20 per 1M tokens.
+    Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.grok-4.1-fast-reasoning.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Grok 4.1 Fast Reasoning
+  model: grok-4.1-fast-reasoning
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.50'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''xAI''s Grok models'', Global: Grok 4.1 Fast Reasoning Output $0.50 per 1M tokens.
+    Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.grok-4.1-fast-reasoning.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Grok 4.1 Fast Reasoning
+  model: grok-4.1-fast-reasoning
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.05'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''xAI''s Grok models'', Global: Grok 4.1 Fast Reasoning Cache hit / cached input
+    $0.05 per 1M tokens. Not in the Billing Catalog'
+  origin: curated
+- id: gcp.model.muse-wonder-1.0.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Muse Wonder 1.0
+  model: muse-wonder-1.0
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Meta''s models'', Global: Muse Wonder 1.0 Input $4.00 per 1M tokens. Not in
+    the Billing Catalog; the page lists the same price above and below 200K input tokens'
+  origin: curated
+- id: gcp.model.muse-wonder-1.0.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Muse Wonder 1.0
+  model: muse-wonder-1.0
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '20.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Meta''s models'', Global: Muse Wonder 1.0 Output $20.00 per 1M tokens. Not in
+    the Billing Catalog; the page lists the same price above and below 200K input tokens'
+  origin: curated
+- id: gcp.model.muse-wonder-1.0.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Muse Wonder 1.0
+  model: muse-wonder-1.0
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.20'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Meta''s models'', Global: Muse Wonder 1.0 Cache hit / cached input $0.20 per
+    1M tokens. Not in the Billing Catalog; the page lists the same price above and below 200K input tokens'
+  origin: curated
+- id: gcp.model.muse-spark-1.3.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Muse Spark 1.3
+  model: muse-spark-1.3
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Meta''s models'', Global: Muse Spark 1.3 Input $1.25 per 1M tokens. Not in the
+    Billing Catalog; the page lists the same price above and below 200K input tokens'
+  origin: curated
+- id: gcp.model.muse-spark-1.3.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Muse Spark 1.3
+  model: muse-spark-1.3
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Meta''s models'', Global: Muse Spark 1.3 Output $4.25 per 1M tokens. Not in
+    the Billing Catalog; the page lists the same price above and below 200K input tokens'
+  origin: curated
+- id: gcp.model.muse-spark-1.3.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Muse Spark 1.3
+  model: muse-spark-1.3
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.15'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Meta''s models'', Global: Muse Spark 1.3 Cache hit / cached input $0.15 per
+    1M tokens. Not in the Billing Catalog; the page lists the same price above and below 200K input tokens'
+  origin: curated
+- id: gcp.model.muse-ember-1.1.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Muse Ember 1.1
+  model: muse-ember-1.1
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.07'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Meta''s models'', Global: Muse Ember 1.1 Input $0.07 per 1M tokens. Not in the
+    Billing Catalog; the page''s introductory $0 price ended December 15, the standard price applies'
+  origin: curated
+- id: gcp.model.muse-ember-1.1.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Muse Ember 1.1
+  model: muse-ember-1.1
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.35'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Meta''s models'', Global: Muse Ember 1.1 Output $0.35 per 1M tokens. Not in
+    the Billing Catalog; the page''s introductory $0 price ended December 15, the standard price applies'
+  origin: curated
+- id: gcp.model.muse-ember-1.1.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Muse Ember 1.1
+  model: muse-ember-1.1
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.002'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Meta''s models'', Global: Muse Ember 1.1 Cache hit / cached input $0.002 per
+    1M tokens. Not in the Billing Catalog; the page''s introductory $0 price ended December 15, the standard
+    price applies'
+  origin: curated
+- id: gcp.model.mistral-medium-3.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Mistral Medium 3
+  model: mistral-medium-3
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.40'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Mistral AI''s models'', Global: Mistral Medium 3 Input $0.40 per 1M tokens.
+    Not in the Billing Catalog; the page lists one price and no endpoint, recorded under global'
+  origin: curated
+- id: gcp.model.mistral-medium-3.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Mistral Medium 3
+  model: mistral-medium-3
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.00'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Mistral AI''s models'', Global: Mistral Medium 3 Output $2.00 per 1M tokens.
+    Not in the Billing Catalog; the page lists one price and no endpoint, recorded under global'
+  origin: curated
+- id: gcp.model.mistral-small-3.1.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Mistral Small 3.1 (25.03)
+  model: mistral-small-3.1
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.10'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Mistral AI''s models'', Global: Mistral Small 3.1 (25.03) Input $0.10 per 1M
+    tokens. Not in the Billing Catalog; the page lists one price and no endpoint, recorded under global'
+  origin: curated
+- id: gcp.model.mistral-small-3.1.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Mistral Small 3.1 (25.03)
+  model: mistral-small-3.1
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.30'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Mistral AI''s models'', Global: Mistral Small 3.1 (25.03) Output $0.30 per 1M
+    tokens. Not in the Billing Catalog; the page lists one price and no endpoint, recorded under global'
+  origin: curated
+- id: gcp.model.codestral-2.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Codestral 2
+  model: codestral-2
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.30'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Mistral AI''s models'', Global: Codestral 2 Input $0.30 per 1M tokens. Not in
+    the Billing Catalog; the page lists one price and no endpoint, recorded under global'
+  origin: curated
+- id: gcp.model.codestral-2.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Codestral 2
+  model: codestral-2
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.90'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Mistral AI''s models'', Global: Codestral 2 Output $0.90 per 1M tokens. Not
+    in the Billing Catalog; the page lists one price and no endpoint, recorded under global'
+  origin: curated
+- id: gcp.model.llama-4-maverick.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 4 Maverick
+  model: llama-4-maverick
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.35'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU AD03-50E7-3706 (Cloud Vertex AI Model Garden Model as a Service
+    Llama 4 Maverick Input Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama 4 Maverick Input Tokens\s*$
+    region: global
+    unit: count
+  sku_id: AD03-50E7-3706
+- id: gcp.model.llama-4-maverick.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 4 Maverick
+  model: llama-4-maverick
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.15'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 7516-25FC-9009 (Llama 4 Maverick Output Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Llama 4 Maverick Output Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 7516-25FC-9009
+- id: gcp.model.llama-4-maverick.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 4 Maverick
+  model: llama-4-maverick
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.175'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 84BA-9E13-C1F1 (Cloud Vertex AI Model Garden Model as a Service
+    Llama 4 Maverick Batch Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama 4 Maverick Batch Input
+      Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: 84BA-9E13-C1F1
+- id: gcp.model.llama-4-maverick.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 4 Maverick
+  model: llama-4-maverick
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.575'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FFB5-1FA3-42DF (Cloud Vertex AI Model Garden Model as a Service
+    Llama 4 Maverick Batch Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama 4 Maverick Batch Output
+      Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: FFB5-1FA3-42DF
+- id: gcp.model.llama-4-scout.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 4 Scout
+  model: llama-4-scout
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3243-D407-B462 (Cloud Vertex AI Model Garden Model as a Service
+    Llama 4 Scout Input Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama 4 Scout Input Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 3243-D407-B462
+- id: gcp.model.llama-4-scout.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 4 Scout
+  model: llama-4-scout
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.7'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FAF9-F39A-C679 (Cloud Vertex AI Model Garden Model as a Service
+    Llama 4 Scout Output Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama 4 Scout Output Tokens\s*$
+    region: global
+    unit: count
+  sku_id: FAF9-F39A-C679
+- id: gcp.model.llama-4-scout.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 4 Scout
+  model: llama-4-scout
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.125'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B5BA-1C0E-2377 (Cloud Vertex AI Model Garden Model as a Service
+    Llama 4 Scout Batch Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama 4 Scout Batch Input Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: B5BA-1C0E-2377
+- id: gcp.model.llama-4-scout.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 4 Scout
+  model: llama-4-scout
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.35'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B50E-2A94-207B (Cloud Vertex AI Model Garden Model as a Service
+    Llama 4 Scout Batch Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama 4 Scout Batch Output Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: B50E-2A94-207B
+- id: gcp.model.llama-3.3-70b.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 3.3 70B
+  model: llama-3.3-70b
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.72'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F6BA-1AB1-626D (Cloud Vertex AI Model Garden Model as a Service
+    Llama3.3 70B Input Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama3\.3 70B Input Tokens\s*$
+    region: global
+    unit: count
+    note: The catalog names the batch SKUs 'Llama 3.3 70B Maverick'; the page lists the same prices
+  sku_id: F6BA-1AB1-626D
+- id: gcp.model.llama-3.3-70b.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 3.3 70B
+  model: llama-3.3-70b
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.72'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E201-C379-E084 (Cloud Vertex AI Model Garden Model as a Service
+    Llama3.3 70B Output Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama3\.3 70B Output Tokens\s*$
+    region: global
+    unit: count
+    note: The catalog names the batch SKUs 'Llama 3.3 70B Maverick'; the page lists the same prices
+  sku_id: E201-C379-E084
+- id: gcp.model.llama-3.3-70b.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 3.3 70B
+  model: llama-3.3-70b
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.36'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1A8B-71DC-A894 (Cloud Vertex AI Model Garden Model as a Service
+    Llama 3.3 70B Maverick Batch Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama 3\.3 70B Maverick Batch
+      Input Token\s*$
+    region: global
+    unit: count
+    note: The catalog names the batch SKUs 'Llama 3.3 70B Maverick'; the page lists the same prices; Batch
+      is the batch prediction API
+  sku_id: 1A8B-71DC-A894
+- id: gcp.model.llama-3.3-70b.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Llama 3.3 70B
+  model: llama-3.3-70b
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.36'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU CD35-260E-818D (Cloud Vertex AI Model Garden Model as a Service
+    Llama 3.3 70B Maverick Batch Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Llama 3\.3 70B Maverick Batch
+      Output Token\s*$
+    region: global
+    unit: count
+    note: The catalog names the batch SKUs 'Llama 3.3 70B Maverick'; the page lists the same prices; Batch
+      is the batch prediction API
+  sku_id: CD35-260E-818D
+- id: gcp.model.gpt-oss-120b.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: OpenAI gpt-oss-120b
+  model: gpt-oss-120b
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.09'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8DFC-88DE-E809 (Cloud Vertex AI Model Garden Model as a Service
+    OpenAI gpt-oss-120b Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service OpenAI gpt\-oss\-120b Input Token\s*$
+    region: global
+    unit: count
+  sku_id: 8DFC-88DE-E809
+- id: gcp.model.gpt-oss-120b.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: OpenAI gpt-oss-120b
+  model: gpt-oss-120b
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.36'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D74B-8F9A-24C9 (Cloud Vertex AI Model Garden Model as a Service
+    OpenAI gpt-oss-120b Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service OpenAI gpt\-oss\-120b Output
+      Token\s*$
+    region: global
+    unit: count
+  sku_id: D74B-8F9A-24C9
+- id: gcp.model.gpt-oss-120b.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: OpenAI gpt-oss-120b
+  model: gpt-oss-120b
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.045'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 154E-04F2-788E (Cloud Vertex AI Model Garden Model as a Service
+    OpenAI gpt-oss-120b Batch Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service OpenAI gpt\-oss\-120b Batch Input
+      Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: 154E-04F2-788E
+- id: gcp.model.gpt-oss-120b.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: OpenAI gpt-oss-120b
+  model: gpt-oss-120b
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.18'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU F1CB-B384-B3FD (Cloud Vertex AI Model Garden Model as a Service
+    OpenAI gpt-oss-120b Batch Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service OpenAI gpt\-oss\-120b Batch Output
+      Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: F1CB-B384-B3FD
+- id: gcp.model.gpt-oss-20b.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: OpenAI gpt-oss-20b
+  model: gpt-oss-20b
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.07'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FA93-0B68-D30D (Cloud Vertex AI Model Garden Model as a Service
+    OpenAI gpt-oss-20b Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service OpenAI gpt\-oss\-20b Input Token\s*$
+    region: global
+    unit: count
+  sku_id: FA93-0B68-D30D
+- id: gcp.model.gpt-oss-20b.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: OpenAI gpt-oss-20b
+  model: gpt-oss-20b
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.25'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B167-9B3F-4AB9 (Cloud Vertex AI Model Garden Model as a Service
+    OpenAI gpt-oss-20b Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service OpenAI gpt\-oss\-20b Output Token\s*$
+    region: global
+    unit: count
+  sku_id: B167-9B3F-4AB9
+- id: gcp.model.gpt-oss-20b.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: OpenAI gpt-oss-20b
+  model: gpt-oss-20b
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.007'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 3EA8-731E-48A5 (Cloud Vertex AI Model Garden Model as a Service
+    gpt-oss-20b Cached Text Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service gpt\-oss\-20b Cached Text Input
+      Token\s*$
+    region: global
+    unit: count
+  sku_id: 3EA8-731E-48A5
+- id: gcp.model.gpt-oss-20b.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: OpenAI gpt-oss-20b
+  model: gpt-oss-20b
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.035'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1A42-C777-43EF (Cloud Vertex AI Model Garden Model as a Service
+    OpenAI gpt-oss-20b Batch Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service OpenAI gpt\-oss\-20b Batch Input
+      Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: 1A42-C777-43EF
+- id: gcp.model.gpt-oss-20b.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: OpenAI gpt-oss-20b
+  model: gpt-oss-20b
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.125'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 0FD2-C5A1-7FF2 (Cloud Vertex AI Model Garden Model as a Service
+    OpenAI gpt-oss-20b Batch Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service OpenAI gpt\-oss\-20b Batch Output
+      Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: 0FD2-C5A1-7FF2
+- id: gcp.model.deepseek-v4.1-flash.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-V4.1-Flash
+  model: deepseek-v4.1-flash
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.3'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B38B-182F-01D0 (Cloud Vertex AI Model Garden Model as a Service
+    DeepSeek V4.1-Flash Input Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service DeepSeek V4\.1\-Flash Input Tokens\s*$
+    region: global
+    unit: count
+  sku_id: B38B-182F-01D0
+- id: gcp.model.deepseek-v4.1-flash.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-V4.1-Flash
+  model: deepseek-v4.1-flash
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E6F9-CAC0-1DA9 (Cloud Vertex AI Model Garden Model as a Service
+    DeepSeek V4.1-Flash Output Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service DeepSeek V4\.1\-Flash Output
+      Tokens\s*$
+    region: global
+    unit: count
+  sku_id: E6F9-CAC0-1DA9
+- id: gcp.model.deepseek-v4.1-flash.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-V4.1-Flash
+  model: deepseek-v4.1-flash
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.03'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU D2BA-12C7-3CDC (Cloud Vertex AI Model Garden Model as a Service
+    DeepSeek V4.1-Flash Cached Text Input Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service DeepSeek V4\.1\-Flash Cached
+      Text Input Tokens\s*$
+    region: global
+    unit: count
+  sku_id: D2BA-12C7-3CDC
+- id: gcp.model.deepseek-v3.2.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-V3.2
+  model: deepseek-v3.2
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.56'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU B46E-2D76-785B (Cloud Vertex AI Model Garden Model as a Service
+    Deepseek V3.2 Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Deepseek V3\.2 Input Token\s*$
+    region: global
+    unit: count
+  sku_id: B46E-2D76-785B
+- id: gcp.model.deepseek-v3.2.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-V3.2
+  model: deepseek-v3.2
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.68'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 2140-8998-5160 (Cloud Vertex AI Model Garden Model as a Service
+    Deepseek V3.2 Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Deepseek V3\.2 Output Token\s*$
+    region: global
+    unit: count
+  sku_id: 2140-8998-5160
+- id: gcp.model.deepseek-v3.2.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-V3.2
+  model: deepseek-v3.2
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.056'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU FAB4-E21C-4647 (Cloud Vertex AI Model Garden Model as a Service
+    DeepSeek-V3.2 Cached Text Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service DeepSeek\-V3\.2 Cached Text Input
+      Token\s*$
+    region: global
+    unit: count
+  sku_id: FAB4-E21C-4647
+- id: gcp.model.deepseek-r1-0528.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-R1 (0528)
+  model: deepseek-r1-0528
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.35'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 7EDC-EBFF-5C50 (Cloud Vertex AI Model Garden Model as a Service
+    Deepseek R1 0528 Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Deepseek R1 0528 Input Token\s*$
+    region: global
+    unit: count
+  sku_id: 7EDC-EBFF-5C50
+- id: gcp.model.deepseek-r1-0528.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-R1 (0528)
+  model: deepseek-r1-0528
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '5.4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU C7EC-D5C7-B3DF (Cloud Vertex AI Model Garden Model as a Service
+    Deepseek R1 0528 Output Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Deepseek R1 0528 Output Tokens\s*$
+    region: global
+    unit: count
+  sku_id: C7EC-D5C7-B3DF
+- id: gcp.model.deepseek-r1-0528.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-R1 (0528)
+  model: deepseek-r1-0528
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.675'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 0DBF-E749-8F1E (Cloud Vertex AI Model Garden Model as a Service
+    Deepseek R1 0528 Batch Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Deepseek R1 0528 Batch Input
+      Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: 0DBF-E749-8F1E
+- id: gcp.model.deepseek-r1-0528.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-R1 (0528)
+  model: deepseek-r1-0528
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.7'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 75FE-63F9-2C0B (Cloud Vertex AI Model Garden Model as a Service
+    Deepseek R1 0528 Batch Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Deepseek R1 0528 Batch Output
+      Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: 75FE-63F9-2C0B
+- id: gcp.model.qwen3-coder-480b.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-Coder-480B-A35B-Instruct
+  model: qwen3-coder-480b
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.22'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 8D77-44F9-D6C5 (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3 coder-480b-a35b-instruct Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3 coder\-480b\-a35b\-instruct
+      Input Token\s*$
+    region: global
+    unit: count
+  sku_id: 8D77-44F9-D6C5
+- id: gcp.model.qwen3-coder-480b.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-Coder-480B-A35B-Instruct
+  model: qwen3-coder-480b
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.8'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 5693-492E-CBC1 (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3 coder-480b-a35b-instruct Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3 coder\-480b\-a35b\-instruct
+      Output Token\s*$
+    region: global
+    unit: count
+  sku_id: 5693-492E-CBC1
+- id: gcp.model.qwen3-coder-480b.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-Coder-480B-A35B-Instruct
+  model: qwen3-coder-480b
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.022'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 7725-AB92-C87C (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3-coder-480b-a35b-instruct Cached Text Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3\-coder\-480b\-a35b\-instruct
+      Cached Text Input Token\s*$
+    region: global
+    unit: count
+  sku_id: 7725-AB92-C87C
+- id: gcp.model.qwen3-coder-480b.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-Coder-480B-A35B-Instruct
+  model: qwen3-coder-480b
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.11'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1EC8-1A96-2225 (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3-coder-480b-a35b-instruct Batch Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3\-coder\-480b\-a35b\-instruct
+      Batch Input Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: 1EC8-1A96-2225
+- id: gcp.model.qwen3-coder-480b.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-Coder-480B-A35B-Instruct
+  model: qwen3-coder-480b
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.9'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E287-4511-6A87 (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3-coder-480b-a35b-instruct Batch Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3\-coder\-480b\-a35b\-instruct
+      Batch Output Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: E287-4511-6A87
+- id: gcp.model.qwen3-235b-instruct.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-235B-A22B-Instruct-2507
+  model: qwen3-235b-instruct
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.22'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 80D2-1B6C-FB8A (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3 235b-a22b-instruct-2507 Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3 235b\-a22b\-instruct\-2507
+      Input Token\s*$
+    region: global
+    unit: count
+  sku_id: 80D2-1B6C-FB8A
+- id: gcp.model.qwen3-235b-instruct.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-235B-A22B-Instruct-2507
+  model: qwen3-235b-instruct
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.88'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU DD77-5F89-F0BE (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3 235b-a22b-instruct-2507 Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3 235b\-a22b\-instruct\-2507
+      Output Token\s*$
+    region: global
+    unit: count
+  sku_id: DD77-5F89-F0BE
+- id: gcp.model.qwen3-235b-instruct.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-235B-A22B-Instruct-2507
+  model: qwen3-235b-instruct
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.11'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU AD8B-4A47-5D11 (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3 235b-a22b-instruct-2507 Batch Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3 235b\-a22b\-instruct\-2507
+      Batch Input Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: AD8B-4A47-5D11
+- id: gcp.model.qwen3-235b-instruct.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-235B-A22B-Instruct-2507
+  model: qwen3-235b-instruct
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.44'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU BDBF-723E-94BB (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3 235b-a22b-instruct-2507 Batch Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3 235b\-a22b\-instruct\-2507
+      Batch Output Token\s*$
+    region: global
+    unit: count
+    note: Batch is the batch prediction API
+  sku_id: BDBF-723E-94BB
+- id: gcp.model.qwen3-next-80b-instruct.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-Next-80B-Instruct
+  model: qwen3-next-80b-instruct
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.15'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU AC77-CBA1-C179 (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3-Next-80b-A3B-Instruct Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3\-Next\-80b\-A3B\-Instruct
+      Input Token\s*$
+    region: global
+    unit: count
+  sku_id: AC77-CBA1-C179
+- id: gcp.model.qwen3-next-80b-instruct.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Qwen3-Next-80B-Instruct
+  model: qwen3-next-80b-instruct
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 232E-8761-E20E (Cloud Vertex AI Model Garden Model as a Service
+    Qwen3-Next-80b-A3B-Instruct Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Qwen3\-Next\-80b\-A3B\-Instruct
+      Output Token\s*$
+    region: global
+    unit: count
+  sku_id: 232E-8761-E20E
+- id: gcp.model.glm-5.2.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: GLM-5.2
+  model: glm-5.2
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4E72-8304-B93B (Cloud Vertex AI Model Garden Model as a Service
+    GLM-5.2 Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service GLM\-5\.2 Input Token\s*$
+    region: global
+    unit: count
+  sku_id: 4E72-8304-B93B
+- id: gcp.model.glm-5.2.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: GLM-5.2
+  model: glm-5.2
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '4.4'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU E92A-653A-B643 (Cloud Vertex AI Model Garden Model as a Service
+    GLM-5.2 Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service GLM\-5\.2 Output Token\s*$
+    region: global
+    unit: count
+  sku_id: E92A-653A-B643
+- id: gcp.model.glm-5.2.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: GLM-5.2
+  model: glm-5.2
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.14'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 9B03-96DB-AD2E (Cloud Vertex AI Model Garden Model as a Service
+    GLM-5.2 Cached Text Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service GLM\-5\.2 Cached Text Input Token\s*$
+    region: global
+    unit: count
+  sku_id: 9B03-96DB-AD2E
+- id: gcp.model.glm-5.3-flash.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: GLM-5.3-Flash
+  model: glm-5.3-flash
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.15'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 95AD-A1DD-0EF9 (Cloud Vertex AI Model Garden Model as a Service
+    GLM 5.3 Flash Input Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service GLM 5\.3 Flash Input Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 95AD-A1DD-0EF9
+- id: gcp.model.glm-5.3-flash.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: GLM-5.3-Flash
+  model: glm-5.3-flash
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 1742-4ADB-43E6 (Cloud Vertex AI Model Garden Model as a Service
+    GLM 5.3 Flash Output Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service GLM 5\.3 Flash Output Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 1742-4ADB-43E6
+- id: gcp.model.glm-5.3-flash.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: GLM-5.3-Flash
+  model: glm-5.3-flash
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.03'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 6C78-C86D-0453 (Cloud Vertex AI Model Garden Model as a Service
+    GLM 5.3 Flash Cached Text Input Tokens)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service GLM 5\.3 Flash Cached Text Input
+      Tokens\s*$
+    region: global
+    unit: count
+  sku_id: 6C78-C86D-0453
+- id: gcp.model.kimi-k2-thinking.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Kimi-K2-Thinking
+  model: kimi-k2-thinking
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.6'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 812A-C9EA-8C48 (Cloud Vertex AI Model Garden Model as a Service
+    Kimi K2 Thinking Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Kimi K2 Thinking Input Token\s*$
+    region: global
+    unit: count
+  sku_id: 812A-C9EA-8C48
+- id: gcp.model.kimi-k2-thinking.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Kimi-K2-Thinking
+  model: kimi-k2-thinking
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '2.5'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 4E09-8F74-F573 (Cloud Vertex AI Model Garden Model as a Service
+    Kimi K2 Thinking Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Kimi K2 Thinking Output Token\s*$
+    region: global
+    unit: count
+  sku_id: 4E09-8F74-F573
+- id: gcp.model.kimi-k2-thinking.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Kimi-K2-Thinking
+  model: kimi-k2-thinking
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.06'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU BE59-D133-4A18 (Cloud Vertex AI Model Garden Model as a Service
+    Kimi-K2-Thinking Cached Text Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Kimi\-K2\-Thinking Cached Text
+      Input Token\s*$
+    region: global
+    unit: count
+  sku_id: BE59-D133-4A18
+- id: gcp.model.minimax-m2.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: MiniMax-M2
+  model: minimax-m2
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.3'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 9669-9440-F76F (Cloud Vertex AI Model Garden Model as a Service
+    MiniMax M2 Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service MiniMax M2 Input Token\s*$
+    region: global
+    unit: count
+  sku_id: 9669-9440-F76F
+- id: gcp.model.minimax-m2.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: MiniMax-M2
+  model: minimax-m2
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '1.2'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 315F-B2D9-B568 (Cloud Vertex AI Model Garden Model as a Service
+    MiniMax M2 Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service MiniMax M2 Output Token\s*$
+    region: global
+    unit: count
+  sku_id: 315F-B2D9-B568
+- id: gcp.model.minimax-m2.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: MiniMax-M2
+  model: minimax-m2
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.03'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 7B0D-0D7B-E2E4 (Cloud Vertex AI Model Garden Model as a Service
+    MiniMax-M2 Cached Text Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service MiniMax\-M2 Cached Text Input
+      Token\s*$
+    region: global
+    unit: count
+  sku_id: 7B0D-0D7B-E2E4
+- id: gcp.model.gemma-4-26b.input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemma 4 26B
+  model: gemma-4-26b
+  dimension: input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.15'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 00D4-D165-4935 (Cloud Vertex AI Model Garden Model as a Service
+    Gemma-4 Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Gemma\-4 Input Token\s*$
+    region: global
+    unit: count
+    note: The catalog SKU says Gemma-4; the page lists it as Gemma 4 26B
+  sku_id: 00D4-D165-4935
+- id: gcp.model.gemma-4-26b.output.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemma 4 26B
+  model: gemma-4-26b
+  dimension: output
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.6'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 0CF6-3EA3-AC4F (Cloud Vertex AI Model Garden Model as a Service
+    Gemma-4 Output Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Gemma\-4 Output Token\s*$
+    region: global
+    unit: count
+    note: The catalog SKU says Gemma-4; the page lists it as Gemma 4 26B
+  sku_id: 0CF6-3EA3-AC4F
+- id: gcp.model.gemma-4-26b.cached_input.standard.global.none
+  provider: gcp
+  family: model_tokens
+  product: Gemma 4 26B
+  model: gemma-4-26b
+  dimension: cached_input
+  tier: standard
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.015'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: 2026-12-18
+  verified_by: cloud-billing-catalog
+  notes: Priced from Billing Catalog SKU 99F7-4405-194C (Cloud Vertex AI Model Garden Model as a Service
+    Gemma-4 Cached Input Token)
+  origin: curated
+  prefer: catalog
+  catalog_match:
+    service: Vertex AI
+    description: (?i)^\s*Cloud Vertex AI Model Garden Model as a Service Gemma\-4 Cached Input Token\s*$
+    region: global
+    unit: count
+    note: The catalog SKU says Gemma-4; the page lists it as Gemma 4 26B
+  sku_id: 99F7-4405-194C
+- id: gcp.model.deepseek-v3.2.input.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-V3.2
+  model: deepseek-v3.2
+  dimension: input
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.28'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Deepseek''s models'': DeepSeek-V3.2 Batch Input $0.28 per 1M tokens. The Billing
+    Catalog has no batch SKU for this model'
+  origin: curated
+- id: gcp.model.deepseek-v3.2.output.flex_batch.global.none
+  provider: gcp
+  family: model_tokens
+  product: DeepSeek-V3.2
+  model: deepseek-v3.2
+  dimension: output
+  tier: flex_batch
+  endpoint: global
+  region: null
+  context_band: none
+  context_threshold_tokens: null
+  unit: tokens
+  unit_size: 1000000
+  price_usd: '0.84'
+  tiers: null
+  free_tier: null
+  effective_from: null
+  effective_to: null
+  source_url: https://cloud.google.com/model-garden/partner-models/pricing
+  verified_on: '2026-12-18'
+  verified_by: claude-code (pricing page)
+  notes: 'Pricing page, ''Deepseek''s models'': DeepSeek-V3.2 Batch Output $0.84 per 1M tokens. The Billing
+    Catalog has no batch SKU for this model'
+  origin: curated

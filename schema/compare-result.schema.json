@@ -1,5 +1,93 @@
 {
   "$defs": {
+    "Assumption": {
+      "additionalProperties": false,
+      "description": "One thing the estimate rests on, with a sentence a reader can check. ``value`` holds a\nquantity's low, likely and high; ``text`` holds a chosen name (a model, a region).",
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "preset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preset"
+        },
+        "sentence": {
+          "title": "Sentence",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "template",
+            "preset",
+            "user",
+            "derived"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunValues"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "item",
+        "block",
+        "label",
+        "source",
+        "sentence"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
     "ChangedLine": {
       "additionalProperties": false,
       "properties": {
@@ -64,9 +152,44 @@
       "title": "Range",
       "type": "object"
     },
+    "RunValues": {
+      "additionalProperties": false,
+      "description": "A quantity per run. Not necessarily ordered: a line's quantity can be largest in the low\nrun (for example cached tokens when cache share has cost direction ``down``).",
+      "properties": {
+        "high": {
+          "minimum": 0,
+          "title": "High",
+          "type": "number"
+        },
+        "likely": {
+          "minimum": 0,
+          "title": "Likely",
+          "type": "number"
+        },
+        "low": {
+          "minimum": 0,
+          "title": "Low",
+          "type": "number"
+        }
+      },
+      "required": [
+        "low",
+        "likely",
+        "high"
+      ],
+      "title": "RunValues",
+      "type": "object"
+    },
     "VariantResult": {
       "additionalProperties": false,
       "properties": {
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
         "changed_lines": {
           "items": {
             "$ref": "#/$defs/ChangedLine"
@@ -115,6 +238,13 @@
       "format": "date",
       "title": "As Of",
       "type": "string"
+    },
+    "assumptions": {
+      "items": {
+        "$ref": "#/$defs/Assumption"
+      },
+      "title": "Assumptions",
+      "type": "array"
     },
     "base": {
       "$ref": "#/$defs/VariantResult"

@@ -1,9 +1,11 @@
 """One ASGI app: stateless MCP streamable HTTP at ``/mcp`` plus plain JSON routes.
 
-Routes (docs/CONTRACT.md section 5): ``POST /estimate``, ``POST /compare``, ``GET /options``,
+Routes (docs/CONTRACT.md section 5): ``POST /estimate``, ``POST /compare``,
+``POST /compare-models``, ``GET /options``,
 ``GET /catalog?q=&limit=``, ``GET /healthz`` and ``/mcp``. No route keeps state between
 requests; the only module-level state is the read-only snapshot cache in ``pricing.store``.
-``ai-cost-compass-http`` serves it with uvicorn on ``0.0.0.0:$PORT`` (default 8080).
+``ai-cost-compass-http`` serves it with uvicorn on ``$HOST:$PORT`` (default 127.0.0.1:8080, this
+machine only; the container image sets ``HOST=0.0.0.0``).
 """
 
 from __future__ import annotations
@@ -18,15 +20,17 @@ from starlette.responses import JSONResponse, Response
 
 from ai_cost_compass.engine.catalog_search import search
 from ai_cost_compass.engine.compare import compare
+from ai_cost_compass.engine.compare_models import compare_models
 from ai_cost_compass.engine.estimate import estimate
 from ai_cost_compass.engine.listing import list_options
 from ai_cost_compass.engine.price import PricingError
 from ai_cost_compass.pricing.store import RateNotFound, load_snapshot
 from ai_cost_compass.providers import UnknownProvider
-from ai_cost_compass.request import CompareRequest, EstimateRequest
+from ai_cost_compass.request import CompareModelsRequest, CompareRequest, EstimateRequest
 from ai_cost_compass.resolve import ResolveError
 from ai_cost_compass.server import build_server
 
+DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8080
 MAX_CATALOG_LIMIT = 100
 USER_ERRORS = (ResolveError, RateNotFound, PricingError, UnknownProvider)
@@ -84,6 +88,20 @@ async def compare_route(request: Request) -> Response:
     return JSONResponse(result.model_dump(mode="json"))
 
 
+async def compare_models_route(request: Request) -> Response:
+    try:
+        body = await _json_body(request)
+        parsed = CompareModelsRequest.model_validate(body)
+        result = compare_models(parsed.request, parsed.models)
+    except _BadBody as exc:
+        return _error(400, str(exc))
+    except ValidationError as exc:
+        return _error(422, "invalid compare-models request", _validation_details(exc))
+    except USER_ERRORS as exc:
+        return _error(422, str(exc))
+    return JSONResponse(result.model_dump(mode="json"))
+
+
 async def options_route(request: Request) -> Response:
     return JSONResponse(list_options())
 
@@ -111,6 +129,9 @@ def create_app() -> Starlette:
     server = build_server()
     server.custom_route("/estimate", methods=["POST"], name="estimate")(estimate_route)
     server.custom_route("/compare", methods=["POST"], name="compare")(compare_route)
+    server.custom_route("/compare-models", methods=["POST"], name="compare_models")(
+        compare_models_route
+    )
     server.custom_route("/options", methods=["GET"], name="options")(options_route)
     server.custom_route("/catalog", methods=["GET"], name="catalog")(catalog_route)
     server.custom_route("/healthz", methods=["GET"], name="healthz")(healthz_route)
@@ -127,8 +148,9 @@ def create_app() -> Starlette:
 def main() -> None:
     import uvicorn
 
+    host = os.environ.get("HOST", DEFAULT_HOST)
     port = int(os.environ.get("PORT", DEFAULT_PORT))
-    uvicorn.run(create_app(), host="0.0.0.0", port=port, log_level="info")
+    uvicorn.run(create_app(), host=host, port=port, log_level="info")
 
 
 if __name__ == "__main__":

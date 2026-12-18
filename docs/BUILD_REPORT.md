@@ -1,4 +1,59 @@
-# Build report: first release (T01 to T30)
+# Build report
+
+Newest build first. The first build's report (T01 to T30) follows the local release section unchanged, so parts of it describe the state before T31.
+
+## Local release (T31 to T36)
+
+- **Date:** 2026-12-17
+- **Branch:** `build/local-first`, from `build/first-release`
+- **Built by:** Claude Code, after these decisions by Ravi: fetch prices instead of typing them, run locally with nothing hosted, MIT licence, and try MCP with a server in one terminal and a client in another.
+
+### Summary
+
+- **Prices.** 134 of the 141 curated rates are filled: 119 from the Cloud Billing Catalog API (each row names its SKU), 15 from Google's pricing pages (each row names its page). Seven stay `null` because Google publishes no price for them: batch-mode cached input for the three Gemini 2.5 models, and text-embedding-005, which is priced per character. `verify_rates.py`: 119 compared, 0 differ.
+- **Refresh.** `make refresh` (or the weekly workflow) fetches the catalog and rewrites only the rows Google repriced; the diff of `rates/gcp/*.yaml` is the review. Estimating never calls the network.
+- **Results.** The example request now estimates at $369 / $1,192 / $2,924 a month (low, likely, high) with no unpriced lines; every template prices fully.
+- **Checks.** `make check` passes: lint, format, 309 tests, no skips, no schema drift. The sample client was run against `make serve` in a separate process.
+- **Golden tests.** Two cases from Google's pages (GKE cluster credit, Agent Search storage). The Gemini and Agent Engine pages have no worked example the engine can reproduce; `tests/golden/README.md` lists every page checked.
+- **Presets.** Values kept; the `TODO tune` markers are replaced by a documented basis at the top of `options.yaml`.
+
+### Judgement calls to review (H1)
+
+Each is written in the row's `notes` or `catalog_match.note` too.
+
+| Rows | Call | Why |
+|---|---|---|
+| Gemini 2.5 `us-central1` rows | Priced from the global SKUs | The pricing page lists no regional price or surcharge for Gemini 2.5 (it does for Gemini 3 and later), and the catalog has global SKUs only. |
+| Gemini 2.5 Flash Priority input, <=200K | Priced from the long-context SKU | The catalog has only the long-context Priority SKU; the page lists $0.54 for both bands. |
+| Gemini 2.5 Flash-Lite, >200K rows | Same SKU as <=200K | Flash-Lite has one price at any context length. |
+| Gemini 2.5 batch cached input (6 rows) | Left `null` | Neither the page nor the catalog has a price. A batch request with caching shows as unpriced. |
+| text-embedding-005 | Left `null` | Priced per 1,000 characters ($0.000025); the engine counts tokens. The default, gemini-embedding-001, is priced. |
+| Grounding with Google Search | $35 per 1,000; 45,000 free a month | The page gives 1,500 free a day for Flash and Flash-Lite (10,000 for Pro). The engine only has monthly allowances, so 1,500 x 30 was used; Pro users get more free. |
+| Agent Engine | $0.085 per vCPU-hour, $0.009 per GiB-hour, no free tier | Google's unified Agent Platform pricing (Sessions and Memory Bank billing from 2026-09-01). The page lists no free tier, so the free quantity is 0. Session events and Memory Bank operations are priced per 1M writes and 3M reads (one vCPU-hour each). |
+| Vector Search | Node-hours from the e2-standard-16 SKU; query $0; storage row = $3.00 per GiB build | Vector Search bills serving nodes and index builds, not queries or storage. The storage row carries the build price on the index size, which means one full rebuild a month. The newer storage-optimized tier ($2.30 per capacity-unit-hour) is not modelled. |
+| RAG Engine | $0 for queries and storage | RAG Engine has no charge of its own; a RAG-managed database is billed as a Spanner instance, which is not in the estimate. Add Cloud Spanner under `extras` to include it. |
+| Agent Search queries | Standard edition, $1.50 per 1,000, 10,000 free a month | Enterprise is $4.00 per 1,000, and Advanced Generative Answers another $4.00. |
+| BigQuery storage (4 rows) | 10 GiB free on each | Each catalog SKU carries its own 10 GiB free tier, so a workload using several storage types gets the allowance more than once. |
+| Load balancer | Forwarding rule from the "Minimum" SKU ($0.025 an hour, covers the first five rules); data processed from the outbound SKU | Inbound processing is a separate SKU at the same price. |
+| Cloud NAT gateway | $0.0014 an hour | The catalog bills gateway uptime per VM-hour, up to 32 VMs per gateway. |
+| Interconnect | $0.01 per Gbps-hour from the 10 Gbps attachment; egress at the US local rate ($0.02 per GiB) | Larger attachments are the same price per Gbps. |
+| Model Armor | Project-level Security Command Center Premium SKU (2M tokens free, then $0.10 per 1M) | Organization-level and subscription SKUs differ. |
+| GKE cluster fee | One row with the 744-hour credit | The credit covers zonal and Autopilot clusters, not regional ones. |
+| Internet and inter-region egress | Catalog tiers, including 1 GiB free a month | The catalog's first tier is free. |
+| Looker Studio Pro | $9 per user per project per month | Google now calls it Data Studio Pro. |
+
+### Models
+
+Rates exist only for Gemini 2.5 Flash, Flash-Lite and Pro, and the dropdown aliases point at them. The catalog and the pricing page already list Gemini 3.x and 4 (Gemini 3 and later have separate global and regional prices, and some Gemini 3.x Flash prices are introductory until 2026-12-31). Adding them is a product decision; it would need new rows with `catalog_match` patterns, plus effective dates for the introductory prices.
+
+### What could not be checked here
+
+- The weekly `Refresh prices` workflow on GitHub: it needs the repository secret (H4).
+- The agent with a real model, and MCP inside Claude Code: no model credentials or interactive client in this session (H7).
+
+---
+
+# First release (T01 to T30)
 
 - **Date:** 2026-12-17
 - **Branch:** `build/first-release`

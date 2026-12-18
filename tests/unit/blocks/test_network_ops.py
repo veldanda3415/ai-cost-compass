@@ -81,21 +81,21 @@ def test_defaults_add_derived_overhead_and_warning(run) -> None:
     assert not {"network.lb.forwarding_rules", "network.egress.internet_gb"} & {
         line.item for line in r.lines
     }
-    [warning] = pending_warnings(r.resolved)
+    [warning] = pending_warnings(r.resolved, r.store)
     assert warning.code == "estimated_network_overhead"
 
 
 def test_advanced_item_removes_overhead(run) -> None:
     r = run("network_ops", net({"item": "network.dns.zones", "quantity": 1}))
     assert all(line.quantity_source != "derived" for line in r.lines)
-    assert pending_warnings(r.resolved) == []
+    assert pending_warnings(r.resolved, r.store) == []
 
 
 def test_non_default_dropdown_removes_overhead(run) -> None:
     r = run("network_ops", net(egress="medium"))
     assert all(line.quantity_source != "derived" for line in r.lines)
     assert f"{N}.egress.internet" in r.rate_ids()
-    assert pending_warnings(r.resolved) == []
+    assert pending_warnings(r.resolved, r.store) == []
 
 
 def test_logging_below_free_allowance_costs_zero(run) -> None:
@@ -123,8 +123,8 @@ def test_model_armor_screens_prompt_and_answer_tokens(run) -> None:
     body = net(*QUIET_OPS, {"item": "ops.model_armor_share_of_prompts", "quantity": 1})
     body["blocks"]["ai_models"] = {
         "advanced": [
-            {"item": "gemini.input_tokens_per_turn", "quantity": 5000},
-            {"item": "gemini.output_tokens_per_turn", "quantity": 1000},
+            {"item": "model.input_tokens_per_turn", "quantity": 5000},
+            {"item": "model.output_tokens_per_turn", "quantity": 1000},
         ]
     }
     r = run("network_ops", body)

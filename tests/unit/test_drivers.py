@@ -4,7 +4,7 @@ import pytest
 
 from ai_cost_compass.engine.drivers import UNPRICED_NOTE
 from ai_cost_compass.engine.estimate import estimate
-from ai_cost_compass.pricing.store import load_snapshot
+from ai_cost_compass.pricing.store import RateStore, load_snapshot
 from ai_cost_compass.request import EstimateRequest
 
 FIXTURE = Path(__file__).parents[1] / "fixtures" / "test_snapshot.json"
@@ -25,18 +25,18 @@ def request(blocks: dict) -> EstimateRequest:
 def with_input_spread(pin_all) -> dict:
     blocks = pin_all({})
     for item in blocks["ai_models"]["advanced"]:
-        if item["item"] == "gemini.input_tokens_per_turn":
+        if item["item"] == "model.input_tokens_per_turn":
             item["quantity"] = {"low": 1000, "likely": 3000, "high": 9000}
     return blocks
 
 
 def test_only_spread_is_reported_first(store, pin_all) -> None:
     result = estimate(request(with_input_spread(pin_all)), store=store)
-    assert result.drivers[0].item == "gemini.input_tokens_per_turn"
+    assert result.drivers[0].item == "model.input_tokens_per_turn"
     assert result.drivers[0].block == "ai_models"
     assert result.drivers[0].monthly_swing > 0
     # Input tokens also feed Model Armor only when it is on; here it is the only spread.
-    assert [d.item for d in result.drivers] == ["gemini.input_tokens_per_turn"]
+    assert [d.item for d in result.drivers] == ["model.input_tokens_per_turn"]
     swing = result.summary.monthly.high - result.summary.monthly.low
     assert result.drivers[0].monthly_swing == swing
 
@@ -63,8 +63,17 @@ def test_top_three_and_deterministic(store) -> None:
 
 
 def test_unpriced_drivers_are_reported_with_note() -> None:
+    bundled = load_snapshot().snapshot
+    unpriced = bundled.model_copy(
+        update={
+            "rates": [
+                r.model_copy(update={"price_usd": None, "tiers": None}) for r in bundled.rates
+            ],
+            "catalog": [],
+        }
+    )
     example = (Path(__file__).parents[2] / "examples" / "support_chatbot.json").read_text()
-    result = estimate(EstimateRequest.model_validate_json(example))  # bundled, unpriced
+    result = estimate(EstimateRequest.model_validate_json(example), store=RateStore(unpriced))
     assert result.drivers
     assert all(d.monthly_swing is None and d.note == UNPRICED_NOTE for d in result.drivers)
     assert result.biggest_line is None
@@ -73,13 +82,13 @@ def test_unpriced_drivers_are_reported_with_note() -> None:
 def test_wide_range_names_top_driver(store, pin_all) -> None:
     blocks = pin_all({})
     for item in blocks["ai_models"]["advanced"]:
-        if item["item"] == "gemini.input_tokens_per_turn":
+        if item["item"] == "model.input_tokens_per_turn":
             item["quantity"] = {"low": 1000, "likely": 3000, "high": 2_000_000}
     result = estimate(request(blocks), store=store)
     assert result.summary.monthly.high > 3 * result.summary.monthly.low
     [wide] = [w for w in result.warnings if w.code.value == "wide_range"]
-    assert wide.items == ["gemini.input_tokens_per_turn"]
-    assert "gemini.input_tokens_per_turn" in wide.message
+    assert wide.items == ["model.input_tokens_per_turn"]
+    assert "model.input_tokens_per_turn" in wide.message
 
 
 def test_no_wide_range_when_spread_is_small(store, pin_all) -> None:

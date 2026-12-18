@@ -11,9 +11,11 @@ from mcp.client.streamable_http import streamable_http_client
 from starlette.testclient import TestClient
 
 from ai_cost_compass.engine.catalog_search import CatalogSearchResult
+from ai_cost_compass.engine.compare_models import default_models
 from ai_cost_compass.http_app import create_app
 from ai_cost_compass.pricing.store import load_snapshot
-from ai_cost_compass.result import CompareResult, EstimateResult
+from ai_cost_compass.request import EstimateRequest
+from ai_cost_compass.result import CompareModelsResult, CompareResult, EstimateResult
 from ai_cost_compass.server import TOOL_ORDER
 
 ROOT = Path(__file__).parents[2]
@@ -79,6 +81,26 @@ def test_compare_route() -> None:
     assert response.status_code == 200
     assert CompareResult.model_validate(response.json()).variants[0].name == "lite"
     assert too_many.status_code == 422
+
+
+def test_compare_models_route() -> None:
+    example = json.loads((ROOT / "examples" / "compare_models.json").read_text())
+    with TestClient(create_app()) as client:
+        response = client.post("/compare-models", json=example)
+        listed = client.post(
+            "/compare-models", json={**example, "models": ["claude-sonnet", "llama"]}
+        )
+        bad = client.post("/compare-models", json={**example, "models": ["acme:high"]})
+    assert response.status_code == 200
+    result = CompareModelsResult.model_validate(response.json())
+    # No model list: a ranked row for every family and tier in the tier map.
+    request = EstimateRequest.model_validate(example["request"])
+    expected = set(default_models(request, load_snapshot()))
+    assert {row.model for row in result.rows} == expected
+    assert [row.rank for row in result.rows] == list(range(1, len(expected) + 1))
+    assert result.quality_assessed is False
+    assert [row["model"] for row in listed.json()["rows"]] == ["llama", "claude-sonnet"]
+    assert bad.status_code == 422 and "acme" in bad.json()["error"]
 
 
 def test_options_route() -> None:
