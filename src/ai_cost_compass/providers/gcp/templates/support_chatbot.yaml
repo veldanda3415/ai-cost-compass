@@ -1,0 +1,20 @@
+name: support_chatbot
+label: Support chatbot
+description: >-
+  A customer support assistant that answers questions from a document corpus with RAG,
+  keeps short multi-turn conversations, and runs on Agent Engine behind a public endpoint.
+workload:
+  conversations_per_day: 1000  # TODO tune
+  turns_per_conversation: 6  # TODO tune
+  region: us-central1
+blocks:
+  ai_models:
+    preset: {model: gemini-flash, prompt_size: medium, answer_length: short, caching: some, tier: standard}
+  knowledge:
+    preset: {retrieval: rag_engine, corpus_size: 10gb, refresh: monthly, web_grounding: "off"}
+  data:
+    preset: {bigquery_pricing: on_demand, scanned_per_month: 100gb, stored: 100gb, dashboards: none}
+  compute:
+    preset: {runs_on: agent_engine, size: medium, always_on: scale_to_zero, seconds_per_turn: "5"}
+  network_ops:
+    preset: {exposure: public_lb, private_link: none, egress: low, observability: basic}

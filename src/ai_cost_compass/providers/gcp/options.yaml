@@ -1,0 +1,768 @@
+# Options for the Google Cloud provider (docs/CONTRACT.md section 2).
+#
+# Every number here is a USAGE placeholder (tokens, seconds, GB, counts), never a price.
+# Each one carries "# TODO tune" until a human tunes it (task H3).
+# Within each dropdown, the default value is listed first.
+
+version: 1
+provider: gcp
+default_region: us-central1
+
+constants:
+  bytes_per_token: 4  # TODO tune: bytes of answer text sent to the user per output token
+
+workload:
+  template:
+    values: [support_chatbot, workflow_operator, research_analyst, multi_agent_orchestrator, batch_extraction, custom]
+    default: support_chatbot
+  conversations_per_day:
+    values: [100, 1000, 10000, 100000]
+    default: 1000
+    allow_custom: true
+    unit: conversations
+    bounds: {min: 0, max: 100000000}
+  turns_per_conversation:
+    values: [3, 6, 12]
+    default: 6
+    unit: turns
+    bounds: {min: 0, max: 500}
+  days_per_month:
+    values: [30]
+    default: 30
+    allow_custom: true
+    unit: days
+
+blocks:
+  ai_models:
+    label: AI models
+    dropdowns:
+      model:
+        label: Model
+        default: gemini-flash
+        # The allowed list is read from the snapshot at run time; these aliases map to model
+        # ids present in the snapshot. TODO: point them at the current models during H1.
+        values_from: snapshot
+        aliases:
+          gemini-flash: gemini-2.5-flash
+          gemini-flash-lite: gemini-2.5-flash-lite
+          gemini-pro: gemini-2.5-pro
+      prompt_size:
+        label: Prompt size per turn
+        default: medium
+        values:
+          medium:
+            label: Medium
+            sets:
+              gemini.input_tokens_per_turn: {low: 1500, likely: 3000, high: 6000, unit: tokens, cost_direction: up}  # TODO tune
+          small:
+            label: Small
+            sets:
+              gemini.input_tokens_per_turn: {low: 500, likely: 1000, high: 2000, unit: tokens, cost_direction: up}  # TODO tune
+          large:
+            label: Large
+            sets:
+              gemini.input_tokens_per_turn: {low: 6000, likely: 12000, high: 30000, unit: tokens, cost_direction: up}  # TODO tune
+      answer_length:
+        label: Answer length per turn
+        default: short
+        values:
+          short:
+            label: Short
+            sets:
+              gemini.output_tokens_per_turn: {low: 100, likely: 250, high: 500, unit: tokens, cost_direction: up}  # TODO tune
+          medium:
+            label: Medium
+            sets:
+              gemini.output_tokens_per_turn: {low: 300, likely: 600, high: 1200, unit: tokens, cost_direction: up}  # TODO tune
+          long:
+            label: Long
+            sets:
+              gemini.output_tokens_per_turn: {low: 1000, likely: 2000, high: 4000, unit: tokens, cost_direction: up}  # TODO tune
+      caching:
+        label: Context caching
+        default: some
+        values:
+          some:
+            label: Some
+            sets:
+              gemini.cache_hit_share: {low: 0.1, likely: 0.3, high: 0.5, unit: share, cost_direction: down}  # TODO tune
+          none:
+            label: None
+            sets:
+              gemini.cache_hit_share: {low: 0, likely: 0, high: 0, unit: share, cost_direction: down}  # TODO tune
+          heavy:
+            label: Heavy
+            sets:
+              gemini.cache_hit_share: {low: 0.5, likely: 0.7, high: 0.85, unit: share, cost_direction: down}  # TODO tune
+      tier:
+        label: Service tier
+        default: standard
+        values:
+          standard:
+            label: Standard
+            sets: {}
+          flex_batch:
+            label: Flex / batch
+            sets: {}
+          priority:
+            label: Priority
+            sets: {}
+    advanced:
+      - id: gemini.role.router.share
+        unit: share
+        cost_direction: up
+        description: Share of turns that call a router model (attribute "model" picks it)
+        default: 0
+        bounds: {min: 0, max: 1}
+        attributes: {model: gemini-flash-lite}
+      - id: gemini.role.main.share
+        unit: share
+        cost_direction: up
+        description: Share of turns that call the main model (defaults to the model dropdown)
+        default: 1  # TODO tune
+        bounds: {min: 0, max: 1}
+      - id: gemini.role.reasoning.share
+        unit: share
+        cost_direction: up
+        description: Share of turns that call a reasoning model (attribute "model" picks it)
+        default: 0
+        bounds: {min: 0, max: 1}
+        attributes: {model: gemini-pro}
+      - id: gemini.input_tokens_per_turn
+        unit: tokens
+        cost_direction: up
+        description: Input (prompt) tokens per turn per model call
+        bounds: {min: 0, max: 2000000}
+      - id: gemini.output_tokens_per_turn
+        unit: tokens
+        cost_direction: up
+        description: Output tokens per turn per model call
+        bounds: {min: 0, max: 65536}
+      - id: gemini.thinking_tokens_per_turn
+        unit: tokens
+        cost_direction: up
+        description: Thinking (reasoning) tokens per turn, billed as output
+        default: 0
+        bounds: {min: 0, max: 65536}
+      - id: gemini.cache_hit_share
+        unit: share
+        cost_direction: down
+        description: Share of input tokens served from the context cache
+        bounds: {min: 0, max: 1}
+      - id: gemini.long_context_share
+        unit: share
+        cost_direction: up
+        description: Share of turns whose prompt exceeds the long-context threshold
+        default: 0
+        bounds: {min: 0, max: 1}
+      - id: gemini.endpoint
+        kind: choice
+        description: Global endpoint or a regional endpoint in the request's region
+        values: [global, regional]
+        default_value: global
+      - id: gemini.batch_share
+        unit: share
+        cost_direction: down
+        description: Share of turns sent through flex / batch processing
+        default: 0
+        bounds: {min: 0, max: 1}
+      - id: gemini.cache_storage_token_hours
+        unit: token_hours
+        cost_direction: up
+        description: Context cache storage per month, in token-hours
+        default: 0
+
+  knowledge:
+    label: Knowledge and RAG
+    dropdowns:
+      retrieval:
+        label: Retrieval backend
+        default: rag_engine
+        values:
+          rag_engine:
+            label: RAG Engine
+            sets:
+              knowledge.retrievals_per_turn: {low: 1, likely: 1, high: 2, unit: retrievals, cost_direction: up}  # TODO tune
+          none:
+            label: None
+            sets:
+              knowledge.retrievals_per_turn: {low: 0, likely: 0, high: 0, unit: retrievals, cost_direction: up}  # TODO tune
+          vector_search:
+            label: Vector Search
+            sets:
+              knowledge.retrievals_per_turn: {low: 1, likely: 1, high: 2, unit: retrievals, cost_direction: up}  # TODO tune
+          bigquery_vector:
+            label: BigQuery vector search
+            sets:
+              knowledge.retrievals_per_turn: {low: 1, likely: 1, high: 2, unit: retrievals, cost_direction: up}  # TODO tune
+          agent_search:
+            label: Agent Search
+            sets:
+              knowledge.retrievals_per_turn: {low: 1, likely: 1, high: 2, unit: retrievals, cost_direction: up}  # TODO tune
+      corpus_size:
+        label: Corpus size
+        default: 10gb
+        values:
+          10gb:
+            label: 10 GB
+            sets:
+              knowledge.corpus_gb: {low: 5, likely: 10, high: 15, unit: GB, cost_direction: up}  # TODO tune
+              knowledge.index_gb: {low: 7.5, likely: 15, high: 22.5, unit: GiB, cost_direction: up}  # TODO tune
+              knowledge.chunks_stored: {low: 2500000, likely: 5000000, high: 7500000, unit: chunks, cost_direction: up}  # TODO tune
+              knowledge.vector_search.nodes: {low: 1, likely: 1, high: 2, unit: nodes, cost_direction: up}  # TODO tune
+          1gb:
+            label: 1 GB
+            sets:
+              knowledge.corpus_gb: {low: 0.5, likely: 1, high: 1.5, unit: GB, cost_direction: up}  # TODO tune
+              knowledge.index_gb: {low: 0.75, likely: 1.5, high: 2.25, unit: GiB, cost_direction: up}  # TODO tune
+              knowledge.chunks_stored: {low: 250000, likely: 500000, high: 750000, unit: chunks, cost_direction: up}  # TODO tune
+              knowledge.vector_search.nodes: {low: 1, likely: 1, high: 1, unit: nodes, cost_direction: up}  # TODO tune
+          100gb:
+            label: 100 GB
+            sets:
+              knowledge.corpus_gb: {low: 50, likely: 100, high: 150, unit: GB, cost_direction: up}  # TODO tune
+              knowledge.index_gb: {low: 75, likely: 150, high: 225, unit: GiB, cost_direction: up}  # TODO tune
+              knowledge.chunks_stored: {low: 25000000, likely: 50000000, high: 75000000, unit: chunks, cost_direction: up}  # TODO tune
+              knowledge.vector_search.nodes: {low: 1, likely: 2, high: 3, unit: nodes, cost_direction: up}  # TODO tune
+          1tb:
+            label: 1 TB
+            sets:
+              knowledge.corpus_gb: {low: 500, likely: 1000, high: 1500, unit: GB, cost_direction: up}  # TODO tune
+              knowledge.index_gb: {low: 750, likely: 1500, high: 2250, unit: GiB, cost_direction: up}  # TODO tune
+              knowledge.chunks_stored: {low: 250000000, likely: 500000000, high: 750000000, unit: chunks, cost_direction: up}  # TODO tune
+              knowledge.vector_search.nodes: {low: 4, likely: 8, high: 12, unit: nodes, cost_direction: up}  # TODO tune
+      refresh:
+        label: Corpus refresh
+        default: monthly
+        values:
+          monthly:
+            label: Monthly
+            sets:
+              knowledge.refreshes_per_month: {low: 1, likely: 1, high: 1, unit: refreshes, cost_direction: up}  # TODO tune
+          weekly:
+            label: Weekly
+            sets:
+              knowledge.refreshes_per_month: {low: 4, likely: 4.3, high: 5, unit: refreshes, cost_direction: up}  # TODO tune
+          daily:
+            label: Daily
+            sets:
+              knowledge.refreshes_per_month: {low: 28, likely: 30, high: 31, unit: refreshes, cost_direction: up}  # TODO tune
+      web_grounding:
+        label: Grounding with Google Search
+        default: "off"
+        values:
+          "off":
+            label: "Off"
+            sets:
+              grounding.share_of_turns: {low: 0, likely: 0, high: 0, unit: share, cost_direction: up}  # TODO tune
+          some_turns:
+            label: Some turns
+            sets:
+              grounding.share_of_turns: {low: 0.05, likely: 0.1, high: 0.2, unit: share, cost_direction: up}  # TODO tune
+          every_turn:
+            label: Every turn
+            sets:
+              grounding.share_of_turns: {low: 1, likely: 1, high: 1, unit: share, cost_direction: up}  # TODO tune
+    advanced:
+      - id: knowledge.embedding_model
+        kind: choice
+        description: Embedding model used for the corpus and the queries
+        values: [gemini-embedding-001, text-embedding-005]
+        default_value: gemini-embedding-001
+      - id: knowledge.embedding_tokens_per_gb
+        unit: tokens_per_GB
+        cost_direction: up
+        description: Tokens embedded per GB of corpus text
+        default: {low: 200000000, likely: 250000000, high: 300000000}  # TODO tune
+      - id: knowledge.corpus_gb
+        unit: GB
+        cost_direction: up
+        description: Corpus size in GB of source text
+        bounds: {min: 0, max: 1000000}
+      - id: knowledge.chunks_stored
+        unit: chunks
+        cost_direction: up
+        description: Chunks stored in the index (informational sizing figure)
+      - id: knowledge.index_gb
+        unit: GiB
+        cost_direction: up
+        description: Index size in GiB (embeddings plus metadata)
+      - id: knowledge.vector_search.nodes
+        unit: nodes
+        cost_direction: up
+        description: Vector Search serving nodes kept running
+      - id: knowledge.retrievals_per_turn
+        unit: retrievals
+        cost_direction: up
+        description: Retrieval queries per turn
+        bounds: {min: 0, max: 50}
+      - id: knowledge.query_tokens_per_retrieval
+        unit: tokens
+        cost_direction: up
+        description: Tokens embedded per retrieval query
+        default: {low: 20, likely: 50, high: 100}  # TODO tune
+      - id: knowledge.reembed_share_per_refresh
+        unit: share
+        cost_direction: up
+        description: Share of the corpus re-embedded at each refresh
+        default: {low: 0.05, likely: 0.1, high: 0.25}  # TODO tune
+        bounds: {min: 0, max: 1}
+      - id: knowledge.refreshes_per_month
+        unit: refreshes
+        cost_direction: up
+        description: Corpus refreshes per month
+      - id: knowledge.bigquery_vector.gb_scanned_per_query
+        unit: GiB
+        cost_direction: up
+        description: GiB scanned per BigQuery vector search query
+        default: {low: 0.01, likely: 0.1, high: 1}  # TODO tune
+      - id: grounding.google_search_queries_per_month
+        unit: queries
+        cost_direction: up
+        description: Extra Grounding with Google Search queries per month, on top of share_of_turns
+        default: 0
+      - id: grounding.enterprise_web_queries_per_month
+        unit: queries
+        cost_direction: up
+        description: Grounding with Web Grounding for Enterprise queries per month
+        default: 0
+      - id: grounding.own_data_prompts_per_month
+        unit: prompts
+        cost_direction: up
+        description: Grounded prompts per month against your own data
+        default: 0
+      - id: grounding.share_of_turns
+        unit: share
+        cost_direction: up
+        description: Share of turns grounded with Google Search
+        bounds: {min: 0, max: 1}
+
+  data:
+    label: Data and analytics
+    dropdowns:
+      bigquery_pricing:
+        label: BigQuery compute pricing
+        default: on_demand
+        values:
+          on_demand:
+            label: On-demand
+            sets: {}
+          none:
+            label: None
+            sets: {}
+          standard_slots:
+            label: Standard edition slots
+            sets:
+              bigquery.slots.baseline: {low: 0, likely: 0, high: 0, unit: slots, cost_direction: up}  # TODO tune
+              bigquery.slots.autoscale_max: {low: 50, likely: 100, high: 200, unit: slots, cost_direction: up}  # TODO tune
+              bigquery.slots.autoscale_avg_share: {low: 0.1, likely: 0.25, high: 0.5, unit: share, cost_direction: up}  # TODO tune
+              bigquery.slots.hours_per_month: {low: 100, likely: 200, high: 400, unit: hours, cost_direction: up}  # TODO tune
+          enterprise_slots:
+            label: Enterprise edition slots
+            sets:
+              bigquery.slots.baseline: {low: 0, likely: 50, high: 100, unit: slots, cost_direction: up}  # TODO tune
+              bigquery.slots.autoscale_max: {low: 100, likely: 200, high: 400, unit: slots, cost_direction: up}  # TODO tune
+              bigquery.slots.autoscale_avg_share: {low: 0.1, likely: 0.25, high: 0.5, unit: share, cost_direction: up}  # TODO tune
+              bigquery.slots.hours_per_month: {low: 100, likely: 200, high: 400, unit: hours, cost_direction: up}  # TODO tune
+      scanned_per_month:
+        label: Data scanned per month
+        default: 1tb
+        values:
+          1tb:
+            label: 1 TB
+            sets:
+              bigquery.scanned_tb_per_month: {low: 0.5, likely: 1, high: 2, unit: TiB, cost_direction: up}  # TODO tune
+          100gb:
+            label: 100 GB
+            sets:
+              bigquery.scanned_tb_per_month: {low: 0.05, likely: 0.1, high: 0.2, unit: TiB, cost_direction: up}  # TODO tune
+          10tb:
+            label: 10 TB
+            sets:
+              bigquery.scanned_tb_per_month: {low: 5, likely: 10, high: 20, unit: TiB, cost_direction: up}  # TODO tune
+          100tb:
+            label: 100 TB
+            sets:
+              bigquery.scanned_tb_per_month: {low: 50, likely: 100, high: 200, unit: TiB, cost_direction: up}  # TODO tune
+      stored:
+        label: Data stored
+        default: 1tb
+        values:
+          1tb:
+            label: 1 TB
+            sets:
+              bigquery.storage.active_gb: {low: 512, likely: 1024, high: 2048, unit: GiB, cost_direction: up}  # TODO tune
+          100gb:
+            label: 100 GB
+            sets:
+              bigquery.storage.active_gb: {low: 50, likely: 100, high: 200, unit: GiB, cost_direction: up}  # TODO tune
+          10tb:
+            label: 10 TB
+            sets:
+              bigquery.storage.active_gb: {low: 5120, likely: 10240, high: 20480, unit: GiB, cost_direction: up}  # TODO tune
+          100tb:
+            label: 100 TB
+            sets:
+              bigquery.storage.active_gb: {low: 51200, likely: 102400, high: 204800, unit: GiB, cost_direction: up}  # TODO tune
+      dashboards:
+        label: Dashboards
+        default: none
+        values:
+          none:
+            label: None
+            sets:
+              looker_studio_pro.seats: {low: 0, likely: 0, high: 0, unit: seats, cost_direction: up}  # TODO tune
+          looker_studio:
+            label: Looker Studio
+            sets:
+              looker_studio_pro.seats: {low: 0, likely: 0, high: 0, unit: seats, cost_direction: up}  # TODO tune
+          looker_studio_pro:
+            label: Looker Studio Pro
+            sets:
+              looker_studio_pro.seats: {low: 3, likely: 5, high: 10, unit: seats, cost_direction: up}  # TODO tune
+    advanced:
+      - id: bigquery.scanned_tb_per_month
+        unit: TiB
+        cost_direction: up
+        description: TiB scanned per month by on-demand queries
+      - id: bigquery.slots.baseline
+        unit: slots
+        cost_direction: up
+        description: Baseline slots reserved all month
+        default: 0
+      - id: bigquery.slots.autoscale_max
+        unit: slots
+        cost_direction: up
+        description: Maximum autoscale slots
+        default: 0
+      - id: bigquery.slots.autoscale_avg_share
+        unit: share
+        cost_direction: up
+        description: Average autoscale use as a share of autoscale_max while autoscaling
+        default: 0
+        bounds: {min: 0, max: 1}
+      - id: bigquery.slots.hours_per_month
+        unit: hours
+        cost_direction: up
+        description: Hours per month that autoscale slots are in use
+        default: 0
+        bounds: {min: 0, max: 744}
+      - id: bigquery.storage.active_gb
+        unit: GiB
+        cost_direction: up
+        description: Active storage in GiB
+      - id: bigquery.storage.long_term_gb
+        unit: GiB
+        cost_direction: up
+        description: Long-term storage in GiB (tables not modified for 90 days)
+        default: 0
+      - id: bigquery.storage.billing_model
+        kind: choice
+        description: Storage billing model (physical means you enter physical, compressed GiB)
+        values: [logical, physical]
+        default_value: logical
+      - id: bigquery.streaming_gb
+        unit: GiB
+        cost_direction: up
+        description: GiB ingested per month through legacy streaming inserts
+        default: 0
+      - id: bigquery.storage_write_gb
+        unit: GiB
+        cost_direction: up
+        description: GiB ingested per month through the Storage Write API
+        default: 0
+      - id: gcs.standard_gb
+        unit: GiB
+        cost_direction: up
+        description: Cloud Storage Standard class GiB-month
+        default: 0
+      - id: gcs.nearline_gb
+        unit: GiB
+        cost_direction: up
+        description: Cloud Storage Nearline class GiB-month
+        default: 0
+      - id: gcs.coldline_gb
+        unit: GiB
+        cost_direction: up
+        description: Cloud Storage Coldline class GiB-month
+        default: 0
+      - id: gcs.archive_gb
+        unit: GiB
+        cost_direction: up
+        description: Cloud Storage Archive class GiB-month
+        default: 0
+      - id: looker_studio_pro.seats
+        unit: seats
+        cost_direction: up
+        description: Looker Studio Pro user seats per month
+        bounds: {min: 0, max: 100000}
+
+  compute:
+    label: Compute and runtime
+    dropdowns:
+      runs_on:
+        label: Agent runs on
+        default: agent_engine
+        values:
+          agent_engine:
+            label: Agent Engine
+            sets:
+              sessions.events_per_turn: {low: 1, likely: 2, high: 4, unit: events, cost_direction: up}  # TODO tune
+              memory_bank.reads_per_turn: {low: 0, likely: 1, high: 2, unit: operations, cost_direction: up}  # TODO tune
+              memory_bank.writes_per_turn: {low: 0, likely: 0.5, high: 1, unit: operations, cost_direction: up}  # TODO tune
+              memory_bank.stored_gb: {low: 0, likely: 0.5, high: 2, unit: GiB, cost_direction: up}  # TODO tune
+          cloud_run:
+            label: Cloud Run
+            sets:
+              sessions.events_per_turn: {low: 0, likely: 0, high: 0, unit: events, cost_direction: up}  # TODO tune
+              memory_bank.reads_per_turn: {low: 0, likely: 0, high: 0, unit: operations, cost_direction: up}  # TODO tune
+              memory_bank.writes_per_turn: {low: 0, likely: 0, high: 0, unit: operations, cost_direction: up}  # TODO tune
+              memory_bank.stored_gb: {low: 0, likely: 0, high: 0, unit: GiB, cost_direction: up}  # TODO tune
+          cloud_run_functions:
+            label: Cloud Run functions
+            sets:
+              sessions.events_per_turn: {low: 0, likely: 0, high: 0, unit: events, cost_direction: up}  # TODO tune
+              memory_bank.reads_per_turn: {low: 0, likely: 0, high: 0, unit: operations, cost_direction: up}  # TODO tune
+              memory_bank.writes_per_turn: {low: 0, likely: 0, high: 0, unit: operations, cost_direction: up}  # TODO tune
+              memory_bank.stored_gb: {low: 0, likely: 0, high: 0, unit: GiB, cost_direction: up}  # TODO tune
+          gke_autopilot:
+            label: GKE Autopilot
+            sets:
+              sessions.events_per_turn: {low: 0, likely: 0, high: 0, unit: events, cost_direction: up}  # TODO tune
+              memory_bank.reads_per_turn: {low: 0, likely: 0, high: 0, unit: operations, cost_direction: up}  # TODO tune
+              memory_bank.writes_per_turn: {low: 0, likely: 0, high: 0, unit: operations, cost_direction: up}  # TODO tune
+              memory_bank.stored_gb: {low: 0, likely: 0, high: 0, unit: GiB, cost_direction: up}  # TODO tune
+      size:
+        label: Instance size
+        default: medium
+        values:
+          medium:
+            label: Medium
+            sets:
+              compute.vcpu_per_instance: {low: 2, likely: 2, high: 2, unit: vcpu, cost_direction: up}  # TODO tune
+              compute.gib_per_instance: {low: 4, likely: 4, high: 4, unit: GiB, cost_direction: up}  # TODO tune
+              gke.vcpu_requested: {low: 2, likely: 2, high: 2, unit: vcpu, cost_direction: up}  # TODO tune
+              gke.gib_requested: {low: 4, likely: 4, high: 4, unit: GiB, cost_direction: up}  # TODO tune
+          small:
+            label: Small
+            sets:
+              compute.vcpu_per_instance: {low: 1, likely: 1, high: 1, unit: vcpu, cost_direction: up}  # TODO tune
+              compute.gib_per_instance: {low: 1, likely: 1, high: 1, unit: GiB, cost_direction: up}  # TODO tune
+              gke.vcpu_requested: {low: 1, likely: 1, high: 1, unit: vcpu, cost_direction: up}  # TODO tune
+              gke.gib_requested: {low: 1, likely: 1, high: 1, unit: GiB, cost_direction: up}  # TODO tune
+          large:
+            label: Large
+            sets:
+              compute.vcpu_per_instance: {low: 4, likely: 4, high: 4, unit: vcpu, cost_direction: up}  # TODO tune
+              compute.gib_per_instance: {low: 8, likely: 8, high: 8, unit: GiB, cost_direction: up}  # TODO tune
+              gke.vcpu_requested: {low: 4, likely: 4, high: 4, unit: vcpu, cost_direction: up}  # TODO tune
+              gke.gib_requested: {low: 8, likely: 8, high: 8, unit: GiB, cost_direction: up}  # TODO tune
+      always_on:
+        label: Warm instances
+        default: scale_to_zero
+        values:
+          scale_to_zero:
+            label: Scale to zero
+            sets:
+              compute.min_instances: {low: 0, likely: 0, high: 0, unit: instances, cost_direction: up}  # TODO tune
+          one_warm:
+            label: One warm instance
+            sets:
+              compute.min_instances: {low: 1, likely: 1, high: 1, unit: instances, cost_direction: up}  # TODO tune
+          two_warm:
+            label: Two warm instances
+            sets:
+              compute.min_instances: {low: 2, likely: 2, high: 2, unit: instances, cost_direction: up}  # TODO tune
+      seconds_per_turn:
+        label: Busy seconds per turn
+        default: "5"
+        values:
+          "5":
+            label: About 5 seconds
+            sets:
+              compute.seconds_per_turn: {low: 3, likely: 5, high: 8, unit: seconds, cost_direction: up}  # TODO tune
+          "2":
+            label: About 2 seconds
+            sets:
+              compute.seconds_per_turn: {low: 1, likely: 2, high: 3, unit: seconds, cost_direction: up}  # TODO tune
+          "15":
+            label: About 15 seconds
+            sets:
+              compute.seconds_per_turn: {low: 10, likely: 15, high: 25, unit: seconds, cost_direction: up}  # TODO tune
+    advanced:
+      - id: compute.vcpu_per_instance
+        unit: vcpu
+        cost_direction: up
+        description: vCPU per instance
+        bounds: {min: 0, max: 64}
+      - id: compute.gib_per_instance
+        unit: GiB
+        cost_direction: up
+        description: Memory per instance in GiB
+        bounds: {min: 0, max: 256}
+      - id: compute.min_instances
+        unit: instances
+        cost_direction: up
+        description: Instances kept warm all month
+      - id: compute.max_instances
+        unit: instances
+        cost_direction: up
+        description: Maximum instances (informational; does not change the estimate)
+        default: 10  # TODO tune
+      - id: compute.seconds_per_turn
+        unit: seconds
+        cost_direction: up
+        description: Busy seconds of compute per turn
+        bounds: {min: 0, max: 3600}
+      - id: compute.cpu_always_allocated
+        kind: choice
+        description: Cloud Run CPU always allocated (instance-based billing)
+        values: ["false", "true"]
+        default_value: "false"
+      - id: gke.vcpu_requested
+        unit: vcpu
+        cost_direction: up
+        description: GKE Autopilot vCPU requested per pod
+      - id: gke.gib_requested
+        unit: GiB
+        cost_direction: up
+        description: GKE Autopilot memory requested per pod in GiB
+      - id: sessions.events_per_turn
+        unit: events
+        cost_direction: up
+        description: Agent Engine Sessions events stored per turn
+      - id: memory_bank.reads_per_turn
+        unit: operations
+        cost_direction: up
+        description: Memory Bank memories retrieved per turn
+      - id: memory_bank.writes_per_turn
+        unit: operations
+        cost_direction: up
+        description: Memory Bank memories written per turn
+      - id: memory_bank.stored_gb
+        unit: GiB
+        cost_direction: up
+        description: Memory Bank storage in GiB-month
+      - id: compute.tool_services
+        kind: list
+        unit: seconds
+        cost_direction: up
+        description: >-
+          An extra Cloud Run tool service. Quantity is busy seconds per turn; attributes
+          name, vcpu and gib size it. Repeat the item for more services.
+        required_attributes: [name, vcpu, gib]
+
+  network_ops:
+    label: Networking and operations
+    dropdowns:
+      exposure:
+        label: Exposure
+        default: public_lb
+        values:
+          public_lb:
+            label: Public load balancer
+            sets:
+              network.lb.forwarding_rules: {low: 1, likely: 1, high: 1, unit: rules, cost_direction: up}  # TODO tune
+              network.api_gateway.calls_per_turn: {low: 0, likely: 0, high: 0, unit: calls, cost_direction: up}  # TODO tune
+          internal_only:
+            label: Internal only
+            sets:
+              network.lb.forwarding_rules: {low: 0, likely: 0, high: 0, unit: rules, cost_direction: up}  # TODO tune
+              network.api_gateway.calls_per_turn: {low: 0, likely: 0, high: 0, unit: calls, cost_direction: up}  # TODO tune
+          api_gateway:
+            label: API Gateway
+            sets:
+              network.lb.forwarding_rules: {low: 0, likely: 0, high: 0, unit: rules, cost_direction: up}  # TODO tune
+              network.api_gateway.calls_per_turn: {low: 1, likely: 1, high: 1, unit: calls, cost_direction: up}  # TODO tune
+      private_link:
+        label: Private connection
+        default: none
+        values:
+          none:
+            label: None
+            sets: {}
+          ha_vpn:
+            label: HA VPN
+            sets:
+              network.vpn.tunnels: {low: 2, likely: 2, high: 2, unit: tunnels, cost_direction: up}  # TODO tune
+              network.vpn.hours_per_month: {low: 720, likely: 720, high: 744, unit: hours, cost_direction: up}  # TODO tune
+              network.vpn.data_gb: {low: 10, likely: 50, high: 200, unit: GiB, cost_direction: up}  # TODO tune
+          interconnect:
+            label: Interconnect
+            sets:
+              network.interconnect.attachments: {low: 1, likely: 1, high: 2, unit: attachments, cost_direction: up}  # TODO tune
+              network.interconnect.capacity_gbps: {low: 1, likely: 1, high: 1, unit: Gbps, cost_direction: up}  # TODO tune
+              network.interconnect.data_out_gb: {low: 100, likely: 500, high: 2000, unit: GiB, cost_direction: up}  # TODO tune
+      egress:
+        label: Data out
+        default: low
+        values:
+          low:
+            label: Low
+            sets:
+              network.egress.internet_gb: {low: 1, likely: 5, high: 20, unit: GiB, cost_direction: up}  # TODO tune
+              network.egress.inter_region_gb: {low: 0, likely: 0, high: 5, unit: GiB, cost_direction: up}  # TODO tune
+              network.egress.intra_region_gb: {low: 0, likely: 5, high: 20, unit: GiB, cost_direction: up}  # TODO tune
+              network.lb.data_processed_gb: {low: 1, likely: 5, high: 20, unit: GiB, cost_direction: up}  # TODO tune
+          medium:
+            label: Medium
+            sets:
+              network.egress.internet_gb: {low: 10, likely: 50, high: 200, unit: GiB, cost_direction: up}  # TODO tune
+              network.egress.inter_region_gb: {low: 0, likely: 10, high: 50, unit: GiB, cost_direction: up}  # TODO tune
+              network.egress.intra_region_gb: {low: 10, likely: 50, high: 200, unit: GiB, cost_direction: up}  # TODO tune
+              network.lb.data_processed_gb: {low: 10, likely: 50, high: 200, unit: GiB, cost_direction: up}  # TODO tune
+          high:
+            label: High
+            sets:
+              network.egress.internet_gb: {low: 100, likely: 500, high: 2000, unit: GiB, cost_direction: up}  # TODO tune
+              network.egress.inter_region_gb: {low: 10, likely: 100, high: 500, unit: GiB, cost_direction: up}  # TODO tune
+              network.egress.intra_region_gb: {low: 100, likely: 500, high: 2000, unit: GiB, cost_direction: up}  # TODO tune
+              network.lb.data_processed_gb: {low: 100, likely: 500, high: 2000, unit: GiB, cost_direction: up}  # TODO tune
+      observability:
+        label: Logging and monitoring
+        default: basic
+        values:
+          basic:
+            label: Basic
+            sets:
+              ops.logging_ingest_gb: {low: 5, likely: 10, high: 30, unit: GiB, cost_direction: up}  # TODO tune
+              ops.trace_spans_millions: {low: 0, likely: 1, high: 3, unit: million_spans, cost_direction: up}  # TODO tune
+              ops.monitoring_metric_mib: {low: 0, likely: 50, high: 150, unit: MiB, cost_direction: up}  # TODO tune
+          standard:
+            label: Standard
+            sets:
+              ops.logging_ingest_gb: {low: 25, likely: 50, high: 150, unit: GiB, cost_direction: up}  # TODO tune
+              ops.trace_spans_millions: {low: 1, likely: 5, high: 15, unit: million_spans, cost_direction: up}  # TODO tune
+              ops.monitoring_metric_mib: {low: 100, likely: 250, high: 750, unit: MiB, cost_direction: up}  # TODO tune
+          heavy:
+            label: Heavy
+            sets:
+              ops.logging_ingest_gb: {low: 100, likely: 250, high: 1000, unit: GiB, cost_direction: up}  # TODO tune
+              ops.trace_spans_millions: {low: 5, likely: 25, high: 100, unit: million_spans, cost_direction: up}  # TODO tune
+              ops.monitoring_metric_mib: {low: 500, likely: 1500, high: 5000, unit: MiB, cost_direction: up}  # TODO tune
+    advanced:
+      - {id: network.lb.forwarding_rules, unit: rules, cost_direction: up, description: Load balancer forwarding rules running all month, default: 0}
+      - {id: network.lb.data_processed_gb, unit: GiB, cost_direction: up, description: GiB processed by the load balancer per month, default: 0}
+      - {id: network.api_gateway.calls_per_turn, unit: calls, cost_direction: up, description: API Gateway calls per turn, default: 0}
+      - {id: network.armor.policies, unit: policies, cost_direction: up, description: Cloud Armor security policies, default: 0}
+      - {id: network.armor.rules, unit: rules, cost_direction: up, description: Cloud Armor rules across all policies, default: 0}
+      - {id: network.armor.requests_millions, unit: million_requests, cost_direction: up, description: Millions of requests evaluated by Cloud Armor per month, default: 0}
+      - {id: network.vpn.tunnels, unit: tunnels, cost_direction: up, description: HA VPN tunnels, default: 0}
+      - {id: network.vpn.hours_per_month, unit: hours, cost_direction: up, description: Hours per month each VPN tunnel runs, default: 720, bounds: {min: 0, max: 744}}  # TODO tune
+      - {id: network.vpn.data_gb, unit: GiB, cost_direction: up, description: GiB sent out over VPN per month, default: 0}
+      - {id: network.interconnect.attachments, unit: attachments, cost_direction: up, description: Interconnect VLAN attachments, default: 0}
+      - {id: network.interconnect.capacity_gbps, unit: Gbps, cost_direction: up, description: Capacity per attachment in Gbps, default: 1}  # TODO tune
+      - {id: network.interconnect.data_out_gb, unit: GiB, cost_direction: up, description: GiB sent out over Interconnect per month, default: 0}
+      - {id: network.nat.gateways, unit: gateways, cost_direction: up, description: Cloud NAT gateways running all month, default: 0}
+      - {id: network.nat.data_gb, unit: GiB, cost_direction: up, description: GiB processed by Cloud NAT per month, default: 0}
+      - {id: network.dns.zones, unit: zones, cost_direction: up, description: Cloud DNS managed zones, default: 0}
+      - {id: network.dns.queries_millions, unit: million_queries, cost_direction: up, description: Millions of Cloud DNS queries per month, default: 0}
+      - {id: network.psc.endpoints, unit: endpoints, cost_direction: up, description: Private Service Connect endpoints running all month, default: 0}
+      - {id: network.psc.data_gb, unit: GiB, cost_direction: up, description: GiB processed by Private Service Connect per month, default: 0}
+      - {id: network.egress.intra_region_gb, unit: GiB, cost_direction: up, description: GiB sent between zones in the same region per month, default: 0}
+      - {id: network.egress.inter_region_gb, unit: GiB, cost_direction: up, description: GiB sent between regions per month, default: 0}
+      - {id: network.egress.internet_gb, unit: GiB, cost_direction: up, description: GiB sent to the internet per month, default: 0}
+      - {id: ops.logging_ingest_gb, unit: GiB, cost_direction: up, description: Cloud Logging GiB ingested per month, default: 0}
+      - {id: ops.trace_spans_millions, unit: million_spans, cost_direction: up, description: Millions of Cloud Trace spans ingested per month, default: 0}
+      - {id: ops.monitoring_metric_mib, unit: MiB, cost_direction: up, description: Cloud Monitoring metric data ingested per month in MiB, default: 0}
+      - {id: ops.model_armor_share_of_prompts, unit: share, cost_direction: up, description: Share of prompts and answers screened by Model Armor, default: 0, bounds: {min: 0, max: 1}}

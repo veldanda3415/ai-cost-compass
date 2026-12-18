@@ -1,0 +1,386 @@
+{
+  "$defs": {
+    "AdvancedItem": {
+      "additionalProperties": false,
+      "description": "An advanced item from a block's list in the options file.\n\n``quantity`` is required for quantity items. Choice items (such as ``gemini.endpoint``)\ntake their value from ``attributes[\"value\"]`` and may omit ``quantity``.",
+      "properties": {
+        "attributes": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attributes"
+        },
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "likely": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "low": {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "low",
+                "likely",
+                "high"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "title": "AdvancedItem",
+      "type": "object"
+    },
+    "BlockInput": {
+      "additionalProperties": false,
+      "properties": {
+        "advanced": {
+          "items": {
+            "$ref": "#/$defs/AdvancedItem"
+          },
+          "title": "Advanced",
+          "type": "array"
+        },
+        "preset": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Preset",
+          "type": "object"
+        }
+      },
+      "title": "BlockInput",
+      "type": "object"
+    },
+    "Blocks": {
+      "additionalProperties": false,
+      "properties": {
+        "ai_models": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BlockInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "compute": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BlockInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BlockInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "knowledge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BlockInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "network_ops": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BlockInput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Blocks",
+      "type": "object"
+    },
+    "ExtraService": {
+      "additionalProperties": false,
+      "description": "An added service priced from a Billing Catalog SKU.",
+      "properties": {
+        "catalog_service": {
+          "title": "Catalog Service",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "likely": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "low": {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "low",
+                "likely",
+                "high"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "sku_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sku Id"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "catalog_service",
+        "quantity",
+        "unit"
+      ],
+      "title": "ExtraService",
+      "type": "object"
+    },
+    "Workload": {
+      "additionalProperties": false,
+      "properties": {
+        "conversations_per_day": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "likely": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "low": {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "low",
+                "likely",
+                "high"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "days_per_month": {
+          "default": "30",
+          "minimum": 0,
+          "title": "Days Per Month",
+          "type": "number"
+        },
+        "template": {
+          "default": "support_chatbot",
+          "enum": [
+            "support_chatbot",
+            "workflow_operator",
+            "research_analyst",
+            "multi_agent_orchestrator",
+            "batch_extraction",
+            "custom"
+          ],
+          "title": "Template",
+          "type": "string"
+        },
+        "turns_per_conversation": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "high": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "likely": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "low": {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "low",
+                "likely",
+                "high"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Workload",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of"
+    },
+    "blocks": {
+      "$ref": "#/$defs/Blocks"
+    },
+    "currency": {
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "extras": {
+      "items": {
+        "$ref": "#/$defs/ExtraService"
+      },
+      "title": "Extras",
+      "type": "array"
+    },
+    "provider": {
+      "default": "gcp",
+      "title": "Provider",
+      "type": "string"
+    },
+    "region": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Region"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "workload": {
+      "$ref": "#/$defs/Workload"
+    }
+  },
+  "required": [
+    "workload"
+  ],
+  "title": "EstimateRequest",
+  "type": "object"
+}

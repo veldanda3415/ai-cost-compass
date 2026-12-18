@@ -1,0 +1,24 @@
+name: multi_agent_orchestrator
+label: Multi-agent orchestrator
+description: >-
+  A coordinator that routes each turn with a light model, hands work to a main model and
+  sometimes to a reasoning model, keeping one warm instance on Agent Engine.
+workload:
+  conversations_per_day: 1000  # TODO tune
+  turns_per_conversation: 6  # TODO tune
+  region: us-central1
+blocks:
+  ai_models:
+    preset: {model: gemini-flash, prompt_size: medium, answer_length: medium, caching: some, tier: standard}
+    advanced:
+      - {item: gemini.role.router.share, quantity: 1, attributes: {model: gemini-flash-lite}}  # TODO tune
+      - {item: gemini.role.main.share, quantity: 1}  # TODO tune
+      - {item: gemini.role.reasoning.share, quantity: {low: 0.1, likely: 0.2, high: 0.4}, attributes: {model: gemini-pro}}  # TODO tune
+  knowledge:
+    preset: {retrieval: rag_engine, corpus_size: 10gb, refresh: monthly, web_grounding: "off"}
+  data:
+    preset: {bigquery_pricing: on_demand, scanned_per_month: 1tb, stored: 1tb, dashboards: none}
+  compute:
+    preset: {runs_on: agent_engine, size: medium, always_on: one_warm, seconds_per_turn: "15"}
+  network_ops:
+    preset: {exposure: public_lb, private_link: none, egress: low, observability: basic}

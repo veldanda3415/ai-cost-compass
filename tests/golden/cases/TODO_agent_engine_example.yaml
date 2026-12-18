@@ -1,0 +1,13 @@
+# TODO (H2): copy a worked example from the Agent Engine pricing page, fill
+# expected_monthly_likely from the page, and rename this file without the TODO_ prefix.
+name: Agent Engine runtime worked example (placeholder)
+source_url: https://cloud.google.com/vertex-ai/pricing#vertex-ai-agent-engine
+verified_on: null
+request:
+  workload: {template: custom, conversations_per_day: 1000, turns_per_conversation: 1, days_per_month: 30}
+  blocks:
+    compute:
+      preset: {runs_on: agent_engine, size: medium, always_on: scale_to_zero}
+      advanced:
+        - {item: compute.seconds_per_turn, quantity: 10}
+expected_monthly_likely: null

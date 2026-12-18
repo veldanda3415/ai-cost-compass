@@ -1,0 +1,14 @@
+{
+  "skus": [
+    {
+      "name": "services/TEST-STORAGE/skus/TEST-SKU-3",
+      "skuId": "TEST-SKU-3",
+      "description": "Standard Storage US Central1",
+      "category": {"serviceDisplayName": "Cloud Storage", "usageType": "OnDemand"},
+      "serviceRegions": ["us-central1"],
+      "pricingInfo": [
+        {"pricingExpression": {"usageUnit": "GiBy.mo", "tieredRates": [{"startUsageAmount": 0, "unitPrice": {"units": "1"}}]}}
+      ]
+    }
+  ]
+}

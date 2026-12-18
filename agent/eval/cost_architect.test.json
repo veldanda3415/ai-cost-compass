@@ -1,0 +1,334 @@
+{
+  "eval_set_id": "cost_architect",
+  "name": "cost_architect",
+  "description": "Checks that cost_architect calls list_options, then estimate, then compare, with sensible requests. Reference replies are placeholders: no figures.",
+  "eval_cases": [
+    {
+      "eval_id": "support_bot_bigquery",
+      "conversation": [
+        {
+          "invocation_id": "support_bot_bigquery-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "We're building a customer support chatbot for about 2,000 users a day. It answers from our help articles and also looks up order history in BigQuery. Use Gemini Flash. What will it cost per month?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Monthly cost (list prices as of the snapshot date <snapshot_date>, no discounts): low <low>, likely <likely>, high <high>. Biggest block: <block>. Cheaper options: <variant> saves <amount>. Assumptions: <assumptions>."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "list_options",
+                "args": {}
+              },
+              {
+                "name": "estimate",
+                "args": {
+                  "request": {
+                    "workload": {
+                      "template": "support_chatbot",
+                      "conversations_per_day": 2000
+                    },
+                    "blocks": {
+                      "knowledge": {
+                        "preset": {
+                          "retrieval": "rag_engine"
+                        }
+                      },
+                      "data": {
+                        "preset": {
+                          "bigquery_pricing": "on_demand"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "compare",
+                "args": {
+                  "request": {
+                    "workload": {
+                      "template": "support_chatbot",
+                      "conversations_per_day": 2000
+                    },
+                    "blocks": {
+                      "knowledge": {
+                        "preset": {
+                          "retrieval": "rag_engine"
+                        }
+                      },
+                      "data": {
+                        "preset": {
+                          "bigquery_pricing": "on_demand"
+                        }
+                      }
+                    }
+                  },
+                  "variants": [
+                    {
+                      "name": "flash_lite",
+                      "overrides": {
+                        "blocks": {
+                          "ai_models": {
+                            "preset": {
+                              "model": "gemini-flash-lite"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "name": "more_caching",
+                      "overrides": {
+                        "blocks": {
+                          "ai_models": {
+                            "preset": {
+                              "caching": "heavy"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cost_architect",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "research_analyst_1tb",
+      "conversation": [
+        {
+          "invocation_id": "research_analyst_1tb-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I want a research analyst agent over a 1 TB document corpus, about 200 analysts a day, using Gemini Pro with vector search. Estimate the monthly cost."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Monthly cost (list prices as of the snapshot date <snapshot_date>, no discounts): low <low>, likely <likely>, high <high>. Biggest block: <block>. Cheaper options: <variant> saves <amount>. Assumptions: <assumptions>."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "list_options",
+                "args": {}
+              },
+              {
+                "name": "estimate",
+                "args": {
+                  "request": {
+                    "workload": {
+                      "template": "research_analyst",
+                      "conversations_per_day": 200
+                    },
+                    "blocks": {
+                      "knowledge": {
+                        "preset": {
+                          "retrieval": "vector_search",
+                          "corpus_size": "1tb"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "compare",
+                "args": {
+                  "request": {
+                    "workload": {
+                      "template": "research_analyst",
+                      "conversations_per_day": 200
+                    },
+                    "blocks": {
+                      "knowledge": {
+                        "preset": {
+                          "retrieval": "vector_search",
+                          "corpus_size": "1tb"
+                        }
+                      }
+                    }
+                  },
+                  "variants": [
+                    {
+                      "name": "flash_lite",
+                      "overrides": {
+                        "blocks": {
+                          "ai_models": {
+                            "preset": {
+                              "model": "gemini-flash-lite"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "name": "more_caching",
+                      "overrides": {
+                        "blocks": {
+                          "ai_models": {
+                            "preset": {
+                              "caching": "heavy"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cost_architect",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "cheapest_design",
+      "conversation": [
+        {
+          "invocation_id": "cheapest_design-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "What's the cheapest way to run a support bot for 500 conversations a day on Google Cloud? It needs to answer from a small FAQ and log chats to BigQuery."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Monthly cost (list prices as of the snapshot date <snapshot_date>, no discounts): low <low>, likely <likely>, high <high>. Biggest block: <block>. Cheaper options: <variant> saves <amount>. Assumptions: <assumptions>."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "list_options",
+                "args": {}
+              },
+              {
+                "name": "estimate",
+                "args": {
+                  "request": {
+                    "workload": {
+                      "template": "support_chatbot",
+                      "conversations_per_day": 500
+                    },
+                    "blocks": {
+                      "data": {
+                        "preset": {
+                          "bigquery_pricing": "on_demand"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "name": "compare",
+                "args": {
+                  "request": {
+                    "workload": {
+                      "template": "support_chatbot",
+                      "conversations_per_day": 500
+                    },
+                    "blocks": {
+                      "data": {
+                        "preset": {
+                          "bigquery_pricing": "on_demand"
+                        }
+                      }
+                    }
+                  },
+                  "variants": [
+                    {
+                      "name": "flash_lite",
+                      "overrides": {
+                        "blocks": {
+                          "ai_models": {
+                            "preset": {
+                              "model": "gemini-flash-lite"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "name": "more_caching",
+                      "overrides": {
+                        "blocks": {
+                          "ai_models": {
+                            "preset": {
+                              "caching": "heavy"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "name": "cloud_run",
+                      "overrides": {
+                        "blocks": {
+                          "compute": {
+                            "preset": {
+                              "runs_on": "cloud_run"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "tool_responses": [],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cost_architect",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    }
+  ]
+}

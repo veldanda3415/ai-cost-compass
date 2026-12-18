@@ -1,0 +1,78 @@
+# Which rate ids price each billable item the block calculators emit.
+#
+# Placeholders: {model} (a model id in the snapshot), {tier} (standard, priority, flex_batch),
+# {endpoint} ("global", or the request region for a regional endpoint), {context_band}
+# (le_200k, gt_200k), {region} (the request region), {embedding_model}, {storage_class},
+# {billing_model} (logical, physical), {billing} (request_based, instance_based).
+
+version: 1
+provider: gcp
+blocks:
+  ai_models:
+    gemini.input: "gcp.gemini.{model}.input.{tier}.{endpoint}.{context_band}"
+    gemini.cached_input: "gcp.gemini.{model}.cached_input.{tier}.{endpoint}.{context_band}"
+    gemini.output: "gcp.gemini.{model}.output.{tier}.{endpoint}.{context_band}"
+    gemini.cache_storage: "gcp.gemini.{model}.cache_storage.standard.{endpoint}.none"
+
+  knowledge:
+    knowledge.embedding: "gcp.embeddings.{embedding_model}.input"
+    knowledge.rag_engine.retrieval: "gcp.rag_engine.{region}.retrieval_query"
+    knowledge.rag_engine.storage: "gcp.rag_engine.{region}.index_storage"
+    knowledge.vector_search.storage: "gcp.vector_search.{region}.index_storage"
+    knowledge.vector_search.serving: "gcp.vector_search.{region}.node_hour"
+    knowledge.vector_search.queries: "gcp.vector_search.{region}.query"
+    knowledge.bigquery_vector.scan: "gcp.bigquery.{region}.on_demand_scan"
+    knowledge.agent_search.queries: "gcp.agent_search.global.query"
+    knowledge.agent_search.storage: "gcp.agent_search.global.index_storage"
+    grounding.google_search: "gcp.grounding.google_search.query"
+    grounding.enterprise_web: "gcp.grounding.enterprise_web.query"
+    grounding.own_data: "gcp.grounding.own_data.prompt"
+
+  data:
+    bigquery.on_demand_scan: "gcp.bigquery.{region}.on_demand_scan"
+    bigquery.slots.standard: "gcp.bigquery.{region}.slot_hour.standard"
+    bigquery.slots.enterprise: "gcp.bigquery.{region}.slot_hour.enterprise"
+    bigquery.storage: "gcp.bigquery.{region}.storage.{storage_class}.{billing_model}"
+    bigquery.streaming: "gcp.bigquery.{region}.streaming_insert"
+    bigquery.storage_write: "gcp.bigquery.{region}.storage_write_api"
+    gcs.storage: "gcp.gcs.{region}.storage.{storage_class}"
+    looker_studio_pro.seats: "gcp.looker_studio_pro.seat"
+
+  compute:
+    agent_engine.vcpu: "gcp.agent_engine.{region}.vcpu_hour"
+    agent_engine.memory: "gcp.agent_engine.{region}.gib_hour"
+    sessions.events: "gcp.agent_engine.{region}.session_event"
+    memory_bank.reads: "gcp.agent_engine.{region}.memory_retrieval"
+    memory_bank.writes: "gcp.agent_engine.{region}.memory_write"
+    memory_bank.storage: "gcp.agent_engine.{region}.memory_storage"
+    cloud_run.vcpu: "gcp.cloud_run.{region}.vcpu_second.{billing}"
+    cloud_run.memory: "gcp.cloud_run.{region}.gib_second.{billing}"
+    cloud_run.requests: "gcp.cloud_run.{region}.requests"
+    gke.vcpu: "gcp.gke_autopilot.{region}.vcpu_hour"
+    gke.memory: "gcp.gke_autopilot.{region}.gib_hour"
+    gke.cluster_fee: "gcp.gke.cluster_management_hour"
+
+  network_ops:
+    network.lb.rule: "gcp.network.{region}.lb_forwarding_rule_hour"
+    network.lb.data: "gcp.network.{region}.lb_data_processed"
+    network.api_gateway.calls: "gcp.api_gateway.calls"
+    network.armor.policy: "gcp.cloud_armor.policy_month"
+    network.armor.rule: "gcp.cloud_armor.rule_month"
+    network.armor.requests: "gcp.cloud_armor.requests"
+    network.vpn.tunnel: "gcp.network.{region}.vpn_tunnel_hour"
+    network.vpn.data: "gcp.network.{region}.vpn_egress"
+    network.interconnect.attachment: "gcp.network.{region}.interconnect_attachment_hour"
+    network.interconnect.data: "gcp.network.{region}.interconnect_egress"
+    network.nat.gateway: "gcp.network.{region}.nat_gateway_hour"
+    network.nat.data: "gcp.network.{region}.nat_data_processed"
+    network.dns.zone: "gcp.cloud_dns.zone_month"
+    network.dns.queries: "gcp.cloud_dns.queries"
+    network.psc.endpoint: "gcp.network.{region}.psc_endpoint_hour"
+    network.psc.data: "gcp.network.{region}.psc_data_processed"
+    network.egress.intra_region: "gcp.network.{region}.egress.intra_region"
+    network.egress.inter_region: "gcp.network.{region}.egress.inter_region"
+    network.egress.internet: "gcp.network.{region}.egress.internet"
+    ops.logging: "gcp.cloud_logging.ingest"
+    ops.trace: "gcp.cloud_trace.spans"
+    ops.monitoring: "gcp.cloud_monitoring.metric_ingest"
+    ops.model_armor: "gcp.model_armor.tokens"
