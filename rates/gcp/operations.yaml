@@ -1,7 +1,8 @@
 # Curated rates: Operations: Cloud Logging, Cloud Trace, Cloud Monitoring, Model Armor.
 #
-# Every price_usd is null until a human copies it from source_url and stamps
-# verified_on and verified_by (task H1). Never invent a price.
+# Rows with prefer: catalog are priced by scripts/refresh_rates.py from the Billing Catalog
+# SKU in catalog_match; the others are read from source_url and stamped with verified_on
+# and verified_by. A price neither source publishes stays null with a note. Never invent a price.
 
 rates:
 - id: gcp.cloud_logging.ingest
@@ -22,7 +23,7 @@ rates:
     unit: GiB
     scope: project
     period: month
-    notes: 'TODO: fill the free monthly allowance from the pricing page'
+    notes: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/stackdriver/pricing
@@ -54,7 +55,7 @@ rates:
     unit: spans
     scope: billing_account
     period: month
-    notes: 'TODO: fill the free monthly allowance from the pricing page'
+    notes: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/stackdriver/pricing
@@ -96,7 +97,7 @@ rates:
     unit: MiB
     scope: billing_account
     period: month
-    notes: 'TODO: fill the free monthly allowance from the pricing page'
+    notes: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/stackdriver/pricing
@@ -128,7 +129,7 @@ rates:
     unit: tokens
     scope: billing_account
     period: month
-    notes: 'TODO: fill the free monthly allowance from the pricing page'
+    notes: null
   effective_from: null
   effective_to: null
   source_url: https://cloud.google.com/security-command-center/pricing#model-armor

@@ -62,6 +62,7 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T45 | Company sizes and bigger data defaults | Consistency (now) | T44 | claude-code | done | small/mid/large in options.yaml; loaded_per_day dropdown; BigQuery templates at 10 TB (decided 2026-12-19) |
 | T46 | quick_estimate: one server-written answer for every client | Consistency (now) | T45 | claude-code | done | MCP tool, POST /quick-estimate, CLI quick; template picked by keywords |
 | T47 | Phase 1 scope note and clearer savings wording | Consistency (now) | T46 | claude-code | done | scope on every result; "saves $X"; ADK prompt updated |
+| T48 | Phase 1 release: docs, changelog, version 0.1.0 | Release | T47 | claude-code | done | docs match T37 to T47; stale rate-file TODO notes removed (no price changed); CHANGELOG 0.1.0; __version__ 0.1.0 |
 | H1 | Review the fetched prices | Human | T33 | ravi | todo | prices filled by T33; review the rates/ diff and the 7 null rows |
 | H2 | Review the golden cases | Human | T34 | ravi | todo | check the two cases against their pages |
 | H3 | Review the preset basis | Human | T35 | ravi | todo | change numbers once real traffic is known |
@@ -815,6 +816,22 @@ The same question asked from ADK, Claude Code, Claude in VS Code and Copilot gav
 - Compare summaries say "saves $X"; the ADK prompt forbids "savings of $-X".
 - `make check` passes.
 
+## Phase 11: Phase 1 release
+
+### T48 · Phase 1 release: docs, changelog, version 0.1.0
+
+**Goal.** Everything a reader sees matches what is on main, ready to tag `v0.1.0`.
+
+**Files.** `README.md`, `docs/*.md`, `agent/README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `rates/gcp/*.yaml` (comments and free-tier notes only), `src/ai_cost_compass/data/snapshot.json` (the same notes), `src/ai_cost_compass/__init__.py`.
+
+**Done when.**
+- README, ARCHITECTURE, CLIENTS, USER_GUIDE, COST_MODEL and the agent README list seven MCP tools and the `/quick-estimate` route, and describe company sizes and the Phase 1 scope.
+- The rate counts in the README match `ai-cost-compass sources`.
+- No rate file or snapshot row carries a stale `TODO`; no `price_usd` changed.
+- `CHANGELOG.md` has a `[0.1.0]` section covering T01 to T47; `__version__` is `0.1.0`.
+- `docs/BUILD_REPORT.md` has a section for T37 to T48.
+- `make check` passes and `uv build` makes `ai_cost_compass-0.1.0` artifacts.
+
 ---
 
 ## Human steps
@@ -822,7 +839,7 @@ The same question asked from ADK, Claude Code, Claude in VS Code and Copilot gav
 These are for Ravi (or whoever he assigns). The code editor must not do them.
 
 ### H1 · Review the fetched prices
-T33 filled 134 of 141 rows. Read the diff of `rates/gcp/*.yaml` (each catalog row names its SKU; each page row names its page), and decide on the 7 null rows: Gemini 2.5 batch cached input (Google publishes no price) and text-embedding-005 (priced per character). Calls worth a second look are listed in `docs/BUILD_REPORT.md`. After that, `make refresh` keeps catalog rows current; page rows need a re-check when Google changes those pages.
+T33 filled 134 of 141 rows; T37 added the model rows (436 rows now, 429 priced: 340 from the catalog, 89 from pages). Read the diff of `rates/gcp/*.yaml` (each catalog row names its SKU; each page row names its page), and decide on the 7 null rows: Gemini 2.5 batch cached input (Google publishes no price) and text-embedding-005 (priced per character). Calls worth a second look are listed in `docs/BUILD_REPORT.md`. After that, `make refresh` keeps catalog rows current; page rows need a re-check when Google changes those pages.
 
 ### H2 · Review the golden cases
 Check the two cases in `tests/golden/cases/` against the pages they quote. Add a case whenever a Google page gains a worked example the engine can express.
@@ -834,7 +851,7 @@ Read the "Basis for the presets" header in `providers/gcp/options.yaml` and chan
 Done locally: the key is in `.env`. For the weekly `Refresh prices` workflow, also add it as the `GCP_PRICING_API_KEY` repository secret and run the workflow once by hand.
 
 ### H5 · Go public
-The licence is MIT. Making the repository public, setting up PyPI trusted publishing and tagging `v0.1.0` are your steps.
+The licence is MIT and `__version__` is `0.1.0` (T48). Making the repository public, setting up PyPI trusted publishing and tagging `v0.1.0` (which runs `release.yml`) are your steps.
 
 ### H6 · Deploy (dropped)
 Not needed: the project runs locally. `deploy/cloud_run/` and `deploy/agent_engine/` stay as optional guides for anyone hosting their own copy.

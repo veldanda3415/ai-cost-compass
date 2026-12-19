@@ -5,7 +5,7 @@ The ai-cost-compass MCP server can run in two ways:
 - **stdio** (`ai-cost-compass-mcp`): the client starts it as a local process. No network is used, and it reads the bundled price snapshot.
 - **Stateless streamable HTTP** (`ai-cost-compass-http` or `make serve`, path `/mcp`): run it on your machine in one terminal and connect from another (below). If you choose to host your own copy, `deploy/cloud_run/deploy.sh` puts it on Cloud Run; nothing is hosted for you.
 
-Both serve the same six tools (`estimate`, `compare`, `compare_models`, `list_options`, `search_catalog`, `pricing_sources`) and two kinds of resources (`compass://templates/{name}` and `compass://price-changelog`). The server speaks MCP protocol revision 2026-07-28, which is stateless and has no initialize handshake, and still accepts older clients that use the handshake.
+Both serve the same seven tools (`quick_estimate`, `estimate`, `compare`, `compare_models`, `list_options`, `search_catalog`, `pricing_sources`) and two kinds of resources (`compass://templates/{name}` and `compass://price-changelog`). The server speaks MCP protocol revision 2026-07-28, which is stateless and has no initialize handshake, and still accepts older clients that use the handshake.
 
 ## Already set up in the repo
 
@@ -133,7 +133,7 @@ Self-hosted (streamable HTTP):
 }
 ```
 
-Run `/mcp` inside Gemini CLI to check that the six tools are listed.
+Run `/mcp` inside Gemini CLI to check that the seven tools are listed.
 
 ## Any other MCP client
 

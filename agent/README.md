@@ -2,10 +2,11 @@
 
 `cost_architect` is a Gemini agent built with [google-adk](https://google.github.io/adk-docs/) (2.17). It turns a plain-English description of an AI agent into an `EstimateRequest`, calls the ai-cost-compass MCP tools, and explains the result:
 
-1. It calls `list_options`, picks the closest template and sets the five blocks' dropdowns from what you said.
-2. It asks at most two questions, and only when the traffic or the model is unknown.
-3. It calls `estimate`, then calls `compare` with two or three cheaper variants (Flash-Lite, more caching, Cloud Run instead of Agent Engine, BigQuery editions instead of on-demand).
-4. It replies with the monthly low, likely and high totals, the biggest block, the top savings, and its assumptions.
+1. If you give no volumes (no conversations a day, no data sizes), it calls `quick_estimate` with your own words and shows the answer exactly as returned: small, mid-size and large companies side by side, the same answer every other client gets.
+2. Otherwise it calls `list_options`, picks the closest template and sets the company size and the five blocks' dropdowns from what you said.
+3. It asks at most two questions, and only when the traffic or the model is unknown.
+4. It calls `estimate`, then calls `compare` with two or three cheaper variants (Flash-Lite, more caching, Cloud Run instead of Agent Engine, BigQuery editions instead of on-demand). If you ask which model to use, it calls `compare_models`.
+5. It replies with the monthly low, likely and high totals, the biggest block, the top savings ("saves $X"), its assumptions, and the Phase 1 scope note (Google Cloud only).
 
 Every number comes from a tool result; the agent never does arithmetic itself. The figures are list prices as of the snapshot date.
 

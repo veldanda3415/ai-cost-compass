@@ -2,6 +2,34 @@
 
 Newest build first. The first build's report (T01 to T30) follows the local release section unchanged, so parts of it describe the state before T31.
 
+## Phase 1 release (T37 to T48)
+
+- **Date:** 2026-12-19
+- **Branches:** `build/models-now` (PR #3), `build/client-configs` (PR #4), `build/sizes-and-consistency` (PR #5), all merged; `release/phase-1` for T48.
+- **Built by:** Claude Code, after these decisions by Ravi: price every per-token model with tiers worked out from price and version (2026-12-18); show small, mid-size and large companies for a question with no volumes, with bigger data defaults, and say "Phase 1: Google Cloud only" in every answer (2026-12-19).
+
+### Summary
+
+- **Prices.** 436 curated rates, 429 priced: 340 from the Cloud Billing Catalog API, 89 from Google's pricing pages. The same 7 stay `null` (Gemini 2.5 batch cached input, text-embedding-005). Snapshot dated 2026-12-18 with 9,869 catalog SKUs for added services.
+- **Models.** 42 models in 15 families, each with a high, medium and low tier where the family has them; default `google:medium` (gemini-4-hydrogen in this snapshot).
+- **Tools.** Seven MCP tools: `quick_estimate`, `estimate`, `compare`, `compare_models`, `list_options`, `search_catalog`, `pricing_sources`. The same operations as HTTP routes and CLI commands.
+- **One answer everywhere.** `quick_estimate` picks the template from the user's words on the server and writes the answer as markdown, so Claude Code, VS Code, Cursor, Kiro, Gemini CLI and the ADK agent all show the same text.
+- **Checks.** `make check` passes: lint, format, 399 tests, no schema drift.
+- **T48.** Docs brought up to date with T37 to T47; leftover `TODO` free-tier notes and "price_usd is null" headers removed from six rate files and the matching 12 notes patched in the snapshot (no price or date changed; an offline rebuild was not used because it would have reset 119 `verified_on` dates from 2026-12-18 to 2026-12-17); `CHANGELOG.md` 0.1.0; `__version__` 0.1.0.
+
+### What could not be checked here
+
+- Each client by hand: the user re-tests the same vague question in Claude Code, VS Code with Copilot, Cursor, Kiro, Gemini CLI and the ADK agent (H7).
+- The weekly `Refresh prices` workflow on GitHub, which needs the repository secret (H4).
+- Tagging `v0.1.0`, going public and PyPI (H5).
+
+### Known follow-ups
+
+- `rates/gcp/*.yaml` `verified_on` for catalog rows says 2026-12-17 while the bundled snapshot says 2026-12-18; the next `make refresh` brings them together.
+- Self-hosted models, quantization, the lifecycle block and savings levers are T39 to T42.
+
+---
+
 ## Local release (T31 to T36)
 
 - **Date:** 2026-12-17

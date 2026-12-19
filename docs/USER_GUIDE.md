@@ -113,7 +113,7 @@ In `~/.gemini/settings.json` (all projects) or `.gemini/settings.json` (one proj
 }
 ```
 
-Type `/mcp` inside Gemini CLI to check that six tools are listed.
+Type `/mcp` inside Gemini CLI to check that seven tools are listed.
 
 ### Local HTTP, for any client
 
