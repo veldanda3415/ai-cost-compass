@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ai-cost-compass": {
+      "command": "uv",
+      "args": ["run", "--directory", "${workspaceFolder}", "--extra", "mcp", "ai-cost-compass-mcp"]
+    }
+  }
+}

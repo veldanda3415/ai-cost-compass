@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "ai-cost-compass": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "${workspaceFolder}", "--extra", "mcp", "ai-cost-compass-mcp"]
+    }
+  }
+}
