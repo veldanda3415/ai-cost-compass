@@ -3,9 +3,13 @@
 Order of layers, each overriding the one before by item id:
 
 1. template defaults (option-file item defaults and the template's workload numbers),
-2. dropdown presets (request preset over template preset over options default),
-3. advanced items (the template's, then the request's),
+2. dropdown presets (request preset over company size over template preset over options
+   default),
+3. advanced items (the template's, the company size's, then the request's),
 4. extras.
+
+A company size (``workload.size``) sits between the template and the request: it sets
+conversations per day and, block by block, dropdowns and advanced items.
 
 This module is pure: no file writes, no mutated globals. It is provider-agnostic; the
 provider's options file and templates supply every id.
@@ -125,6 +129,7 @@ class ResolvedRequest(BaseModel):
     region: str
     as_of: date
     template: str
+    size: str | None = None
     presets: dict[str, dict[str, str]]
     choices: dict[str, str]
     lines: list[QuantityLine]
@@ -161,6 +166,7 @@ class ResolvedRequest(BaseModel):
             }
         workload = {
             "template": self.template,
+            **({"size": self.size} if self.size else {}),
             "conversations_per_day": _line_json(self.line(CONVERSATIONS_PER_DAY)),
             "turns_per_conversation": _line_json(self.line(TURNS_PER_CONVERSATION)),
             "days_per_month": _line_json(self.line(DAYS_PER_MONTH))["likely"],
@@ -369,6 +375,15 @@ def resolve(request: EstimateRequest, today: date | None = None) -> ResolvedRequ
     template_name = request.workload.template
     template = None if template_name == "custom" else load_template(provider.id, template_name)
 
+    size_name = request.workload.size
+    size = None
+    if size_name is not None:
+        size = options.sizes.get(size_name)
+        if size is None:
+            raise UnknownOption(
+                f"unknown size {size_name!r}; allowed sizes: {', '.join(options.sizes) or 'none'}"
+            )
+
     region = request.region or (template.workload.region if template else options.default_region)
     as_of = request.as_of or today or datetime.now(UTC).date()
 
@@ -384,6 +399,8 @@ def resolve(request: EstimateRequest, today: date | None = None) -> ResolvedRequ
         given = getattr(request.workload, field_name)
         if given is not None:
             rng, source = given, "user"
+        elif size is not None and field_name == "conversations_per_day":
+            rng, source = size.conversations_per_day, "preset"
         elif template is not None:
             rng, source = getattr(template.workload, field_name), "template"
         else:
@@ -415,12 +432,23 @@ def resolve(request: EstimateRequest, today: date | None = None) -> ResolvedRequ
         template_input = template_input or BlockInput()
         request_input = request.blocks.get(block_id) or BlockInput()
 
-        resolved_preset = _resolve_presets(
+        without_size = _resolve_presets(
             block_id, block, template_input.preset, request_input.preset
         )
+        size_input = BlockInput()
+        size_block = size.blocks.get(block_id) if size is not None else None
+        if size_block is not None and not any(
+            without_size.get(d) == v for d, v in size_block.unless.items()
+        ):
+            size_input = BlockInput(preset=size_block.preset, advanced=size_block.advanced)
+        resolved_preset = _resolve_presets(
+            block_id, block, {**template_input.preset, **size_input.preset}, request_input.preset
+        )
         presets[block_id] = resolved_preset
+        # "At defaults" means the template and the request left the block alone; a size's
+        # settings do not count, so estimated overheads still apply under a size.
         at_defaults[block_id] = (
-            all(resolved_preset[d] == dd.default for d, dd in block.dropdowns.items())
+            all(without_size[d] == dd.default for d, dd in block.dropdowns.items())
             and not template_input.advanced
             and not request_input.advanced
         )
@@ -463,9 +491,12 @@ def resolve(request: EstimateRequest, today: date | None = None) -> ResolvedRequ
                 )
                 if spec is not None:
                     specs[item_id] = spec
-        # Layer 3: advanced items, the template's then the request's.
+        # Layer 3: advanced items, the template's, the size's, then the request's.
         _apply_advanced(
             block_id, block, template_input.advanced, "template", options, lines, choices, specs
+        )
+        _apply_advanced(
+            block_id, block, size_input.advanced, "preset", options, lines, choices, specs
         )
         _apply_advanced(
             block_id, block, request_input.advanced, "user", options, lines, choices, specs
@@ -505,6 +536,7 @@ def resolve(request: EstimateRequest, today: date | None = None) -> ResolvedRequ
         region=region,
         as_of=as_of,
         template=template_name,
+        size=size_name,
         presets=presets,
         choices=choices,
         lines=all_lines,

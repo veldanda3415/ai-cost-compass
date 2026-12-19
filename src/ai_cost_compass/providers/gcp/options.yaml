@@ -15,7 +15,11 @@
 #   turn; 10% of the corpus is re-embedded at each refresh; web grounding on 10% of turns for
 #   "some_turns". Vector Search runs 1 node up to 10 GB of corpus, 2 for 100 GB, 8 for 1 TB.
 # - Data: on-demand scans and storage scale by 10x per step from 100 GB; editions run 200
-#   slot-hours a month with autoscaling averaging 25% of the maximum.
+#   slot-hours a month with autoscaling averaging 25% of the maximum. Templates that keep
+#   business data in BigQuery (workflow, orchestrator, extraction, text to SQL, research) start
+#   at 10 TB scanned a month over 10 TB stored, a mid-size company's warehouse (raised from
+#   1 TB on 2026-12-19); the support chatbot at 1 TB. Daily loads through the Storage Write API
+#   are 30x the daily figure a month; batch loads are free, so "none" also covers them.
 # - Compute: medium instances are 2 vCPU / 4 GiB; a turn keeps an instance busy about 5 s
 #   (model latency plus tool calls), with 2 s and 15 s as the other choices. Agent Engine turns
 #   write two session events (user and agent) and, with memory, one Memory Bank read and half a
@@ -464,6 +468,30 @@ blocks:
             label: 100 TB
             sets:
               bigquery.storage.active_gb: {low: 51200, likely: 102400, high: 204800, unit: GiB, cost_direction: up}
+      loaded_per_day:
+        label: Data loaded per day (Storage Write API)
+        default: none
+        values:
+          none:
+            label: None, or batch loads only (batch loads are free)
+            sets:
+              bigquery.storage_write_gb: {low: 0, likely: 0, high: 0, unit: GiB, cost_direction: up}
+          10gb:
+            label: About 10 GB a day
+            sets:
+              bigquery.storage_write_gb: {low: 150, likely: 300, high: 600, unit: GiB, cost_direction: up}
+          100gb:
+            label: About 100 GB a day
+            sets:
+              bigquery.storage_write_gb: {low: 1500, likely: 3000, high: 6000, unit: GiB, cost_direction: up}
+          300gb:
+            label: About 300 GB a day
+            sets:
+              bigquery.storage_write_gb: {low: 4500, likely: 9000, high: 18000, unit: GiB, cost_direction: up}
+          1tb:
+            label: About 1 TB a day
+            sets:
+              bigquery.storage_write_gb: {low: 15360, likely: 30720, high: 61440, unit: GiB, cost_direction: up}
       dashboards:
         label: Dashboards
         default: none
@@ -826,6 +854,91 @@ blocks:
       - {id: ops.trace_spans_millions, unit: million_spans, cost_direction: up, description: Millions of Cloud Trace spans ingested per month, default: 0}
       - {id: ops.monitoring_metric_mib, unit: MiB, cost_direction: up, description: Cloud Monitoring metric data ingested per month in MiB, default: 0}
       - {id: ops.model_armor_share_of_prompts, unit: share, cost_direction: up, description: Share of prompts and answers screened by Model Armor, default: 0, bounds: {min: 0, max: 1}}
+
+# Company sizes (workload.size). A size is one more layer between the template and the request:
+# it sets traffic and the data platform together, and anything the request sets still wins.
+# Basis (decided 2026-12-19):
+# - Traffic: small 200, mid-size 2,000, large 20,000 conversations a day; turns per
+#   conversation stay the template's.
+# - Data: a mid-size company scans about 10 TB a month and loads about 100 GB a day. Active
+#   storage holds roughly the last 90 days of loads (about 10 TB at 100 GB a day); older tables
+#   become long-term storage (about two more years' worth at 20 TB). Small and large are a
+#   tenth and ten times that. The data presets apply only when the template uses BigQuery
+#   (bigquery_pricing is not none), so a coding assistant does not gain a warehouse.
+# - Logging and monitoring grows with traffic: basic, standard, heavy.
+sizes:
+  small:
+    label: Small company
+    description: about 200 conversations a day; 1 TB scanned a month, about 10 GB loaded a day
+    data_summary: 1 TB scanned a month; 1 TB active and 2 TB long-term storage; about 10 GB loaded a day
+    conversations_per_day: {low: 100, likely: 200, high: 500}
+    blocks:
+      data:
+        unless: {bigquery_pricing: none}
+        preset: {scanned_per_month: 1tb, stored: 1tb, loaded_per_day: 10gb}
+        advanced:
+          - {item: bigquery.storage.long_term_gb, quantity: {low: 1024, likely: 2048, high: 4096}}
+      network_ops:
+        preset: {observability: basic}
+  mid:
+    label: Mid-size company
+    description: about 2,000 conversations a day; 10 TB scanned a month, about 100 GB loaded a day
+    data_summary: 10 TB scanned a month; 10 TB active and 20 TB long-term storage; about 100 GB loaded a day
+    conversations_per_day: {low: 1000, likely: 2000, high: 5000}
+    blocks:
+      data:
+        unless: {bigquery_pricing: none}
+        preset: {scanned_per_month: 10tb, stored: 10tb, loaded_per_day: 100gb}
+        advanced:
+          - {item: bigquery.storage.long_term_gb, quantity: {low: 10240, likely: 20480, high: 40960}}
+      network_ops:
+        preset: {observability: standard}
+  large:
+    label: Large company
+    description: about 20,000 conversations a day; 100 TB scanned a month, about 1 TB loaded a day
+    data_summary: 100 TB scanned a month; 100 TB active and 200 TB long-term storage; about 1 TB loaded a day
+    conversations_per_day: {low: 10000, likely: 20000, high: 50000}
+    blocks:
+      data:
+        unless: {bigquery_pricing: none}
+        preset: {scanned_per_month: 100tb, stored: 100tb, loaded_per_day: 1tb}
+        advanced:
+          - {item: bigquery.storage.long_term_gb, quantity: {low: 102400, likely: 204800, high: 409600}}
+      network_ops:
+        preset: {observability: heavy}
+
+# What the provider covers, said under every result.
+scope_note: >-
+  Phase 1 covers Google Cloud only. AWS, Azure and other AI platforms are planned for later
+  phases.
+
+# quick_estimate: a use case described in words, with no volumes, priced at every size.
+quick:
+  # Used when no template's keywords match the user's words.
+  default_template: workflow_operator
+  # The size whose breakdown, cheaper versions and assumptions are shown.
+  reference_size: mid
+  provider_label: Google Cloud
+  # Cheaper versions tried on the reference size. A version that saves nothing is left out.
+  variants:
+    - name: Cheaper main model
+      overrides: {blocks: {ai_models: {preset: {model: "google:low"}}}}
+    - name: Heavy context caching
+      overrides: {blocks: {ai_models: {preset: {caching: heavy}}}}
+    - name: Short answers
+      overrides: {blocks: {ai_models: {preset: {answer_length: short}}}}
+    - name: Smaller prompts
+      overrides: {blocks: {ai_models: {preset: {prompt_size: medium}}}}
+    - name: Cloud Run instead of Agent Engine
+      overrides: {blocks: {compute: {preset: {runs_on: cloud_run}}}}
+    - name: BigQuery Standard edition slots instead of on-demand
+      overrides: {blocks: {data: {preset: {bigquery_pricing: standard_slots}}}}
+  not_included:
+    - Engineering, integration and staff time to build and run the agent.
+    - Your existing systems (booking, ERP, CRM, payments) and their licences.
+    - Outside services the agent calls, such as payment processing, SMS, email or maps.
+    - A phone line and speech, unless the template is voice_agent.
+    - Taxes, support plans, negotiated discounts and committed-use discounts.
 
 # Old advanced item ids that requests may still use. The resolver reads them as the new id.
 item_aliases:

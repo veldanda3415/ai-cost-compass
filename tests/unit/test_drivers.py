@@ -83,7 +83,8 @@ def test_wide_range_names_top_driver(store, pin_all) -> None:
     blocks = pin_all({})
     for item in blocks["ai_models"]["advanced"]:
         if item["item"] == "model.input_tokens_per_turn":
-            item["quantity"] = {"low": 1000, "likely": 3000, "high": 2_000_000}
+            # Wide enough to swamp the template's fixed data-platform cost at this tiny traffic.
+            item["quantity"] = {"low": 1000, "likely": 3000, "high": 5_000_000}
     result = estimate(request(blocks), store=store)
     assert result.summary.monthly.high > 3 * result.summary.monthly.low
     [wide] = [w for w in result.warnings if w.code.value == "wide_range"]

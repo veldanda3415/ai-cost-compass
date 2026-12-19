@@ -1,0 +1,491 @@
+{
+  "$defs": {
+    "Assumption": {
+      "additionalProperties": false,
+      "description": "One thing the estimate rests on, with a sentence a reader can check. ``value`` holds a\nquantity's low, likely and high; ``text`` holds a chosen name (a model, a region).",
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "preset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preset"
+        },
+        "sentence": {
+          "title": "Sentence",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "template",
+            "preset",
+            "user",
+            "derived"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunValues"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "item",
+        "block",
+        "label",
+        "source",
+        "sentence"
+      ],
+      "title": "Assumption",
+      "type": "object"
+    },
+    "BiggestLine": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "likely": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Likely",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "block",
+        "label",
+        "likely"
+      ],
+      "title": "BiggestLine",
+      "type": "object"
+    },
+    "BlockTotal": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "high": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "High",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "likely": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Likely",
+          "type": "string"
+        },
+        "low": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Low",
+          "type": "string"
+        },
+        "share_of_likely": {
+          "title": "Share Of Likely",
+          "type": "number"
+        }
+      },
+      "required": [
+        "block",
+        "label",
+        "low",
+        "likely",
+        "high",
+        "share_of_likely"
+      ],
+      "title": "BlockTotal",
+      "type": "object"
+    },
+    "CheaperVersion": {
+      "additionalProperties": false,
+      "description": "A change tried on the reference size that lowers the likely monthly total.",
+      "properties": {
+        "monthly": {
+          "$ref": "#/$defs/Range"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "saving": {
+          "$ref": "#/$defs/Range"
+        }
+      },
+      "required": [
+        "name",
+        "monthly",
+        "saving"
+      ],
+      "title": "CheaperVersion",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "description": "Low, likely and high money values (strings in JSON).",
+      "properties": {
+        "high": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "High",
+          "type": "string"
+        },
+        "likely": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Likely",
+          "type": "string"
+        },
+        "low": {
+          "pattern": "^-?\\d+(\\.\\d+)?([eE][-+]?\\d+)?$",
+          "title": "Low",
+          "type": "string"
+        }
+      },
+      "required": [
+        "low",
+        "likely",
+        "high"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "RunValues": {
+      "additionalProperties": false,
+      "description": "A quantity per run. Not necessarily ordered: a line's quantity can be largest in the low\nrun (for example cached tokens when cache share has cost direction ``down``).",
+      "properties": {
+        "high": {
+          "minimum": 0,
+          "title": "High",
+          "type": "number"
+        },
+        "likely": {
+          "minimum": 0,
+          "title": "Likely",
+          "type": "number"
+        },
+        "low": {
+          "minimum": 0,
+          "title": "Low",
+          "type": "number"
+        }
+      },
+      "required": [
+        "low",
+        "likely",
+        "high"
+      ],
+      "title": "RunValues",
+      "type": "object"
+    },
+    "SizeEstimate": {
+      "additionalProperties": false,
+      "description": "One company size in a quick estimate.",
+      "properties": {
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/BlockTotal"
+          },
+          "title": "Blocks",
+          "type": "array"
+        },
+        "conversations_per_day": {
+          "$ref": "#/$defs/RunValues"
+        },
+        "data_summary": {
+          "title": "Data Summary",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "monthly": {
+          "$ref": "#/$defs/Range"
+        },
+        "one_time_setup": {
+          "$ref": "#/$defs/Range"
+        },
+        "per_conversation": {
+          "$ref": "#/$defs/Range"
+        },
+        "request": {
+          "additionalProperties": true,
+          "title": "Request",
+          "type": "object"
+        },
+        "size": {
+          "title": "Size",
+          "type": "string"
+        },
+        "unpriced_lines": {
+          "title": "Unpriced Lines",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "size",
+        "label",
+        "description",
+        "data_summary",
+        "conversations_per_day",
+        "monthly",
+        "per_conversation",
+        "one_time_setup",
+        "blocks",
+        "unpriced_lines",
+        "request"
+      ],
+      "title": "SizeEstimate",
+      "type": "object"
+    },
+    "Warning": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/WarningCode"
+        },
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "rate_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rate Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Warning",
+      "type": "object"
+    },
+    "WarningCode": {
+      "enum": [
+        "rate_changes_soon",
+        "long_context",
+        "quantity_out_of_bounds",
+        "catalog_match_by_name",
+        "unpriced_rates",
+        "estimated_network_overhead",
+        "wide_range",
+        "rate_fallback"
+      ],
+      "title": "WarningCode",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A use case in words, priced at every company size (docs/CONTRACT.md section 3.4).\n\n``answer_markdown`` is the whole answer, written by the server so every client shows the\nsame thing; clients show it as it is.",
+  "properties": {
+    "answer_markdown": {
+      "title": "Answer Markdown",
+      "type": "string"
+    },
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "assumptions": {
+      "items": {
+        "$ref": "#/$defs/Assumption"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "biggest_line": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BiggestLine"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "cheaper_versions": {
+      "items": {
+        "$ref": "#/$defs/CheaperVersion"
+      },
+      "title": "Cheaper Versions",
+      "type": "array"
+    },
+    "currency": {
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "disclaimer": {
+      "default": "List prices as of the snapshot date. No negotiated discounts, committed use or credits.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "matched_keywords": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Matched Keywords",
+      "type": "array"
+    },
+    "not_included": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Not Included",
+      "type": "array"
+    },
+    "reference_size": {
+      "title": "Reference Size",
+      "type": "string"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope"
+    },
+    "sizes": {
+      "items": {
+        "$ref": "#/$defs/SizeEstimate"
+      },
+      "title": "Sizes",
+      "type": "array"
+    },
+    "snapshot_date": {
+      "format": "date",
+      "title": "Snapshot Date",
+      "type": "string"
+    },
+    "template": {
+      "title": "Template",
+      "type": "string"
+    },
+    "template_description": {
+      "title": "Template Description",
+      "type": "string"
+    },
+    "template_label": {
+      "title": "Template Label",
+      "type": "string"
+    },
+    "template_source": {
+      "enum": [
+        "user",
+        "keywords",
+        "default"
+      ],
+      "title": "Template Source",
+      "type": "string"
+    },
+    "use_case": {
+      "title": "Use Case",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/Warning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "use_case",
+    "template",
+    "template_label",
+    "template_description",
+    "template_source",
+    "sizes",
+    "reference_size",
+    "snapshot_date",
+    "as_of",
+    "answer_markdown"
+  ],
+  "title": "QuickEstimateResult",
+  "type": "object"
+}

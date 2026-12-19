@@ -50,6 +50,7 @@ CONTRACT_DROPDOWNS = {
         "bigquery_pricing": ["on_demand", "none", "standard_slots", "enterprise_slots"],
         "scanned_per_month": ["1tb", "100gb", "10tb", "100tb"],
         "stored": ["1tb", "100gb", "10tb", "100tb"],
+        "loaded_per_day": ["none", "10gb", "100gb", "300gb", "1tb"],
         "dashboards": ["none", "looker_studio", "looker_studio_pro"],
     },
     "compute": {

@@ -259,6 +259,18 @@
       "title": "Disclaimer",
       "type": "string"
     },
+    "scope": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope"
+    },
     "snapshot_date": {
       "format": "date",
       "title": "Snapshot Date",

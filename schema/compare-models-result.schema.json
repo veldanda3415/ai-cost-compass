@@ -308,6 +308,18 @@
       "title": "Rows",
       "type": "array"
     },
+    "scope": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Scope"
+    },
     "skipped": {
       "items": {
         "$ref": "#/$defs/SkippedModel"

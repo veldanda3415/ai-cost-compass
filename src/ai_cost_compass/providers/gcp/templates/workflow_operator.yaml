@@ -3,6 +3,7 @@ label: Workflow operator
 description: >-
   An agent that carries out business workflows by calling tools and APIs over longer
   conversations, with large prompts carrying tool definitions and state, running on Cloud Run.
+keywords: ["workflow*", "work flow*", "automat*", "process*", "operation*", "booking*", "reservation*", "order*", "back office", "back-office", "approval*", "end to end", "end-to-end", "onboarding", "fulfil*"]
 workload:
   conversations_per_day: 500
   turns_per_conversation: 12
@@ -13,7 +14,7 @@ blocks:
   knowledge:
     preset: {retrieval: none, corpus_size: 1gb, refresh: monthly, web_grounding: "off"}
   data:
-    preset: {bigquery_pricing: on_demand, scanned_per_month: 1tb, stored: 1tb, dashboards: none}
+    preset: {bigquery_pricing: on_demand, scanned_per_month: 10tb, stored: 10tb, loaded_per_day: none, dashboards: none}
   compute:
     preset: {runs_on: cloud_run, size: medium, always_on: scale_to_zero, seconds_per_turn: "15"}
   network_ops:

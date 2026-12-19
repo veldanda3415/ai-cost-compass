@@ -4,6 +4,8 @@ This guide is for anyone who wants to know what an AI agent will cost on Google 
 
 ai-cost-compass runs on your own computer. It needs no Google Cloud account, API key or network connection to estimate, and nothing is hosted for you. Prices come from a snapshot of Google's list prices bundled with the tool. It gives **list prices only**: no negotiated or committed-use discounts, credits or taxes.
 
+**Scope.** Phase 1 covers Google Cloud only. AWS, Azure and other AI platforms are planned for later phases; every result says so.
+
 **Contents**
 
 1. [Install](#1-install)
@@ -134,7 +136,9 @@ More setups, including a self-hosted copy on Cloud Run, are in [CLIENTS.md](CLIE
 
 ### What to ask
 
-Say what the agent does and how busy it is. The assistant fills in the rest from a template and tells you what it assumed. For example:
+You can start with just the use case, with no numbers: *"Estimate the cost for a car rental company automating its complete workflow."* The assistant calls `quick_estimate`, which picks the template on the server from your words and prices a **small, a mid-size and a large company** side by side. It returns one written answer that looks the same in every assistant (Claude, Gemini CLI, ADK, Copilot and others).
+
+When you know how busy the agent will be, say so, and the assistant builds one exact estimate. It fills in the rest from a template and tells you what it assumed. For example:
 
 - *"Use ai-cost-compass: a customer support bot answering from our help docs, 2,000 conversations a day, about 6 turns each."*
 - *"Same bot, but on a Claude model. What does it cost, and what are the cheapest changes?"*
@@ -161,6 +165,7 @@ The two things that move the answer most are **traffic** (conversations per day 
 
 | Tool | You give it | It returns |
 |---|---|---|
+| `quick_estimate` | `request`: `{use_case, template?, region?}` with the user's own words as `use_case` | For a use case with no volumes: the template picked from the words (and the words that picked it), a small, mid-size and large company priced side by side, the mid-size split by block, cheaper versions, assumptions, what is not included, and `answer_markdown`, the whole answer written by the server. The assistant shows that answer as it is. |
 | `list_options` | nothing | Everything a request may contain: the workload fields, the five blocks with their dropdowns, allowed values and defaults, the advanced inputs, the templates, the models with their family and tier. The assistant calls this first. |
 | `estimate` | `request` (an [estimate request](#5-what-you-provide)) | Monthly low, likely and high totals; a split by block; every cost line with its quantity, unit price, price source and date; the inputs that drive the cost most; the assumptions in plain sentences; warnings. |
 | `compare` | `request` and 1 to 6 `variants`, each `{name, overrides}` where `overrides` is part of a request | The base and each variant ranked by likely monthly total, the change against the base, the lines that changed, and what each variant assumes differently. |
@@ -202,6 +207,7 @@ Settings are applied in layers, each overriding the one before: **template, then
 | Field | Meaning | Default |
 |---|---|---|
 | `workload.template` | The starting point (table below), or `custom` | `support_chatbot` |
+| `workload.size` | Company size: `small`, `mid` or `large` (table below). Sets conversations per day and the data platform together; anything you set yourself still wins | none |
 | `workload.conversations_per_day` | Conversations (sessions, calls, documents) per day | from the template |
 | `workload.turns_per_conversation` | Model turns per conversation | from the template |
 | `workload.days_per_month` | Active days a month | 30 |
@@ -223,6 +229,16 @@ Pick the template closest to your agent. Each one sets sensible usage for its ki
 | `batch_extraction` | Offline extraction, one call per document, mostly batch | 10,000 × 1 | `google:low` | none | Cloud Run functions |
 | `content_generation` | Bulk long texts, mostly batch | 2,000 × 1 | `google:medium` | none | Cloud Run functions |
 
+A **company size** sits between the template and your own settings. It sets the traffic and, for templates that keep business data in BigQuery, the data platform. Turns per conversation and the model stay the template's.
+
+| Size | Conversations a day | BigQuery scanned a month | Stored (active + long-term) | Loaded a day (Storage Write API) | Logging and monitoring |
+|---|---|---|---|---|---|
+| `small` | 200 (100 to 500) | 1 TB | 1 TB + 2 TB | about 10 GB | basic |
+| `mid` | 2,000 (1,000 to 5,000) | 10 TB | 10 TB + 20 TB | about 100 GB | standard |
+| `large` | 20,000 (10,000 to 50,000) | 100 TB | 100 TB + 200 TB | about 1 TB | heavy |
+
+Active storage holds roughly the last 90 days of loads; older tables become long-term storage. Batch loads are free, so if you load in batches set `loaded_per_day` to `none`.
+
 ### 5.2 Blocks and dropdowns
 
 The cost is split into five blocks. Each has a few dropdowns with plain choices; set only the ones you care about, under `blocks.<block>.preset`.
@@ -231,11 +247,11 @@ The cost is split into five blocks. Each has a few dropdowns with plain choices;
 |---|---|
 | `ai_models` | `model`: see 5.3 (**google:medium**) · `prompt_size`: small, **medium**, large · `answer_length`: **short**, medium, long · `caching`: none, **some**, heavy · `tier`: **standard**, flex_batch, priority |
 | `knowledge` | `retrieval`: none, **rag_engine**, vector_search, bigquery_vector, agent_search · `corpus_size`: 1gb, **10gb**, 100gb, 1tb · `refresh`: **monthly**, weekly, daily · `web_grounding`: **off**, some_turns, every_turn |
-| `data` | `bigquery_pricing`: none, **on_demand**, standard_slots, enterprise_slots · `scanned_per_month`: 100gb, **1tb**, 10tb, 100tb · `stored`: 100gb, **1tb**, 10tb, 100tb · `dashboards`: **none**, looker_studio, looker_studio_pro |
+| `data` | `bigquery_pricing`: none, **on_demand**, standard_slots, enterprise_slots · `scanned_per_month`: 100gb, **1tb**, 10tb, 100tb · `stored`: 100gb, **1tb**, 10tb, 100tb · `loaded_per_day`: **none**, 10gb, 100gb, 300gb, 1tb · `dashboards`: **none**, looker_studio, looker_studio_pro |
 | `compute` | `runs_on`: **agent_engine**, cloud_run, cloud_run_functions, gke_autopilot · `size`: small, **medium**, large · `always_on`: **scale_to_zero**, one_warm, two_warm · `seconds_per_turn`: 2, **5**, 15 |
 | `network_ops` | `exposure`: **public_lb**, internal_only, api_gateway · `private_link`: **none**, ha_vpn, interconnect · `egress`: **low**, medium, high · `observability`: **basic**, standard, heavy |
 
-A template changes some of these defaults (the table in 5.1 shows the main ones). `uv run ai-cost-compass options`, or the `list_options` tool, always shows the current list.
+A template changes some of these defaults (the table in 5.1 shows the main ones). Templates that keep business data in BigQuery (`workflow_operator`, `multi_agent_orchestrator`, `batch_extraction`, `text_to_sql`, `research_analyst`) start at 10 TB scanned a month over 10 TB stored; `support_chatbot` at 1 TB. `uv run ai-cost-compass options`, or the `list_options` tool, always shows the current list.
 
 ### 5.3 Models
 
@@ -368,6 +384,7 @@ Run each with `uv run` from the project folder. Add `--json` to any of them for 
 
 | Command | Does |
 |---|---|
+| `ai-cost-compass quick "USE CASE" [--template NAME]` | Prices a use case in words at every company size and prints the same answer `quick_estimate` gives |
 | `ai-cost-compass options` | Lists templates, blocks, dropdowns, advanced items, models and today's model tiers |
 | `ai-cost-compass estimate FILE` | Estimates a request file |
 | `ai-cost-compass compare FILE --variant NAME=PATH ...` | Compares the request with up to six variant files |
@@ -387,6 +404,7 @@ Examples to start from are in [`examples/`](../examples/): `support_chatbot.json
 
 | Route | Body or query | Returns |
 |---|---|---|
+| `POST /quick-estimate` | `{"use_case": "...", "template": null, "region": null}` | the quick estimate, with `answer_markdown` |
 | `POST /estimate` | an estimate request | the estimate result |
 | `POST /compare` | `{"request": {...}, "variants": [{"name": "...", "overrides": {...}}]}` | the comparison |
 | `POST /compare-models` | `{"request": {...}, "models": [...]}` (`models` optional) | the model ranking |

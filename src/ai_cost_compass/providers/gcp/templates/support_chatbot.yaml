@@ -3,6 +3,7 @@ label: Support chatbot
 description: >-
   A customer support assistant that answers questions from a document corpus with RAG,
   keeps short multi-turn conversations, and runs on Agent Engine behind a public endpoint.
+keywords: ["support", "customer service", "customer care", "helpdesk", "help desk", "faq*", "chatbot*", "chat bot*", "complaint*", "ticket*", "enquir*", "inquir*"]
 workload:
   conversations_per_day: 1000
   turns_per_conversation: 6
@@ -13,7 +14,7 @@ blocks:
   knowledge:
     preset: {retrieval: rag_engine, corpus_size: 10gb, refresh: monthly, web_grounding: "off"}
   data:
-    preset: {bigquery_pricing: on_demand, scanned_per_month: 100gb, stored: 100gb, dashboards: none}
+    preset: {bigquery_pricing: on_demand, scanned_per_month: 1tb, stored: 1tb, loaded_per_day: none, dashboards: none}
   compute:
     preset: {runs_on: agent_engine, size: medium, always_on: scale_to_zero, seconds_per_turn: "5"}
   network_ops:

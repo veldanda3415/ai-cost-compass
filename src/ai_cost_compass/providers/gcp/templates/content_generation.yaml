@@ -8,6 +8,7 @@ label: Content generation
 description: >-
   Bulk generation of long texts (product descriptions, reports, articles), mostly through flex
   / batch processing, stored in Cloud Storage. Runs as Cloud Run functions.
+keywords: ["content", "marketing", "blog*", "article*", "copywriting", "product description*", "social media", "newsletter*", "write posts", "seo"]
 workload:
   conversations_per_day: 2000  # pieces per day
   turns_per_conversation: 1
@@ -20,7 +21,7 @@ blocks:
   knowledge:
     preset: {retrieval: none, corpus_size: 1gb, refresh: monthly, web_grounding: "off"}
   data:
-    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, dashboards: none}
+    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, loaded_per_day: none, dashboards: none}
     advanced:
       - {item: gcs.standard_gb, quantity: {low: 10, likely: 50, high: 200}}
   compute:

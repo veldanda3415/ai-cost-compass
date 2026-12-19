@@ -3,6 +3,7 @@ label: Multi-agent orchestrator
 description: >-
   A coordinator that routes each turn with a light model, hands work to a main model and
   sometimes to a reasoning model, keeping one warm instance on Agent Engine.
+keywords: ["multi-agent", "multi agent", "multiagent", "orchestrat*", "several agents", "multiple agents", "team of agents", "agents working together", "router"]
 workload:
   conversations_per_day: 1000
   turns_per_conversation: 6
@@ -17,7 +18,7 @@ blocks:
   knowledge:
     preset: {retrieval: rag_engine, corpus_size: 10gb, refresh: monthly, web_grounding: "off"}
   data:
-    preset: {bigquery_pricing: on_demand, scanned_per_month: 1tb, stored: 1tb, dashboards: none}
+    preset: {bigquery_pricing: on_demand, scanned_per_month: 10tb, stored: 10tb, loaded_per_day: none, dashboards: none}
   compute:
     preset: {runs_on: agent_engine, size: medium, always_on: one_warm, seconds_per_turn: "15"}
   network_ops:

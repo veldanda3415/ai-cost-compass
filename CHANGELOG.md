@@ -4,7 +4,15 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
-The first build (tasks T01 to T30 in `TASKS.md`) and the local release (T31 to T36).
+The first build (tasks T01 to T30 in `TASKS.md`), the local release (T31 to T36), models (T37, T38, T43, T44) and company sizes with one answer in every client (T45 to T47).
+
+### Company sizes and consistent answers
+
+- **Company sizes.** `workload.size` (`small`, `mid`, `large`) sets conversations per day, BigQuery scans, active and long-term storage, daily loads and logging together. Mid-size: 2,000 conversations a day, 10 TB scanned a month, 10 TB active plus 20 TB long-term storage, about 100 GB loaded a day.
+- **Bigger data defaults.** A new `loaded_per_day` dropdown prices the Storage Write API. Templates that keep business data in BigQuery start at 10 TB scanned over 10 TB stored (was 1 TB); `support_chatbot` at 1 TB (was 100 GB).
+- **`quick_estimate`.** A new MCP tool, `POST /quick-estimate` and `ai-cost-compass quick`: a use case in words is priced at every size, with the template picked on the server and the whole answer written by the server, so every client shows the same thing.
+- **Scope note.** Every result says that Phase 1 covers Google Cloud only.
+- **Clearer savings.** Compare summaries say "saves $X" rather than a negative delta; the ADK agent is told to do the same and to name models by the ids the tools return.
 
 ### Local release
 

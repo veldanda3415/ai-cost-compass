@@ -82,6 +82,8 @@ class Summary(_Model):
     as_of: date
     unpriced_lines: int
     disclaimer: str = DISCLAIMER
+    #: what the provider covers, from its options file
+    scope: str | None = None
 
 
 class BlockTotal(_Model):
@@ -204,6 +206,7 @@ class CompareResult(_Model):
     snapshot_date: date
     as_of: date
     disclaimer: str = DISCLAIMER
+    scope: str | None = None
 
 
 QUALITY_NOTE = (
@@ -246,3 +249,61 @@ class CompareModelsResult(_Model):
     snapshot_date: date
     as_of: date
     disclaimer: str = DISCLAIMER
+    scope: str | None = None
+
+
+class SizeEstimate(_Model):
+    """One company size in a quick estimate."""
+
+    size: str
+    label: str
+    description: str
+    #: the data platform the size assumes, or why it adds none for this template
+    data_summary: str
+    conversations_per_day: RunValues
+    monthly: Range
+    per_conversation: Range
+    one_time_setup: Range
+    blocks: list[BlockTotal]
+    unpriced_lines: int
+    #: the full request this size was priced with, to change and send to estimate
+    request: dict[str, Any]
+
+
+class CheaperVersion(_Model):
+    """A change tried on the reference size that lowers the likely monthly total."""
+
+    name: str
+    monthly: Range
+    #: how much lower than the reference size, as a positive amount
+    saving: Range
+
+
+class QuickEstimateResult(_Model):
+    """A use case in words, priced at every company size (docs/CONTRACT.md section 3.4).
+
+    ``answer_markdown`` is the whole answer, written by the server so every client shows the
+    same thing; clients show it as it is.
+    """
+
+    use_case: str
+    template: str
+    template_label: str
+    template_description: str
+    #: the words of the use case that matched the template's keywords; empty when none did
+    matched_keywords: list[str] = Field(default_factory=list)
+    template_source: Literal["user", "keywords", "default"]
+    sizes: list[SizeEstimate]
+    reference_size: str
+    cheaper_versions: list[CheaperVersion] = Field(default_factory=list)
+    #: the reference size's assumptions
+    assumptions: list[Assumption] = Field(default_factory=list)
+    biggest_line: BiggestLine | None = None
+    not_included: list[str] = Field(default_factory=list)
+    warnings: list[Warning] = Field(default_factory=list)
+    currency: str = "USD"
+    snapshot_date: date
+    as_of: date
+    disclaimer: str = DISCLAIMER
+    scope: str | None = None
+    answer_markdown: str

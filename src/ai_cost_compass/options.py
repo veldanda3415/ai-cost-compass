@@ -9,7 +9,13 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ai_cost_compass.request import BlockInput, Quantity, QuantityNumber, QuantityRange
+from ai_cost_compass.request import (
+    AdvancedItem,
+    BlockInput,
+    Quantity,
+    QuantityNumber,
+    QuantityRange,
+)
 
 CostDirection = Literal["up", "down"]
 ItemKind = Literal["quantity", "choice", "list"]
@@ -141,6 +147,41 @@ class ModelInfo(_Model):
         return tuple(int(part) for part in self.version.split("."))
 
 
+class SizeBlock(_Model):
+    """What a company size sets in one block. ``unless`` names dropdown values (as resolved
+    from the template and the request) that switch the size's settings off for that block."""
+
+    unless: dict[str, str] = Field(default_factory=dict)
+    preset: dict[str, str] = Field(default_factory=dict)
+    advanced: list[AdvancedItem] = Field(default_factory=list)
+
+
+class Size(_Model):
+    """A company size (``workload.size``): traffic and data platform set together."""
+
+    label: str
+    description: str
+    #: one line on the data platform the size assumes, for summaries
+    data_summary: str | None = None
+    conversations_per_day: Quantity
+    blocks: dict[str, SizeBlock] = Field(default_factory=dict)
+
+
+class QuickVariant(_Model):
+    name: str
+    overrides: dict[str, Any]
+
+
+class QuickOptions(_Model):
+    """Settings for ``quick_estimate``: a use case in words, priced at every size."""
+
+    default_template: str
+    reference_size: str
+    provider_label: str
+    variants: list[QuickVariant] = Field(default_factory=list)
+    not_included: list[str] = Field(default_factory=list)
+
+
 class Options(_Model):
     version: int
     provider: str
@@ -152,12 +193,35 @@ class Options(_Model):
     item_aliases: dict[str, str] = Field(default_factory=dict)
     model_families: dict[str, ModelFamily] = Field(default_factory=dict)
     models: dict[str, ModelInfo] = Field(default_factory=dict)
+    sizes: dict[str, Size] = Field(default_factory=dict)
+    #: what the provider covers, said under every result
+    scope_note: str | None = None
+    quick: QuickOptions | None = None
 
     @model_validator(mode="after")
     def _known_families(self) -> Options:
         for model_id, info in self.models.items():
             if info.family not in self.model_families:
                 raise ValueError(f"model {model_id} names unknown family {info.family!r}")
+        return self
+
+    @model_validator(mode="after")
+    def _known_size_settings(self) -> Options:
+        for name, size in self.sizes.items():
+            for block_id, setting in size.blocks.items():
+                if block_id not in self.blocks:
+                    raise ValueError(f"size {name} names unknown block {block_id!r}")
+                dropdowns = self.blocks[block_id].dropdowns
+                for dropdown_id, value in {**setting.preset, **setting.unless}.items():
+                    dropdown = dropdowns.get(dropdown_id)
+                    if dropdown is None or (
+                        dropdown.values_from is None and value not in dropdown.values
+                    ):
+                        raise ValueError(
+                            f"size {name} sets unknown {block_id}.{dropdown_id} = {value!r}"
+                        )
+        if self.quick is not None and self.quick.reference_size not in self.sizes:
+            raise ValueError(f"quick.reference_size {self.quick.reference_size!r} is not a size")
         return self
 
     def block(self, block_id: str) -> BlockOptions:
@@ -177,6 +241,9 @@ class Template(_Model):
     name: str
     label: str
     description: str
+    #: words that point a plain-English use case at this template (quick_estimate). A word
+    #: ending in "*" matches any word starting with it.
+    keywords: list[str] = Field(default_factory=list)
     workload: TemplateWorkload
     blocks: dict[str, BlockInput] = Field(default_factory=dict)
 

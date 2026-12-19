@@ -3,6 +3,7 @@ label: Batch extraction
 description: >-
   Offline document extraction: one model call per document, most sent through flex / batch
   processing, results written to BigQuery, running as Cloud Run functions.
+keywords: ["extract*", "invoice*", "receipt*", "form processing", "parse", "parsing", "ocr", "digitis*", "digitiz*", "batch"]
 workload:
   conversations_per_day: 10000  # documents per day
   turns_per_conversation: 1
@@ -15,7 +16,7 @@ blocks:
   knowledge:
     preset: {retrieval: none, corpus_size: 1gb, refresh: monthly, web_grounding: "off"}
   data:
-    preset: {bigquery_pricing: on_demand, scanned_per_month: 1tb, stored: 1tb, dashboards: none}
+    preset: {bigquery_pricing: on_demand, scanned_per_month: 10tb, stored: 10tb, loaded_per_day: none, dashboards: none}
     advanced:
       - {item: bigquery.storage_write_gb, quantity: {low: 1, likely: 5, high: 20}}
   compute:

@@ -166,7 +166,17 @@ def _choice_changes_lines(
 
 def _dropdown_source(resolved: ResolvedRequest, block: str, dropdown: str) -> QuantitySource:
     given = resolved.request.blocks.get(block)
-    return "user" if given is not None and dropdown in given.preset else "template"
+    if given is not None and dropdown in given.preset:
+        return "user"
+    if resolved.size is not None:
+        size = load_options(resolved.provider).sizes[resolved.size].blocks.get(block)
+        if (
+            size is not None
+            and dropdown in size.preset
+            and resolved.presets[block].get(dropdown) == size.preset[dropdown]
+        ):
+            return "preset"
+    return "template"
 
 
 def _choice_source(resolved: ResolvedRequest, options: Options, item: str) -> QuantitySource:
@@ -193,9 +203,15 @@ def _runs(line: QuantityLine) -> RunValues:
 def _quantity(
     options: Options, resolved: ResolvedRequest, line: QuantityLine, label: str
 ) -> Assumption:
-    preset = (
-        _preset_of(options, resolved, line.block, line.item) if line.source == "preset" else None
-    )
+    preset = None
+    if line.source == "preset":
+        preset = (
+            _preset_of(options, resolved, line.block, line.item)
+            if line.block in options.blocks
+            else None
+        )
+        if preset is None and resolved.size is not None:
+            preset = f"size = {resolved.size}"
     value = _runs(line)
     return Assumption(
         item=line.item,
@@ -236,6 +252,17 @@ def _workload(resolved: ResolvedRequest) -> list[Assumption]:
         )
     ]
     options = load_options(resolved.provider)
+    if resolved.size is not None:
+        size = options.sizes[resolved.size]
+        out.append(
+            _text(
+                "workload.size",
+                WORKLOAD_BLOCK,
+                "Company size",
+                f"{resolved.size} ({size.description})",
+                "user",
+            )
+        )
     for item, label in WORKLOAD_LABELS.items():
         line = resolved.line(item)
         assert line is not None
