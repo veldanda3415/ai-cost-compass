@@ -22,7 +22,8 @@ Full example: `examples/support_chatbot.json`.
 | Field | Type | Default |
 |---|---|---|
 | `template` | enum: `support_chatbot`, `workflow_operator`, `research_analyst`, `multi_agent_orchestrator`, `batch_extraction`, `document_qa`, `coding_assistant`, `text_to_sql`, `voice_agent`, `content_generation`, `custom` | `support_chatbot` |
-| `conversations_per_day` | Quantity | template default (1,000 for support chatbot) |
+| `size` | enum: `small`, `mid`, `large`, or absent | none. Sets conversations per day and, block by block, dropdowns and advanced items (options file `sizes`) |
+| `conversations_per_day` | Quantity | the size's, else the template default (1,000 for support chatbot) |
 | `turns_per_conversation` | Quantity | template default (6) |
 | `days_per_month` | number | 30 |
 
@@ -50,7 +51,7 @@ The SKU must exist in the snapshot's catalog section; the unit must match the SK
 
 ### Resolution order
 
-Template defaults, then dropdown presets, then advanced items, then extras. Each layer overrides the one before. Every resolved quantity line records its `source`: `template`, `preset`, `user` or `derived` (computed by the engine, such as the estimated network overhead).
+Template defaults, then dropdown presets, then advanced items, then extras. Each layer overrides the one before. A company size (`workload.size`) sits between the template and the request in each layer: its dropdowns override the template's and the request's override the size's; its advanced items come after the template's and before the request's. A size block with `unless` (for example `{bigquery_pricing: none}`) is skipped when the template and request resolve to that value. Values a size sets have source `preset`. A size's settings do not count against "networking left at defaults", so the estimated network overhead still applies. Every resolved quantity line records its `source`: `template`, `preset`, `user` or `derived` (computed by the engine, such as the estimated network overhead).
 
 ## 2. The options file (`providers/gcp/options.yaml`)
 
@@ -114,6 +115,7 @@ Rules:
 | data | `bigquery_pricing` | on_demand, none, standard_slots, enterprise_slots |
 | data | `scanned_per_month` | 1tb, 100gb, 10tb, 100tb |
 | data | `stored` | 1tb, 100gb, 10tb, 100tb |
+| data | `loaded_per_day` | none, 10gb, 100gb, 300gb, 1tb (Storage Write API GiB a month, 30x the daily figure) |
 | data | `dashboards` | none, looker_studio, looker_studio_pro |
 | compute | `runs_on` | agent_engine, cloud_run, cloud_run_functions, gke_autopilot |
 | compute | `size` | medium, small, large |
@@ -149,7 +151,8 @@ Item ids are dotted, stable and provider-scoped. Minimum set:
     "snapshot_date": "2026-12-17",
     "as_of": "2026-12-17",
     "unpriced_lines": 0,
-    "disclaimer": "List prices as of the snapshot date. No negotiated discounts, committed use or credits."
+    "disclaimer": "List prices as of the snapshot date. No negotiated discounts, committed use or credits.",
+    "scope": "Phase 1 covers Google Cloud only. AWS, Azure and other AI platforms are planned for later phases."
   },
   "blocks": [
     {"block": "ai_models", "label": "AI models", "low": "...", "likely": "...", "high": "...", "share_of_likely": 0.42}
@@ -213,12 +216,21 @@ Item ids are dotted, stable and provider-scoped. Minimum set:
 
 Each row has `model` (as asked), `model_id`, `label`, `family`, `tiers` (every `<family>:<tier>` it fills), `rank`, `monthly`, `per_turn` (rounded to 1/100 of a cent), `per_conversation`, `delta` (against the first model in the list), `unpriced_lines` and `warnings` (codes). `skipped` lists models that cannot be priced for this request, with the reason (for example a regional endpoint a partner model does not offer). The result always carries `quality_assessed: false` and a note: it ranks cost only, and quality needs the user's own evaluation set.
 
+### Quick estimate by company size (`QuickEstimateRequest`, `QuickEstimateResult`)
+
+`{use_case, template?, provider?, region?, as_of?}` prices a use case described in words, with no volumes, at every company size, so the answer to a vague question is the same in every client. With no `template`, the server picks one: each template lists `keywords` (a trailing `*` matches any word starting with it); the template with the most matches wins, the general `quick.default_template` loses every tie and is used when nothing matches. Each size is priced as `{workload: {template, size}}`. The options file's `quick.variants` are tried on `quick.reference_size` (mid); a variant that saves nothing, does not fit the template or leaves more lines unpriced is dropped.
+
+The result has `template`, `template_label`, `template_description`, `template_source` (`user`, `keywords` or `default`), `matched_keywords` (the user's words that matched), `sizes` (each with `size`, `label`, `description`, `data_summary`, `conversations_per_day`, `monthly`, `per_conversation`, `one_time_setup`, `blocks`, `unpriced_lines` and the full `request` it was priced with), `reference_size`, `cheaper_versions` (each `{name, monthly, saving}` with `saving` positive), the reference size's `assumptions`, `biggest_line` and `warnings`, `not_included`, `snapshot_date`, `as_of`, `disclaimer`, `scope` and `answer_markdown`: the whole answer, written by the server from these fields. Clients show `answer_markdown` as it is.
+
+Every result (`Summary`, `CompareResult`, `CompareModelsResult`, `QuickEstimateResult`) carries `scope`, the provider's `scope_note`.
+
 ## 4. MCP tools
 
 Tools are listed in this fixed order. Each tool's description says that figures are list prices as of the snapshot date, with no negotiated discounts.
 
 | Tool | Input | Output |
 |---|---|---|
+| `quick_estimate` | `request: QuickEstimateRequest` | `QuickEstimateResult` (structured); the text content is `answer_markdown` |
 | `estimate` | `request: EstimateRequest` | `EstimateResult` (structured) plus a short text summary |
 | `compare` | `request: EstimateRequest`, `variants: [{name, overrides: partial EstimateRequest}]` (1 to 6) | Ranked variants by likely monthly total, each with low/likely/high, delta vs base, and the lines that changed |
 | `compare_models` | `request: EstimateRequest`, `models: [str]` (optional, up to 60) | `CompareModelsResult`: one row per model ranked by likely monthly total, each with low/likely/high, cost per turn and per conversation, the change against the first model, the tiers it fills and its warning codes; `skipped` lists models that cannot be priced for this request; `quality_assessed: false` |
@@ -230,6 +242,7 @@ Tools are listed in this fixed order. Each tool's description says that figures 
 
 | Route | Body or query | Response |
 |---|---|---|
+| `POST /quick-estimate` | `QuickEstimateRequest` | `QuickEstimateResult` |
 | `POST /estimate` | `EstimateRequest` | `EstimateResult` |
 | `POST /compare` | `{request, variants}` | compare result |
 | `POST /compare-models` | `{request, models?}` (`CompareModelsRequest`) | `CompareModelsResult` |

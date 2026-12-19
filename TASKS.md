@@ -59,6 +59,9 @@ Read first: `CLAUDE.md` (rules), `docs/ARCHITECTURE.md`, `docs/CONTRACT.md`, `do
 | T42 | Savings levers and cost per conversation | Results (next) | T38 | claude-code | todo | |
 | T43 | Plain-language assumptions in every result | Results (now) | T37 | claude-code | done | assumptions in estimate, compare and compare_models; CLI prints them |
 | T44 | More use-case templates | Use cases (now) | T37, T38 | claude-code | done | 10 templates, all on tier models; every one prices fully and runs through compare_models |
+| T45 | Company sizes and bigger data defaults | Consistency (now) | T44 | claude-code | done | small/mid/large in options.yaml; loaded_per_day dropdown; BigQuery templates at 10 TB (decided 2026-12-19) |
+| T46 | quick_estimate: one server-written answer for every client | Consistency (now) | T45 | claude-code | done | MCP tool, POST /quick-estimate, CLI quick; template picked by keywords |
+| T47 | Phase 1 scope note and clearer savings wording | Consistency (now) | T46 | claude-code | done | scope on every result; "saves $X"; ADK prompt updated |
 | H1 | Review the fetched prices | Human | T33 | ravi | todo | prices filled by T33; review the rates/ diff and the 7 null rows |
 | H2 | Review the golden cases | Human | T34 | ravi | todo | check the two cases against their pages |
 | H3 | Review the preset basis | Human | T35 | ravi | todo | change numbers once real traffic is known |
@@ -765,6 +768,51 @@ Rule 1 applies to every new row. Throughput figures (tokens per second per repli
 **Done when.**
 - Every template, old and new, estimates with no unpriced lines.
 - Every template runs through `compare_models` without error.
+- `make check` passes.
+
+## Phase 10: One answer in every client
+
+The same question asked from ADK, Claude Code, Claude in VS Code and Copilot gave totals from $1,616 to $12,644 a month, because each client's model picked its own template and traffic. These tasks move those choices to the server.
+
+### T45 · Company sizes and bigger data defaults
+
+**Goal.** Let a request say "a mid-size company" and get traffic and a realistic data platform together.
+
+**Files.** `providers/gcp/options.yaml` (`sizes`, `loaded_per_day`), templates, `options.py`, `request.py` (`workload.size`), `resolve.py`, `engine/assumptions.py`, `docs/CONTRACT.md`, `docs/USER_GUIDE.md`.
+
+**Details.**
+- Sizes `small`, `mid`, `large`: 200 / 2,000 / 20,000 conversations a day; 1 / 10 / 100 TB scanned a month; active storage of about 90 days of loads plus long-term storage; 10 GB / 100 GB / 1 TB loaded a day through the Storage Write API; basic / standard / heavy logging.
+- A size layers between the template and the request; its data settings apply only when the template uses BigQuery.
+- Templates that keep business data in BigQuery start at 10 TB scanned over 10 TB stored.
+
+**Done when.**
+- A request with `workload.size` resolves, prices with no unpriced lines and lists the size in its assumptions.
+- Anything set in the request still wins over the size.
+- `make check` passes.
+
+### T46 · quick_estimate: one server-written answer for every client
+
+**Goal.** A use case in words with no volumes gives the same answer in every client.
+
+**Files.** `engine/quick.py`, `request.py`, `result.py`, `server.py`, `http_app.py`, `cli.py`, `scripts/export_schema.py`, `schema/`, templates (`keywords`), `agent/cost_architect/`, docs.
+
+**Details.**
+- The server picks the template from the templates' keywords (ties go to the more specific template; no match gives `workflow_operator`).
+- Each size is priced; the options file's cheaper versions are tried on mid-size and only real savings are kept.
+- `answer_markdown` is written by the server from the result; the MCP text content is that answer; clients are told to show it as it is.
+
+**Done when.**
+- The car rental question picks the same template every time and prices all three sizes.
+- The MCP tool, HTTP route and CLI return the same answer.
+- `make check` passes.
+
+### T47 · Phase 1 scope note and clearer savings wording
+
+**Goal.** Every answer says the tool covers Google Cloud only for now, and savings read naturally.
+
+**Done when.**
+- Every result carries `scope`; the README, user guide, MCP instructions and ADK prompt say Phase 1 is Google Cloud only.
+- Compare summaries say "saves $X"; the ADK prompt forbids "savings of $-X".
 - `make check` passes.
 
 ---

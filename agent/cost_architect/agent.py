@@ -31,6 +31,7 @@ from .prompts import INSTRUCTION
 DEFAULT_MODEL = "gemini-3.5-flash"
 AGENT_NAME = "cost_architect"
 TOOLS = [
+    "quick_estimate",
     "estimate",
     "compare",
     "compare_models",

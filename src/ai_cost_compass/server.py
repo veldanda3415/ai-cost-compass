@@ -1,4 +1,4 @@
-"""MCP server: the six tools over stdio (``ai-cost-compass-mcp``).
+"""MCP server: the seven tools over stdio (``ai-cost-compass-mcp``).
 
 Built on the MCP Python SDK's ``MCPServer`` (mcp 2.3), which serves protocol revision
 2026-07-28 (stateless: no protocol sessions, no initialize handshake, ``server/discover``)
@@ -26,17 +26,24 @@ from ai_cost_compass.engine.compare_models import compare_models as compare_mode
 from ai_cost_compass.engine.estimate import estimate as estimate_engine
 from ai_cost_compass.engine.listing import list_options as list_options_engine
 from ai_cost_compass.engine.price import PricingError
+from ai_cost_compass.engine.quick import quick_estimate as quick_estimate_engine
 from ai_cost_compass.engine.sources import PricingSources
 from ai_cost_compass.engine.sources import pricing_sources as pricing_sources_engine
 from ai_cost_compass.options import load_template, template_names
 from ai_cost_compass.pricing.store import RateNotFound
 from ai_cost_compass.providers import UnknownProvider
-from ai_cost_compass.request import EstimateRequest, Variant
+from ai_cost_compass.request import EstimateRequest, QuickEstimateRequest, Variant
 from ai_cost_compass.resolve import ResolveError
-from ai_cost_compass.result import CompareModelsResult, CompareResult, EstimateResult
+from ai_cost_compass.result import (
+    CompareModelsResult,
+    CompareResult,
+    EstimateResult,
+    QuickEstimateResult,
+)
 
 NAME = "ai-cost-compass"
 TOOL_ORDER = (
+    "quick_estimate",
     "estimate",
     "compare",
     "compare_models",
@@ -50,12 +57,26 @@ LIST_PRICES = (
     "Figures are list prices as of the snapshot date, with no negotiated discounts, committed "
     "use or credits. Every number comes from this tool: do not do arithmetic on top of it."
 )
+SCOPE = (
+    "Phase 1 covers Google Cloud only; AWS, Azure and other AI platforms are planned. Say so "
+    "when the user asks about another cloud."
+)
+QUICK_RULE = (
+    "When the user describes a use case without volumes (conversations or requests a day, "
+    "data sizes), call quick_estimate with the user's own words as use_case, leave template "
+    "out unless the user named one, and show its answer to the user exactly as returned: it "
+    "prices small, mid-size and large companies and is the same in every client."
+)
 INSTRUCTIONS = (
     "ai-cost-compass estimates what an AI agent and its data platform cost per month on Google "
-    "Cloud, as a low, likely and high range over five blocks. Call list_options first to see "
-    "templates, dropdowns and models; build an EstimateRequest; call estimate; use compare for "
-    "cheaper variants and compare_models to price the same workload on several models. "
-    + LIST_PRICES
+    "Cloud, as a low, likely and high range over five blocks. "
+    + QUICK_RULE
+    + " When the user gives volumes or asks for changes, call list_options to see templates, "
+    "sizes, dropdowns and models; build an EstimateRequest (workload.size small, mid or large "
+    "sets traffic and the data platform together); call estimate; use compare for cheaper "
+    "variants and compare_models to price the same workload on several models. A negative "
+    "delta is a saving: say 'saves $X', never 'savings of $-X'. Name models by the ids the "
+    "tools return. " + SCOPE + " " + LIST_PRICES
 )
 
 
@@ -78,16 +99,32 @@ def estimate_summary(result: EstimateResult) -> str:
     )
     if s.unpriced_lines:
         text += " Some rates are not filled in yet, so the totals are too low."
+    if s.scope:
+        text += f" {s.scope}"
     return text
 
 
+def _change(delta: Decimal) -> str:
+    """A likely delta in words: a negative delta is a saving."""
+    if delta < 0:
+        return f"saves {_money(-delta)}"
+    if delta > 0:
+        return f"costs {_money(delta)} more"
+    return "no change"
+
+
 def compare_summary(result: CompareResult) -> str:
-    best = result.variants[0]
-    return (
-        f"Base likely {_money(result.base.monthly.likely)} per month. Cheapest variant: "
-        f"{best.name} at {_money(best.monthly.likely)} (delta {_money(best.delta.likely)}). "
-        f"List prices as of snapshot {result.snapshot_date}."
+    parts = [
+        f"{v.name} {_money(v.monthly.likely)} ({_change(v.delta.likely)})" for v in result.variants
+    ]
+    text = (
+        f"Base likely {_money(result.base.monthly.likely)} per month. Variants, cheapest first: "
+        + "; ".join(parts)
+        + f". List prices as of snapshot {result.snapshot_date}."
     )
+    if result.scope:
+        text += f" {result.scope}"
+    return text
 
 
 def compare_models_summary(result: CompareModelsResult) -> str:
@@ -129,6 +166,31 @@ def build_server() -> MCPServer:
         version=__version__,
         website_url="https://github.com/veldanda3415/ai-cost-compass",
     )
+
+    @server.tool(
+        name="quick_estimate",
+        title="Quick estimate by company size",
+        description=(
+            "Start here when the user describes a use case in words without volumes, for "
+            "example 'estimate the cost for a car rental company automating its workflow'. Pass "
+            "the user's own words as request.use_case; leave template out unless the user named "
+            "one. The server picks the template from the words, prices a small, a mid-size and a "
+            "large company (traffic and data platform), tries cheaper versions on the mid-size "
+            "one and returns the whole answer as markdown (answer_markdown, also the text "
+            "content). Show that answer to the user as it is. " + LIST_PRICES
+        ),
+    )
+    def quick_estimate(
+        request: QuickEstimateRequest,
+    ) -> Annotated[CallToolResult, QuickEstimateResult]:
+        try:
+            result = quick_estimate_engine(request)
+        except USER_ERRORS as exc:
+            raise ToolError(str(exc)) from exc
+        return CallToolResult(
+            content=[TextContent(type="text", text=result.answer_markdown)],
+            structured_content=result.model_dump(mode="json"),
+        )
 
     @server.tool(
         name="estimate",

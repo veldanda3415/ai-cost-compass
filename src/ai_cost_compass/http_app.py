@@ -1,7 +1,7 @@
 """One ASGI app: stateless MCP streamable HTTP at ``/mcp`` plus plain JSON routes.
 
-Routes (docs/CONTRACT.md section 5): ``POST /estimate``, ``POST /compare``,
-``POST /compare-models``, ``GET /options``,
+Routes (docs/CONTRACT.md section 5): ``POST /quick-estimate``, ``POST /estimate``,
+``POST /compare``, ``POST /compare-models``, ``GET /options``,
 ``GET /catalog?q=&limit=``, ``GET /healthz`` and ``/mcp``. No route keeps state between
 requests; the only module-level state is the read-only snapshot cache in ``pricing.store``.
 ``ai-cost-compass-http`` serves it with uvicorn on ``$HOST:$PORT`` (default 127.0.0.1:8080, this
@@ -24,9 +24,15 @@ from ai_cost_compass.engine.compare_models import compare_models
 from ai_cost_compass.engine.estimate import estimate
 from ai_cost_compass.engine.listing import list_options
 from ai_cost_compass.engine.price import PricingError
+from ai_cost_compass.engine.quick import quick_estimate
 from ai_cost_compass.pricing.store import RateNotFound, load_snapshot
 from ai_cost_compass.providers import UnknownProvider
-from ai_cost_compass.request import CompareModelsRequest, CompareRequest, EstimateRequest
+from ai_cost_compass.request import (
+    CompareModelsRequest,
+    CompareRequest,
+    EstimateRequest,
+    QuickEstimateRequest,
+)
 from ai_cost_compass.resolve import ResolveError
 from ai_cost_compass.server import build_server
 
@@ -58,6 +64,20 @@ async def _json_body(request: Request) -> Any:
 
 class _BadBody(Exception):
     pass
+
+
+async def quick_estimate_route(request: Request) -> Response:
+    try:
+        body = await _json_body(request)
+        parsed = QuickEstimateRequest.model_validate(body)
+        result = quick_estimate(parsed)
+    except _BadBody as exc:
+        return _error(400, str(exc))
+    except ValidationError as exc:
+        return _error(422, "invalid quick estimate request", _validation_details(exc))
+    except USER_ERRORS as exc:
+        return _error(422, str(exc))
+    return JSONResponse(result.model_dump(mode="json"))
 
 
 async def estimate_route(request: Request) -> Response:
@@ -127,6 +147,9 @@ async def healthz_route(request: Request) -> Response:
 def create_app() -> Starlette:
     """A fresh app. Each call builds its own MCP server and session manager."""
     server = build_server()
+    server.custom_route("/quick-estimate", methods=["POST"], name="quick_estimate")(
+        quick_estimate_route
+    )
     server.custom_route("/estimate", methods=["POST"], name="estimate")(estimate_route)
     server.custom_route("/compare", methods=["POST"], name="compare")(compare_route)
     server.custom_route("/compare-models", methods=["POST"], name="compare_models")(

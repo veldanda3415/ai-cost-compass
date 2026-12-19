@@ -1,4 +1,5 @@
-"""Command line: ``ai-cost-compass estimate|compare|compare-models|options|search|sources``."""
+"""Command line: ``ai-cost-compass``, with the subcommands quick, estimate, compare,
+compare-models, options, search and sources."""
 
 from __future__ import annotations
 
@@ -17,10 +18,16 @@ from ai_cost_compass.engine.compare_models import compare_models
 from ai_cost_compass.engine.estimate import estimate
 from ai_cost_compass.engine.listing import list_options
 from ai_cost_compass.engine.price import PricingError
+from ai_cost_compass.engine.quick import quick_estimate
 from ai_cost_compass.engine.sources import pricing_sources
 from ai_cost_compass.pricing.store import RateNotFound, load_snapshot
 from ai_cost_compass.providers import UnknownProvider
-from ai_cost_compass.request import CompareModelsRequest, EstimateRequest, Variant
+from ai_cost_compass.request import (
+    CompareModelsRequest,
+    EstimateRequest,
+    QuickEstimateRequest,
+    Variant,
+)
 from ai_cost_compass.resolve import ResolveError
 from ai_cost_compass.result import (
     BlockTotal,
@@ -88,7 +95,7 @@ def format_estimate(result: EstimateResult) -> str:
     if result.warnings:
         lines.append("Warnings:")
         lines += [f"  [{w.code.value}] {w.message}" for w in result.warnings]
-    lines += ["", s.disclaimer]
+    lines += ["", s.disclaimer] + ([s.scope] if s.scope else [])
     return "\n".join(lines)
 
 
@@ -110,6 +117,8 @@ def format_compare(result: CompareResult) -> str:
             out += [f"  {v.name}: {a.sentence}" for a in v.assumptions]
         out.append("")
     out.append(result.disclaimer)
+    if result.scope:
+        out.append(result.scope)
     return "\n".join(out)
 
 
@@ -137,6 +146,8 @@ def format_compare_models(result: CompareModelsResult) -> str:
     if result.skipped:
         lines += ["", "Skipped:"] + [f"  {s.model}: {s.reason}" for s in result.skipped]
     lines += ["", result.quality_note, result.disclaimer]
+    if result.scope:
+        lines.append(result.scope)
     return "\n".join(lines)
 
 
@@ -161,6 +172,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--snapshot", help="price snapshot JSON (default: the bundled one)")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("quick", help="price a use case in words at every company size")
+    p.add_argument("use_case", help='the use case in words, for example "car rental workflow"')
+    p.add_argument("--template", help="a template name, only if you want a specific one")
+    p.add_argument("--region")
+    p.add_argument("--json", action="store_true")
 
     p = sub.add_parser("estimate", help="estimate a request file")
     p.add_argument("file")
@@ -205,7 +222,15 @@ def build_parser() -> argparse.ArgumentParser:
 
 def run(args: argparse.Namespace) -> int:
     store = load_snapshot(args.snapshot) if args.snapshot else load_snapshot()
-    if args.command == "estimate":
+    if args.command == "quick":
+        quick = quick_estimate(
+            QuickEstimateRequest(
+                use_case=args.use_case, template=args.template, region=args.region
+            ),
+            store=store,
+        )
+        _emit(quick, args.json, quick.answer_markdown.rstrip("\n"))
+    elif args.command == "estimate":
         result = estimate(_read_request(args.file), store=store)
         _emit(result, args.json, format_estimate(result))
     elif args.command == "compare":

@@ -7,6 +7,7 @@ label: Document Q&A
 description: >-
   Questions answered from a knowledge base with retrieval (RAG): each turn retrieves passages
   from Vertex AI Search and answers with citations. Runs on Cloud Run.
+keywords: ["knowledge base", "document*", "policy", "policies", "manual*", "handbook*", "q&a", "question answering", "rag", "intranet", "wiki"]
 workload:
   conversations_per_day: 500
   turns_per_conversation: 4
@@ -17,7 +18,7 @@ blocks:
   knowledge:
     preset: {retrieval: agent_search, corpus_size: 100gb, refresh: weekly, web_grounding: "off"}
   data:
-    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, dashboards: none}
+    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, loaded_per_day: none, dashboards: none}
   compute:
     preset: {runs_on: cloud_run, size: medium, always_on: scale_to_zero, seconds_per_turn: "5"}
   network_ops:

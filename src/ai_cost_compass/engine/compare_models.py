@@ -129,4 +129,5 @@ def compare_models(
         assumptions=shared,
         snapshot_date=store.snapshot_date,
         as_of=priced[0][2].resolved.as_of,
+        scope=priced[0][2].result.summary.scope,
     )

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A use case in the user's own words, with no volumes: priced at every company size.\n\nThe template is picked from ``use_case`` by the provider's template keywords, so every\nclient gets the same answer for the same words. Name ``template`` only when the user did.",
+  "properties": {
+    "as_of": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "As Of"
+    },
+    "provider": {
+      "default": "gcp",
+      "title": "Provider",
+      "type": "string"
+    },
+    "region": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Region"
+    },
+    "template": {
+      "anyOf": [
+        {
+          "enum": [
+            "support_chatbot",
+            "workflow_operator",
+            "research_analyst",
+            "multi_agent_orchestrator",
+            "batch_extraction",
+            "document_qa",
+            "coding_assistant",
+            "text_to_sql",
+            "voice_agent",
+            "content_generation",
+            "custom"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Template"
+    },
+    "use_case": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Use Case",
+      "type": "string"
+    }
+  },
+  "required": [
+    "use_case"
+  ],
+  "title": "QuickEstimateRequest",
+  "type": "object"
+}

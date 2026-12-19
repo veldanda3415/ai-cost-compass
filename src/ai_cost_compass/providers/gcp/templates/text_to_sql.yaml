@@ -1,13 +1,14 @@
 # Basis: an analyst agent that turns questions into BigQuery SQL. 200 conversations a day, 6
 # turns each. Prompts are large (12k tokens likely: table schemas and examples) and mostly the
 # same, so caching is heavy. Answers are short (a query and a summary). Each turn runs queries:
-# 10 TiB scanned a month on demand over 1 TiB stored, with a Looker Studio report. Runs on
+# 10 TiB scanned a month on demand over 10 TiB stored, with a Looker Studio report. Runs on
 # Agent Engine.
 name: text_to_sql
 label: Text to SQL
 description: >-
   An analyst agent that turns questions into BigQuery SQL, runs the queries and explains the
   results. Large cached prompts with table schemas; on-demand BigQuery. Runs on Agent Engine.
+keywords: ["sql", "analytics", "dashboard*", "business intelligence", "bi", "data analyst*", "query data", "reporting", "kpi*", "metrics"]
 workload:
   conversations_per_day: 200
   turns_per_conversation: 6
@@ -18,7 +19,7 @@ blocks:
   knowledge:
     preset: {retrieval: none, corpus_size: 1gb, refresh: monthly, web_grounding: "off"}
   data:
-    preset: {bigquery_pricing: on_demand, scanned_per_month: 10tb, stored: 1tb, dashboards: looker_studio}
+    preset: {bigquery_pricing: on_demand, scanned_per_month: 10tb, stored: 10tb, loaded_per_day: none, dashboards: looker_studio}
   compute:
     preset: {runs_on: agent_engine, size: medium, always_on: scale_to_zero, seconds_per_turn: "15"}
   network_ops:

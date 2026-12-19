@@ -8,6 +8,7 @@ label: Coding assistant
 description: >-
   A coding assistant with long prompts (code, instructions, history) and heavy context
   caching, long answers and some thinking. Runs on Cloud Run without a retrieval service.
+keywords: ["code", "coding", "developer*", "programming", "software engineer*", "pull request*", "code review*", "copilot"]
 workload:
   conversations_per_day: 300
   turns_per_conversation: 20
@@ -21,7 +22,7 @@ blocks:
   knowledge:
     preset: {retrieval: none, corpus_size: 1gb, refresh: monthly, web_grounding: "off"}
   data:
-    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, dashboards: none}
+    preset: {bigquery_pricing: none, scanned_per_month: 100gb, stored: 100gb, loaded_per_day: none, dashboards: none}
   compute:
     preset: {runs_on: cloud_run, size: medium, always_on: scale_to_zero, seconds_per_turn: "15"}
   network_ops:

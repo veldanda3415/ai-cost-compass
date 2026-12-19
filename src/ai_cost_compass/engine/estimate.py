@@ -271,6 +271,7 @@ def summarise(
         snapshot_date=store.snapshot_date,
         as_of=resolved.as_of,
         unpriced_lines=sum(1 for line in lines if not line.priced),
+        scope=load_options(resolved.provider).scope_note,
     )
 
 

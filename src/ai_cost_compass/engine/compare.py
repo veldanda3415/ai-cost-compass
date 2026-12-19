@@ -109,4 +109,5 @@ def compare(
         assumptions=base.result.assumptions,
         snapshot_date=store.snapshot_date,
         as_of=base.resolved.as_of,
+        scope=base.result.summary.scope,
     )

@@ -216,3 +216,44 @@ def test_two_app_instances_answer_interleaved_calls_identically() -> None:
         assert plain[0] == results[0]
 
     anyio.run(scenario)
+
+
+# ---- quick estimate ----------------------------------------------------------------------
+
+CAR_RENTAL = "estimate the cost for car rental company for automating complete work flow"
+
+
+def test_quick_estimate_route_matches_engine() -> None:
+    from ai_cost_compass.engine.quick import quick_estimate
+    from ai_cost_compass.request import QuickEstimateRequest
+    from ai_cost_compass.result import QuickEstimateResult
+
+    with TestClient(create_app()) as client:
+        response = client.post("/quick-estimate", json={"use_case": CAR_RENTAL})
+        bad = client.post("/quick-estimate", json={"use_case": ""})
+    assert response.status_code == 200
+    result = QuickEstimateResult.model_validate(response.json())
+    direct = quick_estimate(QuickEstimateRequest(use_case=CAR_RENTAL))
+    assert result.answer_markdown == direct.answer_markdown
+    assert result.template == "workflow_operator"
+    assert bad.status_code == 422
+
+
+def test_quick_estimate_tool_text_is_the_server_answer() -> None:
+    from ai_cost_compass.engine.quick import quick_estimate
+    from ai_cost_compass.request import QuickEstimateRequest
+
+    expected = quick_estimate(QuickEstimateRequest(use_case=CAR_RENTAL)).answer_markdown
+
+    async def scenario() -> None:
+        async with running(create_app()) as app, http_client(app, []) as http:
+            transport = streamable_http_client(f"{BASE}/mcp", http_client=http)
+            async with Client(transport, mode="auto") as client:
+                result = await client.call_tool(
+                    "quick_estimate", {"request": {"use_case": CAR_RENTAL}}
+                )
+                assert not result.is_error
+                assert result.content[0].text == expected
+                assert result.structured_content["answer_markdown"] == expected
+
+    anyio.run(scenario)

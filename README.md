@@ -4,6 +4,8 @@ Know what an AI agent, and the data platform around it, will cost per month befo
 
 ai-cost-compass gives a **low, likely and high** monthly range for an AI agent workload, split into five blocks: AI models, knowledge and RAG, data and analytics, compute and runtime, and networking and operations. Every line is traced to a list price, its source page and the date it was checked. The first provider is **Google Cloud**, and the design leaves room for other clouds.
 
+> **Phase 1: Google Cloud only.** AWS, Azure and other AI platforms are planned for later phases. Every result carries this note.
+
 > **Status: prices filled in, still being reviewed.** 134 of the 141 Google Cloud rates are list prices: 119 come straight from the Cloud Billing Catalog API, 15 from Google's pricing pages, each with its source and the date it was checked. Seven stay empty because Google publishes no price for them (Gemini 2.5 batch-mode cached input, and text-embedding-005, which is priced per character); estimates that use them say so. The usage presets behind each dropdown are first-pass numbers to be tuned. It runs on your machine: nothing is hosted.
 
 > **New here?** The [user guide](docs/USER_GUIDE.md) walks through installing, connecting an AI assistant over MCP, what to tell it, and how to read and refine the result.
@@ -36,6 +38,14 @@ ai-cost-compass search "pub sub"
 After the first PyPI release (human step H5), `uvx ai-cost-compass` and `pip install ai-cost-compass` will work without a clone.
 
 ## Your first estimate
+
+No numbers yet? Describe the use case in words and get a small, a mid-size and a large company side by side:
+
+```bash
+uv run ai-cost-compass quick "car rental company automating its complete workflow"
+```
+
+The template is picked on the server from your words, so an AI assistant calling the `quick_estimate` tool gets the same answer in every client.
 
 ```bash
 uv run ai-cost-compass options                                   # templates, blocks, dropdowns, models
@@ -217,7 +227,7 @@ Open an issue with the rate id (shown on every line of the result), the price yo
 ## Roadmap
 
 - A web page with the same dropdowns, served from the same HTTP routes (next phase).
-- Other clouds and model providers behind the same request and result.
+- Other clouds (AWS, Azure) and AI platforms behind the same request and result: Phase 1 is Google Cloud only.
 - Provisioned throughput for Gemini.
 - Committed use discounts and BigQuery commitments as an option on top of list prices.
 

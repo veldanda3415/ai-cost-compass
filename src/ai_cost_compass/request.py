@@ -37,6 +37,9 @@ TemplateName = Literal[
     "content_generation",
     "custom",
 ]
+#: Company sizes. Each provider's options file says what a size sets (traffic, data platform).
+SizeName = Literal["small", "mid", "large"]
+SIZE_NAMES: tuple[str, ...] = ("small", "mid", "large")
 BLOCK_IDS: tuple[str, ...] = ("ai_models", "knowledge", "data", "compute", "network_ops")
 
 
@@ -164,6 +167,9 @@ class Blocks(StrictModel):
 
 class Workload(StrictModel):
     template: TemplateName = "support_chatbot"
+    #: Company size: sets conversations per day and the data platform together (between the
+    #: template and the request). Anything set in the request still wins.
+    size: SizeName | None = None
     conversations_per_day: Quantity | None = None
     turns_per_conversation: Quantity | None = None
     days_per_month: QuantityNumber = Decimal(30)
@@ -259,3 +265,24 @@ class CompareModelsRequest(StrictModel):
         if duplicates:
             raise ValueError(f"model names must be unique (repeated: {', '.join(duplicates)})")
         return models
+
+
+class QuickEstimateRequest(StrictModel):
+    """A use case in the user's own words, with no volumes: priced at every company size.
+
+    The template is picked from ``use_case`` by the provider's template keywords, so every
+    client gets the same answer for the same words. Name ``template`` only when the user did.
+    """
+
+    use_case: str = Field(min_length=1, max_length=2000)
+    template: TemplateName | None = None
+    provider: str = "gcp"
+    region: str | None = None
+    as_of: date | None = None
+
+    @field_validator("template")
+    @classmethod
+    def _not_custom(cls, value: str | None) -> str | None:
+        if value == "custom":
+            raise ValueError("quick_estimate needs a named template, not 'custom'")
+        return value
