@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ai-cost-compass": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--extra", "mcp", "ai-cost-compass-mcp"]
+    }
+  }
+}

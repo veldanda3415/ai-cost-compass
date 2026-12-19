@@ -107,6 +107,8 @@ The `--json` form returns the full `EstimateResult`, described in [`docs/CONTRAC
 
 The MCP server has six tools: `estimate`, `compare`, `compare_models`, `list_options`, `search_catalog` and `pricing_sources`. It also offers the templates and the price changelog as resources. It speaks MCP protocol revision 2026-07-28 (stateless) and still answers older clients.
 
+**Opening the clone is enough** for Claude Code (`.mcp.json`), VS Code with Copilot (`.vscode/mcp.json`), Cursor (`.cursor/mcp.json`), Kiro (`.kiro/settings/mcp.json`) and Gemini CLI (`.gemini/settings.json`): each starts the server itself over stdio, and you approve it on first use. See [`docs/CLIENTS.md`](docs/CLIENTS.md#already-set-up-in-the-repo). For a client outside the repo, use the snippets below.
+
 **Claude Code**
 
 ```bash

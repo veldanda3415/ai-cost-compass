@@ -7,6 +7,20 @@ The ai-cost-compass MCP server can run in two ways:
 
 Both serve the same six tools (`estimate`, `compare`, `compare_models`, `list_options`, `search_catalog`, `pricing_sources`) and two kinds of resources (`compass://templates/{name}` and `compass://price-changelog`). The server speaks MCP protocol revision 2026-07-28, which is stateless and has no initialize handshake, and still accepts older clients that use the handshake.
 
+## Already set up in the repo
+
+A clone already carries project-level MCP configs, so these tools connect once you open the folder. You need [uv](https://docs.astral.sh/uv/); nothing else to install, because `uv run --extra mcp` sets up the environment on first start (no server to start by hand).
+
+| Client | File | What to do |
+|---|---|---|
+| Claude Code | `.mcp.json` | Run `claude` in the repo and approve `ai-cost-compass` when asked (or `/mcp`). |
+| VS Code (GitHub Copilot) | `.vscode/mcp.json` | Click **Start** above the server in the file, then use Copilot Chat in **Agent** mode. Copilot needs a plan (Free works); without one it shows the server as stopped, "blocked by the managed policy". |
+| Cursor | `.cursor/mcp.json` | Enable `ai-cost-compass` in Settings → MCP when Cursor offers it. |
+| Kiro | `.kiro/settings/mcp.json` | Open the folder; the server appears in the Kiro panel's MCP Servers list. |
+| Gemini CLI | `.gemini/settings.json` | Run `gemini` in the repo; `/mcp` lists the server. |
+
+Claude Desktop and other clients that only have a global config still need the snippets below.
+
 The examples below use `/absolute/path/to/ai-cost-compass` for a local clone that has been set up with `uv sync --all-extras`. After the package is on PyPI, you can replace `uv run --directory <path> ai-cost-compass-mcp` with `uvx --from ai-cost-compass[mcp] ai-cost-compass-mcp`.
 
 ## Two terminals: server in one, client in the other

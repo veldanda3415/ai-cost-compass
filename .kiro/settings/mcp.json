@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ai-cost-compass": {
+      "command": "uv",
+      "args": ["run", "--extra", "mcp", "ai-cost-compass-mcp"],
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
