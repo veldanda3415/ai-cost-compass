@@ -38,6 +38,8 @@ conversations_per_month = conversations_per_day x days_per_month
 hours_per_month       = days_per_month x 24
 ```
 
+A company size (`workload.size`: `small`, `mid` or `large`) sets conversations per day and, block by block, the data platform: BigQuery scans, active and long-term storage, daily loads through the Storage Write API, and logging. It sits between the template and the request, so anything the request sets wins. Mid-size is about 2,000 conversations a day, 10 TB scanned a month, 10 TB active plus 20 TB long-term storage and about 100 GB loaded a day; small is a tenth of that, large ten times. The full rules are in `docs/CONTRACT.md`.
+
 Units are normalised before pricing: tokens, GiB vs GB (1 GiB = 1.073741824 GB), TiB scanned, hours, millions of requests. Every conversion is a named function with a unit test.
 
 ## 3. Block formulas
@@ -159,6 +161,10 @@ For each quantity whose low and high differ: set only it to its costlier end and
 Each variant is a partial request deep-merged over the base request (dicts merge, lists replace). Price base and every variant. Rank by likely monthly total ascending. For each variant report the delta against the base for low, likely and high, and the lines whose likely cost changed, with before and after.
 
 `compare_models` is the same engine path with one variant per model (it sets `blocks.ai_models.preset.model`). With no model list it prices the request's own main model first, then every `<family>:<tier>` of the families with `compare_by_default: true` in `options.yaml`, each resolved model once. `google-live` is left out by default: its models need audio inputs and a regional endpoint, so they cannot price a text workload. Deltas are against the first model in the list. A model that cannot be priced for the request (a missing rate, an unknown name) is listed in `skipped` with the reason; the call fails only when no model prices.
+
+### Quick estimate
+
+`quick_estimate` prices one template at every company size, each as an ordinary estimate, then runs `compare` on the mid-size request with the options file's `quick.variants` (for example a cheaper main model, smaller prompts). A variant that saves nothing, does not fit the template or leaves more lines unpriced is dropped. The engine writes the answer as markdown, so no client does arithmetic on the figures.
 
 ## 8. Precision
 

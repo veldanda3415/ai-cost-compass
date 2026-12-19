@@ -23,7 +23,7 @@
     "unit": "gib_hours",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -184,7 +184,7 @@
     "unit": "vcpu_hours",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -357,7 +357,7 @@
     "unit": "TiB",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -477,7 +477,7 @@
     "unit": "GiB_month",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -521,7 +521,7 @@
     "unit": "GiB_month",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -653,7 +653,7 @@
     "unit": "GiB",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -952,7 +952,7 @@
     "unit": "GiB",
     "scope": "project",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -1012,7 +1012,7 @@
     "unit": "MiB",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -1138,7 +1138,7 @@
     "unit": "requests",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -1264,7 +1264,7 @@
     "unit": "spans",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -1491,7 +1491,7 @@
     "unit": "GiB_month",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,
@@ -15399,7 +15399,7 @@
     "unit": "tokens",
     "scope": "billing_account",
     "period": "month",
-    "notes": "TODO: fill the free monthly allowance from the pricing page"
+    "notes": null
    },
    "effective_from": null,
    "effective_to": null,

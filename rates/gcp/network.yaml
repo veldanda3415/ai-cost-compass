@@ -1,7 +1,8 @@
 # Curated rates: Networking: load balancing, API Gateway, Cloud Armor, VPN, Interconnect, NAT, DNS, PSC, egress.
 #
-# Every price_usd is null until a human copies it from source_url and stamps
-# verified_on and verified_by (task H1). Never invent a price.
+# Rows with prefer: catalog are priced by scripts/refresh_rates.py from the Billing Catalog
+# SKU in catalog_match; the others are read from source_url and stamped with verified_on
+# and verified_by. A price neither source publishes stays null with a note. Never invent a price.
 
 rates:
 - id: gcp.network.us-central1.lb_forwarding_rule_hour

@@ -63,7 +63,7 @@ src/ai_cost_compass/providers/<provider>/
   templates/*.yaml   # starting requests
   blocks/*.py        # turn resolved quantities into billable lines
 rates/<provider>/
-  *.yaml             # curated rate records (price_usd null + TODO until verified)
+  *.yaml             # curated rate records (catalog-refreshed or read from a pricing page and stamped)
   catalog_services.yaml   # optional allow-list for a price catalog
 ```
 

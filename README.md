@@ -6,7 +6,7 @@ ai-cost-compass gives a **low, likely and high** monthly range for an AI agent w
 
 > **Phase 1: Google Cloud only.** AWS, Azure and other AI platforms are planned for later phases. Every result carries this note.
 
-> **Status: prices filled in, still being reviewed.** 134 of the 141 Google Cloud rates are list prices: 119 come straight from the Cloud Billing Catalog API, 15 from Google's pricing pages, each with its source and the date it was checked. Seven stay empty because Google publishes no price for them (Gemini 2.5 batch-mode cached input, and text-embedding-005, which is priced per character); estimates that use them say so. The usage presets behind each dropdown are first-pass numbers to be tuned. It runs on your machine: nothing is hosted.
+> **Status: Phase 1 release, prices still being reviewed.** 429 of the 436 Google Cloud rates are list prices: 340 come straight from the Cloud Billing Catalog API, 89 from Google's pricing pages, each with its source and the date it was checked. They cover 10 Gemini models and 32 partner and open models served per token (Claude, GPT, Llama, Mistral, DeepSeek, Qwen and more), plus the data, compute, networking and operations services around them. Seven stay empty because Google publishes no price for them (Gemini 2.5 batch-mode cached input, and text-embedding-005, which is priced per character); estimates that use them say so. The usage presets behind each dropdown are first-pass numbers to be tuned. It runs on your machine: nothing is hosted.
 
 > **New here?** The [user guide](docs/USER_GUIDE.md) walks through installing, connecting an AI assistant over MCP, what to tell it, and how to read and refine the result.
 
@@ -115,7 +115,7 @@ The `--json` form returns the full `EstimateResult`, described in [`docs/CONTRAC
 
 ## Use it from an MCP client
 
-The MCP server has six tools: `estimate`, `compare`, `compare_models`, `list_options`, `search_catalog` and `pricing_sources`. It also offers the templates and the price changelog as resources. It speaks MCP protocol revision 2026-07-28 (stateless) and still answers older clients.
+The MCP server has seven tools: `quick_estimate`, `estimate`, `compare`, `compare_models`, `list_options`, `search_catalog` and `pricing_sources`. It also offers the templates and the price changelog as resources. It speaks MCP protocol revision 2026-07-28 (stateless) and still answers older clients.
 
 **Opening the clone is enough** for Claude Code (`.mcp.json`), VS Code with Copilot (`.vscode/mcp.json`), Cursor (`.cursor/mcp.json`), Kiro (`.kiro/settings/mcp.json`) and Gemini CLI (`.gemini/settings.json`): each starts the server itself over stdio, and you approve it on first use. See [`docs/CLIENTS.md`](docs/CLIENTS.md#already-set-up-in-the-repo). For a client outside the repo, use the snippets below.
 
@@ -151,16 +151,16 @@ claude mcp add ai-cost-compass -- uv run --directory /absolute/path/to/ai-cost-c
 }
 ```
 
-Then ask in plain English, for example: *"What would a support bot for 2,000 users a day with RAG cost per month? Which model is cheapest for it?"* The [user guide](docs/USER_GUIDE.md#3-connect-an-ai-assistant-mcp) has more on what to ask and what each tool does.
+Then ask in plain English. A use case with no numbers, such as *"estimate the cost for a car rental company automating its workflow"*, gets the `quick_estimate` answer with small, mid-size and large companies side by side, the same in every client. With numbers, such as *"What would a support bot for 2,000 users a day with RAG cost per month? Which model is cheapest for it?"*, the assistant builds a full request. The [user guide](docs/USER_GUIDE.md#3-connect-an-ai-assistant-mcp) has more on what to ask and what each tool does.
 
 ### Run the server in one terminal, connect from another
 
 The same server also runs over stateless streamable HTTP on this machine. Start it in one terminal:
 
 ```bash
-make serve            # http://127.0.0.1:8080/mcp, plus POST /estimate, POST /compare,
-                      # POST /compare-models, GET /options, GET /catalog?q=&limit=
-                      # and GET /healthz
+make serve            # http://127.0.0.1:8080/mcp, plus POST /quick-estimate, POST /estimate,
+                      # POST /compare, POST /compare-models, GET /options,
+                      # GET /catalog?q=&limit= and GET /healthz
 ```
 
 Then connect from a second terminal, either with the sample client:

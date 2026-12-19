@@ -4,7 +4,9 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
-The first build (tasks T01 to T30 in `TASKS.md`), the local release (T31 to T36), models (T37, T38, T43, T44) and company sizes with one answer in every client (T45 to T47).
+## [0.1.0] - 2026-12-19
+
+Phase 1, the first release: Google Cloud only, run on your own machine. It covers the first build (tasks T01 to T30 in `TASKS.md`), the local release (T31 to T36), models (T37, T38, T43, T44), project-level MCP client configs, and company sizes with one answer in every client (T45 to T47). Prices are list prices from the snapshot dated 2026-12-18.
 
 ### Company sizes and consistent answers
 
@@ -13,6 +15,19 @@ The first build (tasks T01 to T30 in `TASKS.md`), the local release (T31 to T36)
 - **`quick_estimate`.** A new MCP tool, `POST /quick-estimate` and `ai-cost-compass quick`: a use case in words is priced at every size, with the template picked on the server and the whole answer written by the server, so every client shows the same thing.
 - **Scope note.** Every result says that Phase 1 covers Google Cloud only.
 - **Clearer savings.** Compare summaries say "saves $X" rather than a negative delta; the ADK agent is told to do the same and to name models by the ids the tools return.
+
+### Models, assumptions and templates
+
+- **Every per-token model on Vertex AI.** 42 models in 15 families: Gemini 2.5 to Gemini 4 and Gemini 3.8 Live, plus partner and open models (Claude, GPT, Grok, Muse, Llama, gpt-oss, Gemma, DeepSeek, Qwen, GLM, Kimi, MiniMax, Mistral), priced from the Billing Catalog or the partner-models pricing page.
+- **Model tiers.** `<family>:<tier>` (high, medium, low) is worked out from version and list price, so the newest models are picked up on refresh. The default model is `google:medium`.
+- **`compare_models`.** A new MCP tool, `POST /compare-models` and `ai-cost-compass compare-models`: one workload priced on several models, ranked by cost.
+- **Plain-language assumptions** in every estimate, compare and compare_models result, each with where it came from (request, preset or template default).
+- **Ten templates.** New: `document_qa`, `coding_assistant`, `text_to_sql`, `voice_agent` (audio tokens on the Gemini Live API) and `content_generation`.
+- **User guide.** `docs/USER_GUIDE.md`: installing, connecting an assistant over MCP, what to provide, reading and refining results.
+
+### MCP client configs
+
+- Opening the clone sets up the MCP server for Claude Code (`.mcp.json`), VS Code with Copilot (`.vscode/mcp.json`), Cursor (`.cursor/mcp.json`), Kiro (`.kiro/settings/mcp.json`) and Gemini CLI (`.gemini/settings.json`).
 
 ### Local release
 
