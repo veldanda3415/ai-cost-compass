@@ -3,6 +3,10 @@
 Dated entries are prepended by the weekly refresh workflow (`.github/workflows/refresh-prices.yml`)
 and by humans when they verify or change a curated rate. Newest first.
 
+## 2026-12-21
+
+- Weekly refresh: 0 added, 9869 removed, 0 changed rates.
+
 ## Unreleased
 
 ### 2026-12-18: Gemini 3.8 Live (T44)
